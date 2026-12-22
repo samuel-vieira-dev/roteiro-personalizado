@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Roteiro Personalizado: quiz de Gramado e Canela</title>
+<meta name="claude:search" content="Protótipo de funil de venda com quiz para um guia de viagem personalizado de Gramado e Canela. A pessoa escolhe com quem viaja em cartões com foto, responde perguntas sobre datas, orçamento, ritmo e interesses, vê o primeiro dia do roteiro gerado na hora e chega a uma oferta com checkout de exemplo. Visual claro de Natal, em vermelho, verde e dourado, com cara de app de celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF9F5;--card:#ffffff;--ink:#231A1A;--mute:#6E5F5F;--line:#F0E2DA;--c:#1F6B52;--r:#C8213A;--gold:#F6C445;--soft:#E6F2EC;--rsoft:#FBE6E9;--a:#C8213A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em;color:var(--ink)}
+h1{font-size:clamp(30px,7vw,42px);font-weight:800;color:var(--r)}
+h2{font-size:clamp(23px,5.4vw,29px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 .8em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:12px 16px 48px}
+.top{display:flex;align-items:center;gap:12px;min-height:48px}
+.back{border:1px solid var(--line);background:var(--card);color:var(--c);font-weight:600;border-radius:99px;padding:8px 16px;min-height:44px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .3s}
+.screen{padding-top:22px}
+.screen>h2,.screen>.sub{text-align:center}
+.sub{color:var(--mute);font-size:15px}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{position:relative;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;min-height:56px;text-align:center;font-weight:600;line-height:1.3;box-shadow:0 2px 10px rgba(35,26,26,.05)}
+.opt small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:3px}
+.opt[aria-pressed=true]{border-color:var(--c);background:var(--soft);box-shadow:inset 0 0 0 1px var(--c)}
+.opt[aria-pressed=true]::after{content:"";position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.go{display:block;width:100%;border:0;background:var(--c);color:#fff;border-radius:14px;padding:16px;font-weight:700;font-size:17px;min-height:56px;margin-top:8px}
+.go:disabled{background:#B9C7BF;cursor:default}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:12px;width:100%;min-height:44px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;padding:15px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+.fact{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}
+.chip{background:var(--soft);color:var(--c);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px}
+.ph{margin:14px 0 4px;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+/* cartões com foto */
+.pc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
+.pc .opt{grid-column:span 3;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pc .opt:nth-child(n+3){grid-column:span 2}
+.pc img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;background:var(--line)}
+.pc .opt:nth-child(n+3) img{aspect-ratio:1/1}
+.pc .opt span{display:block;padding:9px 6px 10px;font-size:15px}
+.pc .opt:nth-child(n+3) span{font-size:13px}
+.ic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ic .opt,.ic .opt:nth-child(n+3){grid-column:auto;padding:0;overflow:hidden}
+.ic img,.ic .opt:nth-child(n+3) img{aspect-ratio:4/3}
+.ic .opt span,.ic .opt:nth-child(n+3) span{font-size:14px;padding:10px 8px}
+/* níveis do ritmo */
+.lv{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:26px;margin:2px 0 8px}
+.lv i{display:block;width:8px;border-radius:2px;background:#E6DED3}
+.lv i:nth-child(1){height:8px}.lv i:nth-child(2){height:13px}.lv i:nth-child(3){height:19px}.lv i:nth-child(4){height:25px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.cal b{font-size:12px;color:var(--mute);text-align:center}
+.cal button{border:0;background:none;color:var(--ink);border-radius:10px;min-height:44px;font-weight:600;position:relative}
+.cal button:disabled{color:#B8ABA4;text-decoration:line-through;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 6px,#F6EEE8 6px 8px)}
+.cal button.tide::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--r)}
+.cal button[aria-pressed=true]{background:var(--c);color:#fff}
+.legend{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.intro{text-align:center;padding-top:18px}
+.intro .hp{margin:16px 0 14px;border-radius:20px;overflow:hidden}
+.intro .hp img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.note{font-size:13px;color:var(--mute)}
+.eta{display:flex;flex-direction:column;gap:2px;background:var(--soft);border-radius:14px;padding:12px 16px;margin:4px 0 12px}
+.eta b{font-size:17px;color:var(--c)}.eta span{color:var(--mute);font-size:14px}
+.proof{border:1.5px dashed var(--line);border-radius:14px;padding:14px;margin:14px 0;display:flex;flex-direction:column;gap:4px}.proof span{color:var(--mute);font-size:14px}
+.gets{list-style:none;padding:0;margin:0 0 10px;text-align:left}
+.gets li{position:relative;padding:5px 0 5px 30px}
+.gets li::before{content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6B52' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.go.ghost{background:transparent;color:var(--c);border:1.5px solid var(--c)}
+.lbl{display:block;font-weight:600;margin:12px 0 6px}
+.err{color:var(--r);font-size:14px;margin:8px 0 0;text-align:center}
+/* telas do app */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;background:var(--card);border:1.5px solid var(--c);border-radius:20px;padding:14px 10px 10px;margin:16px 0 6px}
+.ap{border:4px solid var(--ink);border-radius:18px;background:var(--bg);padding:8px 6px;font-size:9px;line-height:1.3;min-height:190px;display:flex;flex-direction:column;gap:5px}
+.ap.mid{min-height:214px}
+.ap h4{margin:0;font-size:10px;line-height:1.2;color:var(--r);font-weight:800}
+.ap .row{background:#fff;border-radius:7px;padding:4px 5px;display:flex;justify-content:space-between;gap:4px}
+.ap .row b{font-weight:700}
+.ap .tm{color:var(--c);font-weight:700}
+.ap .btn{background:var(--c);color:#fff;border-radius:6px;padding:4px;text-align:center;font-weight:700;margin-top:auto}
+.ap .bad{background:var(--gold);border-radius:6px;padding:4px 5px;font-weight:700}
+.capt{text-align:center;font-size:13px;color:var(--mute);margin:0 0 12px}
+.loading li{list-style:none;padding:8px 0;color:var(--mute);display:flex;gap:10px;align-items:center}
+.loading li.on{color:var(--ink);font-weight:600}
+.loading li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.loading li.on::before{background:var(--c);border-color:var(--c)}
+.day{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.day h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.day h3 span{font-size:13px;color:var(--mute);font-weight:500}
+.slot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot em{font-style:normal;font-size:13px;font-weight:700;color:var(--c)}
+.slot strong{display:block}
+.slot small{color:var(--mute);display:block;font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin:4px 4px 0 0;background:var(--soft);color:var(--c)}
+.badge.t{background:var(--r);color:#fff}
+.slot em .per{font-weight:400;color:var(--mute);font-size:12px}
+.swap{display:inline-block;margin:6px 0 0;font:inherit;font-size:13px;font-weight:700;color:var(--c);background:none;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.swap:hover{border-color:var(--c)}
+.locked .slot{filter:blur(5px);user-select:none}
+.locked{position:relative}
+.lockmsg{position:absolute;inset:auto 12px 12px 12px;background:var(--c);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;text-align:center}
+.offer{background:var(--card);color:var(--ink);border:2px solid var(--r);border-radius:22px;padding:22px;margin:18px 0}
+.offer h2{color:var(--r)}
+.offer ul{list-style:none;padding:0;margin:10px 0 14px}
+.offer li{position:relative;margin:7px 0;padding-left:28px}
+.offer li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6B52' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.price{font-size:50px;font-weight:800;line-height:1;color:var(--r)}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.sum div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.sum b{display:block;font-size:22px;color:var(--c)}
+.sum span{font-size:13px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(35,26,26,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.modal>div{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:520px;width:100%}
+.testbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:6px 10px;margin:10px 0}
+.testbar button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Carregando…</p></div>
+<div class="modal" id="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Checkout ainda não conectado</h3><p>Isto é um protótipo. Aqui entra o checkout de verdade (Pix e cartão) depois que a plataforma de pagamento for escolhida. Nada foi cobrado.</p><button class="go" id="mclose">Voltar</button></div></div>
+
+<script id="core">
+{
+/* ===== Dados dos destinos (preços de 2026 em fontes públicas, conferir antes de vender) ===== */
+const PROFILES=[
+ {id:'casal',l:'Casal'},{id:'familia',l:'Família com crianças'},{id:'amigos',l:'Amigos'},{id:'melhor',l:'Melhor idade'},{id:'solo',l:'Viajando sozinho(a)'}];
+const PEOPLE={casal:2,solo:1,melhor:2};
+const BONUS={casal:'Roteiro a Dois',familia:'Viagem com Crianças sem Perrengue',amigos:'Rolês e Noite',melhor:'Ritmo Tranquilo e Acessível',solo:'Viajando Sozinho com Segurança'};
+const FEARS=[
+ {id:'furada',l:'Gastar dinheiro em furada'},
+ {id:'fila',l:'Perder tempo em fila e lugar lotado'},
+ {id:'clima',l:'Chuva ou maré estragar o passeio'},
+ {id:'frustrar',l:'Frustrar quem vai comigo'},
+ {id:'logistica',l:'Me perder com transporte e horários'}];
+const BUDGET=[{id:1,l:'Até R$500 por dia'},{id:2,l:'R$500 a R$1.000 por dia'},{id:3,l:'R$1.000 a R$1.500 por dia'},{id:4,l:'Mais de R$1.500 por dia'}];
+const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+const CITIES={
+gramado:{
+ name:'Gramado e Canela',short:'Gramado',cls:'gramado',tide:false,filler:['Tempo livre','Compras, chocolate quente ou repetir o que mais gostou'],
+ hook:'Seu roteiro de Gramado e Canela feito pra você, dia por dia',
+ tag:'Serra Gaúcha',
+ objectives:{
+  casal:['Viver momentos românticos','Comer bem: fondue, café colonial e vinho','Pedido de namoro ou casamento','Conhecer o máximo possível','Descansar'],
+  familia:['Divertir as crianças','Ver o Natal e a neve','Conhecer o máximo possível','Comer bem sem gastar muito'],
+  amigos:['Aproveitar e dar risada','Comer e beber bem','Conhecer o máximo possível','Aventura e adrenalina'],
+  melhor:['Passear com calma e conforto','Comer bem','Ver as paisagens','Compras e chocolate'],
+  solo:['Conhecer o máximo possível','Fotos e paisagens','Comer bem','Descansar']},
+ interests:[['gastronomia','Fondue e restaurantes'],['cafe','Café colonial'],['mirantes','Mirantes e cachoeiras'],['criancas','Parques para crianças'],['chocolate','Chocolate'],['compras','Compras e malhas'],['vinho','Vinhos e Vale dos Vinhedos'],['aventura','Aventura e adrenalina'],['instagram','Lugares pra fotos'],['natal','Natal Luz e decoração']],
+ interestsBy:{
+  familia:[['kidsfood','Restaurantes com área kids'],['criancas','Atrações pras crianças'],['natal','Parques de neve e Natal'],['tematico','Restaurantes temáticos'],['chocolate','Chocolate e doces'],['mirantes','Natureza e cachoeiras']],
+  casal:[['romantico','Jantares românticos'],['gastronomia','Fondue a dois'],['instagram','Lugares pra fotos'],['cafe','Café colonial'],['mirantes','Mirantes e cachoeiras'],['vinho','Vinhos e Vale dos Vinhedos']],
+  amigos:[['aventura','Aventura e adrenalina'],['grupo','Restaurantes pra grupo'],['instagram','Lugares pra fotos'],['gastronomia','Fondue com a turma'],['mirantes','Natureza e cachoeiras'],['compras','Compras no centro']],
+  melhor:[['cafe','Café colonial'],['mirantes','Paisagens sem esforço'],['gastronomia','Restaurantes tranquilos'],['compras','Compras e malhas'],['chocolate','Chocolate'],['natal','Natal Luz e decoração']],
+  solo:[['instagram','Lugares pra fotos'],['mirantes','Mirantes e cachoeiras'],['aventura','Aventura'],['gastronomia','Comer bem'],['cafe','Café colonial'],['vinho','Vinhos']]},
+ imap:{kidsfood:['criancas','gastronomia'],tematico:['criancas','gastronomia'],grupo:['gastronomia']},
+ coupon:'Descontos de 10% a 30% em 20 atrações de Gramado e Canela (até 31/01)',
+ fbDays:n=>n<=2?'Com '+n+(n>1?' dias':' dia')+', o foco é o centro de Gramado e Canela.':n<=4?'Com '+n+' dias cabe Gramado, Canela e um dia de parques.':'Com '+n+' dias cabe até um bate-volta ao Vale dos Vinhedos.',
+ fbMonth:m=>[11,12,1].includes(m)?'Época de Natal Luz: a gente encaixa os shows.':[6,7,8].includes(m)?'Inverno: fondue, roupa de frio e plano B entram no roteiro.':'Mês anotado: clima e mala entram no roteiro.',
+ bases:[['centro','No centro de Gramado'],['gramado','Em Gramado, longe do centro'],['canela','Em Canela'],['nsei','Ainda não sei']],
+ avoid:[['height','Altura (plataformas de vidro, bondinho)'],['stairs','Escadas e caminhadas longas'],['caro','Atrações muito caras'],['cedo','Acordar muito cedo']],
+ fact:{furada:['R$259','é o ingresso do Snowland na alta temporada. Um dia de parques pra um casal passa fácil de R$600. Seu roteiro só coloca o que combina com vocês.'],
+  fila:['Natal Luz','e férias de julho lotam o centro. O roteiro põe o mais disputado logo cedo e o resto perto um do outro.'],
+  clima:['Plano B','Seu roteiro vem com atrações cobertas pra trocar na hora se o tempo virar.'],
+  frustrar:['Dia a dia','Cada dia tem um momento pensado pra quem vai com você, no ritmo que você escolheu.'],
+  logistica:['Gramado ↔ Canela','fica a uns 8 km. O roteiro junta as atrações por cidade pra você não ficar indo e voltando.']},
+ seasons:m=>m>=6&&m<=8?['Inverno','Frio de verdade, às vezes perto de 0 °C à noite. Seu guia traz o que levar na mala.']:m>=12||m<=2?['Verão','Dias quentes e noites frescas na Serra, com pancadas de chuva no fim da tarde.']:m<=5?['Outono','Dias amenos e noites frias. Boa época pra fugir das multidões.']:['Primavera','Hortênsias e flores pela cidade, temperatura agradável.'],
+ places:[
+  {n:'Centro de Gramado a pé',d:'Avenida Borges de Medeiros, Rua Coberta, Palácio dos Festivais e Rua Torta',cost:0,tags:['romantico','instagram','compras','classico'],kids:1,area:'g'},
+  {n:'Lago Negro',d:'Volta no lago; pedalinho pago à parte',cost:0,tags:['mirantes','romantico','instagram','classico'],kids:1,area:'g'},
+  {n:'Catedral de Pedra, em Canela',d:'Entrada gratuita, ótima pra fotos ao fim da tarde',cost:0,tags:['instagram','classico','romantico'],kids:1,area:'c'},
+  {n:'Parque do Caracol',d:'Cascata de 131 m. O mirante é fácil; a escadaria até a base tem mais de 900 degraus',cost:114,tags:['mirantes','classico'],kids:1,area:'c'},
+  {n:'Bondinhos Aéreos – Parques da Serra',d:'Passeio sobre o vale até a cascata',cost:120,tags:['mirantes','aventura'],height:1,kids:1,area:'c'},
+  {n:'Skyglass Canela',d:'Plataforma de vidro sobre o vale',cost:165,tags:['aventura','mirantes','instagram'],height:1,area:'c'},
+  {n:'Snowland',d:'Parque de neve coberto',cost:259,tags:['aventura','criancas','natal'],indoor:1,kids:1,area:'g'},
+  {n:'Mini Mundo',d:'Cidade em miniatura, as crianças adoram',cost:108,tags:['criancas','classico'],kids:1,area:'g'},
+  {n:'Terra Mágica Florybal',d:'Parque temático do chocolate',cost:180,tags:['criancas','chocolate'],kids:1,area:'c'},
+  {n:'Dreamland Museu de Cera',d:'Bom pra dia de chuva',cost:120,tags:['criancas','instagram'],indoor:1,kids:1,area:'g'},
+  {n:'Fábricas de chocolate e lojas de malha',d:'Degustação e compras sem pressa',cost:0,tags:['compras','chocolate'],indoor:1,kids:1,area:'g'},
+  {n:'Café colonial',d:'Refeição farta típica da Serra, no fim da tarde; dá pra pular o almoço',cost:139,pm:1,tags:['cafe','gastronomia'],kids:1,area:'g'},
+  {n:'Natal Luz',d:'Decoração e espetáculos da temporada; veja a programação do dia',cost:null,tags:['natal','classico','criancas','romantico'],kids:1,months:[10,11,12,1],area:'g'},
+  {n:'Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça',d:'Bate-volta de dia inteiro. A Maria Fumaça não sai todo dia: confira as datas antes',cost:null,full:1,tags:['vinho','gastronomia','classico'],early:1,area:'b'}],
+ nights:[
+  {n:'Fondue',d:'Das casas mais conhecidas, de R$119 a R$245 por pessoa',lvl:2,tags:['romantico','gastronomia']},
+  {n:'Jantar e chocolate quente na Rua Coberta',d:'Clima de cidade europeia, sem gastar muito',lvl:1,tags:['classico','romantico']},
+  {n:'Galeto ou massas em Canela',d:'Costuma sair mais barato que em Gramado',lvl:1,tags:['gastronomia','criancas']},
+  {n:'Noite de vinhos no centro',d:'Wine bar com tábua de queijos',lvl:3,tags:['vinho','romantico']},
+  {n:'Espetáculo noturno do Natal Luz',d:'Ingressos esgotam: compre antes',lvl:2,tags:['natal'],months:[10,11,12,1]}]
+},
+maceio:{
+ name:'Maceió',short:'Maceió',cls:'maceio',tide:true,filler:['Praia perto do hotel','Mar, água de coco e descanso'],
+ hook:'Seu roteiro de Maceió com as piscinas naturais nos dias certos de maré',
+ tag:'Alagoas',
+ objectives:{
+  casal:['Viver momentos românticos','Ver as praias mais bonitas','Descansar de verdade','Comer bem: frutos do mar'],
+  familia:['Praias seguras pras crianças','Ver as piscinas naturais','Conhecer o máximo possível','Gastar pouco'],
+  amigos:['Praia de dia, rolê de noite','Aventura: buggy e jet ski','Ver as praias mais bonitas','Gastar pouco'],
+  melhor:['Praias tranquilas e com estrutura','Ver as piscinas naturais','Passear com conforto','Comer bem'],
+  solo:['Conhecer o máximo possível','Fotos e paisagens','Descansar','Gastar pouco']},
+ interests:[['mergulho','Piscinas naturais e peixinhos'],['relax','Praia tranquila pra relaxar'],['instagram','Praias pra fotos'],['aventura','Buggy, jet ski e aventura'],['gastronomia','Frutos do mar'],['noite','Barzinho e vida noturna'],['compras','Artesanato'],['cultura','História e cultura'],['criancas','Programas pras crianças']],
+ coupon:'Desconto na Roda Gigante',
+ fbDays:n=>n<=2?'Com '+n+(n>1?' dias':' dia')+', o foco é a orla e as piscinas da Pajuçara.':n<=4?'Com '+n+' dias dá pra um dia no Gunga ou no Francês.':'Com '+n+' dias cabe até Maragogi ou Milagres.',
+ fbMonth:m=>'Mês anotado: a gente cruza com as marés baixas.',
+ bases:[['orla','Pajuçara ou Ponta Verde'],['jatiuca','Jatiúca ou Cruz das Almas'],['norte','Litoral norte (Ipioca, Paripueira)'],['milagres','Milagres ou Maragogi'],['nsei','Ainda não sei']],
+ avoid:[['boat','Enjoo em barco'],['stairs','Caminhadas longas'],['cedo','Acordar muito cedo'],['caro','Passeios muito caros']],
+ fact:{furada:['R$140','é o passeio às piscinas de Maragogi, por fora da excursão de R$120. Bate-volta de 5 horas de estrada nem sempre compensa: o roteiro diz quando vale.'],
+  fila:['Dez e jan','são os meses mais cheios. O roteiro põe as praias mais disputadas nos dias de semana.'],
+  clima:['Maré baixa','As piscinas naturais só aparecem com maré de 0,0 a 0,5 m. Quem vai no dia errado vê só mar. Seu roteiro encaixa nos dias certos.'],
+  frustrar:['Dia a dia','Cada dia tem um momento pensado pra quem vai com você, no ritmo que você escolheu.'],
+  logistica:['132 km','separam Maceió de Maragogi. O roteiro diz quando usar excursão e quando vale alugar carro.']},
+ seasons:m=>m>=4&&m<=7?['Época de chuva','De maio a julho chove mais e o mar fica mais escuro. Seu roteiro deixa plano B pronto.']:m===12||m===1?['Alta temporada','Mar azul e cidade cheia. Reserve passeios com antecedência.']:['Mar azul','De setembro a março chove menos e a água fica mais turquesa.'],
+ places:[
+  {n:'Orla de Pajuçara e Ponta Verde',d:'Calçadão, coqueiros e mar calmo; tapioca na orla',cost:0,tags:['relax','classico','instagram'],kids:1},
+  {n:'Piscinas naturais da Pajuçara',d:'Jangada de uns 15 minutos até os recifes; leve máscara de mergulho',cost:null,low:1,boat:1,tags:['mergulho','classico'],kids:1},
+  {n:'Feirinha de artesanato da Pajuçara',d:'Renda filé, castanha e cachaça',cost:0,tags:['compras'],kids:1},
+  {n:'Praia do Gunga',d:'Mirante (R$8) e falésias; buggy e jet ski à parte. Excursão a partir de R$45',cost:45,full:1,tags:['instagram','aventura','classico']},
+  {n:'Praia do Francês',d:'Lado esquerdo com piscina calma; 2 cadeiras e guarda-sol R$40. Excursão R$67',cost:67,full:1,tags:['relax','criancas'],kids:1},
+  {n:'Ipioca: piscinas de caiaque e beach club',d:'Excursão R$71; day use de beach club por volta de R$100',cost:71,full:1,low:1,tags:['mergulho','relax']},
+  {n:'Paripueira: piscinas com muitos peixes',d:'Barco às piscinas R$80; excursão R$65',cost:145,full:1,low:1,boat:1,tags:['mergulho','criancas'],kids:1},
+  {n:'Dunas de Marapé',d:'Rio e mar lado a lado. Excursão R$80 + estrutura com almoço R$150',cost:230,full:1,tags:['relax','gastronomia','instagram']},
+  {n:'Maragogi: piscinas das Galés',d:'Excursão R$120 + passeio às piscinas R$140. Longo: vale dormir lá se puder',cost:260,full:1,low:1,boat:1,early:1,tags:['mergulho','instagram','classico']},
+  {n:'São Miguel dos Milagres e Rota Ecológica',d:'Praias quase desertas. Excursão R$120',cost:120,full:1,early:1,tags:['romantico','relax','instagram']},
+  {n:'Quilombo dos Palmares',d:'História e almoço com pratos afro-indígenas. Excursão R$120',cost:120,full:1,tags:['cultura']},
+  {n:'Jaraguá e Mercado do Artesanato',d:'Bairro histórico; no mercado, redes e couro mais baratos',cost:0,indoor:1,tags:['cultura','compras'],kids:1},
+  {n:'Museu Théo Brandão',d:'Folclore e cultura de Alagoas; confira os horários',cost:null,indoor:1,tags:['cultura','criancas'],kids:1}],
+ nights:[
+  {n:'Tapioca e quiosques na orla',d:'Barato e com música ao vivo em alguns quiosques',lvl:1,tags:['classico','criancas']},
+  {n:'Peixe ou sururu no leite de coco',d:'Sururu é o prato típico das lagoas de Alagoas',lvl:2,tags:['gastronomia']},
+  {n:'Chiclete de camarão',d:'O prato mais famoso da cidade',lvl:3,tags:['gastronomia','romantico']},
+  {n:'Bares de Jatiúca e Stella Maris',d:'Onde fica a noite de Maceió',lvl:2,tags:['noite']}]
+},
+porto:{
+ name:'Porto de Galinhas',short:'Porto de Galinhas',cls:'porto',tide:true,filler:['Praia perto do hotel','Mar, água de coco e descanso'],
+ hook:'Seu roteiro de Porto de Galinhas com as piscinas naturais nos dias certos de maré',
+ tag:'Pernambuco',
+ objectives:{
+  casal:['Viver momentos românticos','Ver as praias mais bonitas','Descansar de verdade','Comer bem: frutos do mar'],
+  familia:['Praias seguras pras crianças','Ver as piscinas naturais','Conhecer o máximo possível','Gastar pouco'],
+  amigos:['Praia de dia, rolê de noite','Aventura: buggy e surfe','Ver as praias mais bonitas','Gastar pouco'],
+  melhor:['Praias tranquilas e com estrutura','Ver as piscinas naturais','Passear com conforto','Comer bem'],
+  solo:['Conhecer o máximo possível','Fotos e paisagens','Descansar','Gastar pouco']},
+ interests:[['mergulho','Piscinas naturais e peixinhos'],['relax','Praia tranquila pra relaxar'],['instagram','Praias pra fotos'],['aventura','Buggy, surfe e aventura'],['gastronomia','Frutos do mar'],['noite','Noite na vila'],['compras','Lojinhas e artesanato'],['cultura','Recife e Olinda'],['criancas','Programas pras crianças']],
+ fbDays:n=>n<=2?'Com '+n+(n>1?' dias':' dia')+', o foco é a vila, as piscinas e Muro Alto.':n<=4?'Com '+n+' dias dá pra um dia em Carneiros.':'Com '+n+' dias cabe Maragogi ou Recife e Olinda.',
+ fbMonth:m=>'Mês anotado: a gente cruza com as marés baixas.',
+ bases:[['vila','Na vila de Porto'],['muro','Muro Alto ou Cupe (resorts)'],['maracaipe','Maracaípe'],['nsei','Ainda não sei']],
+ avoid:[['boat','Enjoo em barco'],['stairs','Caminhadas longas'],['cedo','Acordar muito cedo'],['caro','Passeios muito caros']],
+ fact:{furada:['R$60','é a jangada até as piscinas naturais por adulto no Pix. No cartão sai mais caro, e na maré errada você mal entra na piscina.'],
+  fila:['Ondas de gente','chegam na vila no fim de semana. O roteiro põe as piscinas e Carneiros nos dias de semana quando dá.'],
+  clima:['Maré baixa','As piscinas naturais aparecem com maré até uns 0,5 m, e melhor perto da lua nova ou cheia. Seu roteiro encaixa nos dias certos.'],
+  frustrar:['Dia a dia','Cada dia tem um momento pensado pra quem vai com você, no ritmo que você escolheu.'],
+  logistica:['47 km','até a Praia dos Carneiros, cerca de 1 hora. O roteiro diz quando vale excursão, buggy ou carro.']},
+ seasons:m=>m>=4&&m<=7?['Época de chuva','De abril a julho chove mais. Seu roteiro deixa plano B pronto.']:m===12||m===1?['Alta temporada','Sol forte e vila cheia. Reserve passeios com antecedência.']:['Sol e mar calmo','De setembro a março é a melhor época para as piscinas naturais.'],
+ places:[
+  {n:'Vila de Porto de Galinhas',d:'Lojinhas, galinhas de artesanato e restaurantes',cost:0,tags:['compras','classico','instagram'],kids:1},
+  {n:'Piscinas naturais de jangada',d:'R$60 por adulto no Pix, R$30 de 4 a 6 anos. Uns 40 minutos na piscina; leve máscara e sandália',cost:60,low:1,boat:1,tags:['mergulho','classico'],kids:1},
+  {n:'Praia de Muro Alto',d:'Mar calmo e cristalino, protegido pelo recife',cost:0,tags:['relax','criancas'],kids:1},
+  {n:'Pontal do Cupe',d:'Piscinas rasas na maré baixa',cost:0,low:1,tags:['relax','mergulho'],kids:1},
+  {n:'Pontal de Maracaípe: cavalos-marinhos',d:'Passeio de jangada no mangue; fique pro pôr do sol',cost:null,boat:1,tags:['instagram','criancas','romantico'],kids:1},
+  {n:'Praia de Maracaípe',d:'Praia do surfe, ondas fortes',cost:0,tags:['aventura','instagram']},
+  {n:'Buggy pelas praias',d:'Privativo, R$650 por buggy até 4 pessoas (uns R$162 cada)',cost:163,tags:['aventura','classico','instagram']},
+  {n:'Praia dos Carneiros',d:'Igrejinha na areia e piscinas na maré baixa. Excursão R$160; catamarã à parte',cost:160,full:1,low:1,tags:['romantico','instagram','classico']},
+  {n:'Maragogi saindo de Porto',d:'Excursão R$160, sem opcionais. Dia longo de estrada',cost:160,full:1,low:1,boat:1,early:1,tags:['mergulho','instagram']},
+  {n:'Ilha de Santo Aleixo',d:'Mar calmo e pouca gente. R$190 com day use',cost:190,full:1,boat:1,tags:['relax','romantico']},
+  {n:'São José da Coroa Grande',d:'Piscinas parecidas com Maragogi, mais perto. R$160',cost:160,full:1,low:1,tags:['mergulho','criancas'],kids:1},
+  {n:'Recife e Olinda',d:'As duas cidades num dia. R$120',cost:120,full:1,indoor:1,tags:['cultura','instagram']},
+  {n:'Recife e Instituto Ricardo Brennand',d:'Castelo, arte e história. R$134',cost:134,full:1,indoor:1,tags:['cultura']}],
+ nights:[
+  {n:'Jantar na vila',d:'Escolha um restaurante longe da rua principal para pagar menos',lvl:1,tags:['classico','criancas']},
+  {n:'Peixe e frutos do mar à beira-mar',d:'Peça o peixe do dia',lvl:2,tags:['gastronomia','romantico']},
+  {n:'Tapioca e açaí na praça',d:'Programa barato de fim de noite',lvl:1,tags:['criancas']},
+  {n:'Bares com música ao vivo na vila',d:'Mais movimento de quinta a sábado',lvl:2,tags:['noite']}]
+}};
+
+/* ===== Maré: aproximação pela fase da lua (marés mais baixas perto da lua nova e cheia) ===== */
+const SYN=29.530588853, NEW0=Date.UTC(2000,0,6,18,14);
+function moonAge(y,m,d){const t=Date.UTC(y,m-1,d,12);let a=((t-NEW0)/864e5)%SYN;return a<0?a+SYN:a}
+function goodTide(y,m,d){const a=moonAge(y,m,d);return Math.min(a,Math.abs(a-SYN/2),SYN-a)<=2.5}
+
+/* ===== Gerador do roteiro ===== */
+const SLOT_ARR={cedo:['manha','tarde','noite'],manha:['tarde','noite'],almoco:['tarde','noite'],tarde:['noite'],noite:['noite']};
+const SLOT_DEP={cedo:[],manha:[],almoco:['manha'],tarde:['manha'],noite:['manha','tarde'],nsei:['manha']};
+const SL={manha:'Manhã',tarde:'Tarde',noite:'Noite'};
+function people(s){return PEOPLE[s.profile]||s.people||2}
+function ints(s,c){const o=[];for(const i of (s.interests||[]))o.push(...((c.imap&&c.imap[i])||[i]));return o}
+function score(p,s,c){
+ let v=0;const want=new Set([...ints(s,c),...objTags(s.objective)]);
+ if(s.worry==='sim'&&(p.cost||0)>150)v-=2;if(s.worry==='sim'&&p.cost===0)v+=.5;
+ for(const t of p.tags)if(want.has(t))v+=3;
+ if(p.tags.includes('classico'))v+=1.5;
+ if(s.profile==='familia')v+=p.kids?2:-4;
+ if(s.profile==='casal'&&p.tags.includes('romantico'))v+=1.5;
+ if(s.profile==='melhor'&&(p.tags.includes('aventura')||p.height))v-=3;
+ const cost=p.cost||0;
+ if(s.budget<=1&&cost>150)v-=3;if(s.budget<=2&&cost>200)v-=1.5;if(s.budget>=3&&cost>100)v+=.5;
+ if((s.avoid||[]).includes('caro')&&cost>150)v-=4;
+ if((s.booked||[]).includes(p.n))return 100;
+ if(p.months&&s.month&&!p.months.includes(s.month))return -99;
+ if(s.profile==='familia'&&p.full&&!p.kids)return -99;
+ if(p.months&&!s.month)v-=2;
+ if(p.months&&s.month&&p.months.includes(s.month))v+=4;
+ const av=s.avoid||[];
+ if(av.includes('height')&&p.height)return -99;
+ if(av.includes('boat')&&p.boat)return -99;
+ if(av.includes('stairs')&&p.full)v-=1;
+ if(av.includes('cedo')&&p.early)v-=3;
+ if(s.visits>=2&&p.tags.includes('classico'))v-=1.5;
+ if(c.tide&&p.low&&ints(s,c).includes('mergulho'))v+=2;
+ return v}
+function objTags(o){if(!o)return[];o=o.toLowerCase();const m=[];
+ if(/rom|pedido/.test(o))m.push('romantico');if(/com|fondue|frutos/.test(o))m.push('gastronomia','cafe');if(/crian|divert/.test(o))m.push('criancas');
+ if(/natal|neve/.test(o))m.push('natal');if(/piscina/.test(o))m.push('mergulho');if(/descans|tranquil|calma/.test(o))m.push('relax');
+ if(/aventura|buggy|adrenal/.test(o))m.push('aventura');if(/foto|paisag|bonitas/.test(o))m.push('instagram','mirantes');if(/rolê|noite|risada/.test(o))m.push('noite');
+ if(/compras|chocolate/.test(o))m.push('compras','chocolate');if(/máximo/.test(o))m.push('classico');return m}
+function dayCost(d,ppl,booked){let t=0;for(const sl of['manha','tarde']){const p=d.items[sl];if(p&&p.cost&&!(booked&&booked.has(p.n)))t+=p.cost*ppl}return t}
+function addDays(dt,n){const d=new Date(dt.y,dt.m-1,dt.d+n);return{y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate(),w:d.getDay()}}
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+
+function plan(cityId,s){
+ const c=CITIES[cityId],N=Math.min(s.days||3,8),pace=s.pace||2,ppl=people(s);
+ const ranked=c.places.map(p=>({p,v:score(p,s,c)})).filter(x=>x.v>-50).sort((a,b)=>b.v-a.v);
+ const halfs=ranked.filter(x=>!x.p.full),fulls=ranked.filter(x=>x.p.full&&!x.p.indoor);
+ const start=s.date?{y:s.date.y,m:s.date.m,d:s.date.d}:null;
+ const days=[];for(let i=0;i<N;i++){const dt=start?addDays(start,i):null;
+  let slots=['manha','tarde','noite'];
+  if(i===0)slots=SLOT_ARR[s.arr||'almoco']||SLOT_ARR.almoco;
+  if(i===N-1&&N>1)slots=SLOT_DEP[s.dep||'nsei'];
+  if(N===1)slots=(SLOT_ARR[s.arr||'cedo']||[]).filter(x=>x!=='noite'||s.dep==='noite');
+  days.push({i,dt,slots,items:{},tide:dt&&c.tide?goodTide(dt.y,dt.m,dt.d):null})}
+ const used=new Set();
+ // dias inteiros: no máximo 1 a cada 2 (intenso), 3 (equilibrado) ou 4 (lento) dias
+ const inner=Math.max(N-2,0)+(N>=2&&SLOT_ARR[s.arr||'almoco'].includes('manha')?1:0);
+ const maxFull=c.tide?(pace===3?inner:pace===2?Math.ceil(inner*.6):Math.floor(inner/3)):Math.floor(inner/(pace===3?1.5:pace===2?2.5:4));
+ const freeDays=days.filter(d=>d.slots.includes('manha')&&d.slots.includes('tarde'));
+ const booked=new Set(s.booked||[]);const maxF=Math.max(maxFull,fulls.filter(x=>booked.has(x.p.n)).length);
+ let nf=0,nl=0;const pool=fulls.slice();
+ while(nf<maxF&&pool.length){pool.sort((x,y)=>(y.v-(y.p.low?2.5*nl:0))-(x.v-(x.p.low?2.5*nl:0)));const f=pool.shift();if(f.v-(f.p.low?2.5*nl:0)<0.5)break;
+  let cand=freeDays.filter(d=>!d.full);
+  if(c.tide&&f.p.low&&start){const g=cand.filter(d=>d.tide);if(g.length)cand=g}
+  if(start){const wk=cand.filter(d=>d.dt.w>0&&d.dt.w<6);if(wk.length)cand=wk}
+  const d=cand[0];if(!d)break;d.full=f.p;used.add(f.p);nf++;if(f.p.low)nl++}
+ // meios períodos
+ const perDay=pace===1?1:2;
+ const lows=halfs.filter(x=>x.p.low),rest=halfs.filter(x=>!x.p.low);
+ for(const d of days){if(d.full){d.items.manha=d.full;d.items.tarde={n:'Continuação do passeio',d:'Volta pro hotel no fim da tarde',cost:0,tags:[]}}}
+ // piscinas no melhor dia de maré
+ for(const l of lows){if(used.has(l.p))continue;
+  let cand=days.filter(d=>!d.full&&(d.slots.includes('manha')||d.slots.includes('tarde')));
+  if(start){const g=cand.filter(d=>d.tide);if(g.length)cand=g}
+  const d=cand[0];if(!d)continue;const sl=d.slots.includes('manha')&&!d.items.manha?'manha':!d.items.tarde&&d.slots.includes('tarde')?'tarde':null;
+  if(!sl)continue;d.items[sl]=l.p;used.add(l.p)}
+ for(const d of days){if(d.full)continue;let n=Object.keys(d.items).filter(k=>k!=='noite').length;
+  for(const sl of['manha','tarde']){if(!d.slots.includes(sl)||d.items[sl])continue;
+   if(n>=perDay){d.items[sl]={n:c.filler[0],d:pace===1?'Sem pressa, no seu tempo':c.filler[1],cost:0,tags:[]};continue}
+   const x=rest.find(r=>!used.has(r.p)&&r.v>0&&!(sl==='manha'&&r.p.pm));if(!x){d.items[sl]={n:c.filler[0],d:c.filler[1],cost:0,tags:[]};continue}
+   d.items[sl]=x.p;used.add(x.p);n++}}
+ // noites
+ const lvl=Math.min(s.budget||2,3);
+ const nights=c.nights.filter(nt=>!nt.months||(s.month&&nt.months.includes(s.month)))
+  .map(nt=>({nt,v:(nt.lvl<=lvl?2:-2)+nt.tags.filter(t=>ints(s,c).includes(t)||objTags(s.objective).includes(t)).length*2+(s.profile==='familia'&&nt.tags.includes('noite')?-5:0)+(s.profile==='amigos'&&nt.tags.includes('noite')?3:0)}))
+  .sort((a,b)=>b.v-a.v);
+ let k=0;for(const d of days){if(d.slots.includes('noite')){d.items.noite=nights[k%nights.length].nt;k++}}
+ // títulos e custo
+ let total=0;
+ for(const d of days){const free=x=>!x||x.n===c.filler[0]||x.n==='Continuação do passeio';const main=!free(d.items.manha)?d.items.manha:d.items.tarde;
+  d.title=d.i===0?'Chegada'+(!free(main)?' e '+main.n:''):d.i===N-1&&N>1?'Último dia'+(!free(d.items.manha)?' e '+d.items.manha.n:''):(!free(main)?main.n:'Dia livre');
+  d.cost=dayCost(d,ppl,booked);total+=d.cost}
+ const planB=c.places.filter(p=>p.indoor&&!(p.months&&s.month&&!p.months.includes(s.month)));
+ const av=s.avoid||[];const left=[];
+ for(const p of c.places){if(used.has(p))continue;let why=null;
+  if(av.includes('height')&&p.height)why='Tem altura, e você pediu pra evitar';
+  else if(av.includes('boat')&&p.boat)why='É de barco, e você pediu pra evitar';
+  else if(p.months&&s.month&&!p.months.includes(s.month))why='Não acontece em '+MONTHS[s.month-1].toLowerCase();
+  else if(s.profile==='familia'&&!p.kids)why='Não é bom pra criança pequena';
+  else{const x=ranked.find(r=>r.p===p);if(x&&x.v>2)why='Combina com você, mas não coube no ritmo escolhido'}
+  if(why)left.push({n:p.n,why,v:(ranked.find(r=>r.p===p)||{v:0}).v})}
+ left.sort((a,b)=>b.v-a.v);
+ const alts=halfs.map(x=>x.p).filter(p=>!used.has(p));
+ return{days,total,ppl,planB,left:left.slice(0,5),alts,booked,unknownPrices:[...used].filter(p=>p.cost==null).length}
+}
+if(typeof module!=='undefined')module.exports={CITIES,plan,goodTide,moonAge,dayCost};
+self.RE={CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
+}
+</script>
+
+<script>
+{
+const {CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=self.RE;
+const app=document.getElementById('app');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$'+Math.round(n).toLocaleString('pt-BR');
+const HASH={gramado:'gramado',maceio:'maceio',porto:'porto-de-galinhas'};
+let S={city:'gramado',step:0,a:{},full:false};
+/* fotos provisórias (tiradas do quiz do Guia do Pobre; trocar antes de ir ao ar) */
+const IMG=n=>(location.pathname.startsWith('/quiz')?'/quiz/img/':'img/')+n+'.jpg';
+const PROF_IMG={casal:'casal',familia:'familia',amigos:'amigos',melhor:'melhoridade',solo:'solo'};
+const OBJ_IMG={casal:'casal-balanco',familia:'familia-ursos',amigos:'amigos-portico',melhor:'melhoridade',solo:'solo'};
+const PEOPLE_IMG={familia:'familia-neve',amigos:'amigos-roda'};
+const INT_IMG={familia:{kidsfood:'familia-fazenda',criancas:'familia-personagens',natal:'familia',tematico:'familia-ursos',chocolate:'centro-gramado',mirantes:'solo'},
+ casal:{romantico:'casal-centro',gastronomia:'casal-rua',instagram:'casal',cafe:'casal-jardim',mirantes:'casal-balanco',vinho:'centro-gramado'},
+ amigos:{aventura:'solo',grupo:'amigos-roda',instagram:'amigos-portico',gastronomia:'amigos',mirantes:'casal-balanco',compras:'centro-gramado'},
+ melhor:{cafe:'melhoridade',mirantes:'solo',gastronomia:'familia-fazenda',compras:'centro-gramado',chocolate:'casal-rua',natal:'familia'},
+ solo:{instagram:'solo',mirantes:'casal-balanco',aventura:'amigos-roda',gastronomia:'centro-gramado',cafe:'casal-jardim',vinho:'casal-rua'}};
+const LV_COL={1:'#2E9E5B',2:'#D99A00',3:'#E36A0C'};
+const maskTel=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,11);if(!d)return'';if(d.length<3)return'('+d;const a='('+d.slice(0,2)+') ',r=d.slice(2);if(r.length<=4)return a+r;if(d.length<=10)return a+r.slice(0,4)+'-'+r.slice(4);return a+r.slice(0,5)+'-'+r.slice(5)};
+const telOk=v=>/^\d{2}9\d{8}$/.test(String(v||'').replace(/\D/g,''));
+
+/* ---------- ilustrações ---------- */
+const ART={
+gramado:`<svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#8a2b47"/><circle cx="320" cy="44" r="22" fill="#ffd9a0"/><path d="M0 110 Q80 60 170 100 T400 85 V170 H0Z" fill="#4c1426"/><path d="M0 135 Q120 100 230 130 T400 120 V170 H0Z" fill="#33101b"/><g fill="#1f3a2a"><path d="M60 120 l14 -40 l14 40z"/><path d="M330 118 l12 -34 l12 34z"/><path d="M355 125 l10 -28 l10 28z"/></g><g><rect x="150" y="96" width="70" height="44" fill="#f6e4d0"/><path d="M142 98 L185 62 L228 98z" fill="#f0624d"/><rect x="178" y="114" width="14" height="26" fill="#6b1f35"/><rect x="158" y="106" width="12" height="10" fill="#ffd27a"/><rect x="200" y="106" width="12" height="10" fill="#ffd27a"/></g><g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="2"/><circle cx="110" cy="50" r="1.5"/><circle cx="250" cy="24" r="2"/><circle cx="200" cy="40" r="1.5"/></g></svg>`,
+maceio:`<svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#00a3a8"/><circle cx="80" cy="46" r="24" fill="#ffd166"/><rect y="98" width="400" height="72" fill="#00727c"/><path d="M0 104 Q50 96 100 104 T200 104 T300 104 T400 104" stroke="#b8f2ee" stroke-width="3" fill="none"/><ellipse cx="250" cy="128" rx="60" ry="10" fill="#4fd1c5" opacity=".7"/><path d="M0 150 Q120 128 260 150 T400 146 V170 H0Z" fill="#f6d8a8"/><g><path d="M340 150 Q336 100 350 70" stroke="#6b4423" stroke-width="6" fill="none"/><path d="M350 70 q-30 -8 -44 10 M350 70 q28 -12 44 4 M350 70 q-12 -26 -34 -24 M350 70 q16 -26 36 -20" stroke="#2a7f3f" stroke-width="7" fill="none" stroke-linecap="round"/></g><g><path d="M160 118 h60 l-8 10 h-44z" fill="#ff8552"/><path d="M190 116 V74 L222 112z" fill="#fff"/></g></svg>`,
+porto:`<svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#3c8de0"/><circle cx="310" cy="42" r="22" fill="#ffd166"/><rect y="96" width="400" height="74" fill="#0d5aa7"/><g fill="#5fd3e8" opacity=".75"><ellipse cx="110" cy="122" rx="48" ry="9"/><ellipse cx="270" cy="134" rx="40" ry="7"/></g><path d="M0 154 Q100 136 220 154 T400 150 V170 H0Z" fill="#f6d8a8"/><g><path d="M60 128 h70 l-9 11 h-52z" fill="#ff5d73"/><path d="M96 126 V76 L136 122z" fill="#fff"/><path d="M96 126 V88 L70 122z" fill="#ffe3e8"/></g><g><path d="M360 154 Q356 112 368 86" stroke="#6b4423" stroke-width="6" fill="none"/><path d="M368 86 q-28 -6 -40 10 M368 86 q26 -10 38 6 M368 86 q-10 -24 -30 -22" stroke="#2a7f3f" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg>`};
+
+/* ---------- passos do quiz ---------- */
+function steps(c){const a=S.a,fam=a.profile==='familia',grp=fam||a.profile==='amigos';
+ const L=[
+ {intro:1,hero:1},
+ {k:'profile',q:'Com quem você vai viajar?',sub:'Assim o roteiro já vem no ritmo certo pra quem vai junto.',o:PROFILES.map(p=>[p.id,p.l]),photo:'pc',im:id=>PROF_IMG[id]},
+ grp&&{k:'people',img:PEOPLE_IMG[a.profile],q:'Quantas pessoas vão, contando você?',o:[[3,'3'],[4,'4'],[5,'5'],[6,'6 ou mais']],g:'g2'},
+ fam&&{k:'kids',multi:1,img:'familia-personagens',q:'Qual a idade das crianças?',sub:'Marque todas as faixas. O preço dos ingressos muda por idade.',o:[['bebe','0 a 3 anos'],['peq','4 a 7 anos'],['med','8 a 11 anos'],['teen','12 a 17 anos']],g:'g2'},
+ {k:'days',q:'Quantos dias vai durar a viagem?',o:[1,2,3,4,5,6,7,8].map(n=>[n,n===8?'8 ou mais':n+(n>1?' dias':' dia')]),g:'g2'},
+ {k:'objective',img:OBJ_IMG[a.profile],q:'Qual o seu maior objetivo nessa viagem?',sub:'Isso define o que vem primeiro no seu roteiro.',o:(c.objectives[a.profile]||c.objectives.casal).map(x=>[x,x])},
+ {k:'worry',q:'O orçamento é uma preocupação pra você?',o:[['sim','Sim, não quero gastar com furada'],['nao','Não, quero aproveitar o máximo']]},
+ {k:'interests',multi:1,q:'Selecione tudo que você quer no roteiro',sub:'Pode marcar mais de uma.',o:(c.interestsBy&&c.interestsBy[a.profile])||c.interests,photo:'ic',im:id=>(INT_IMG[a.profile]||{})[id]||'centro-gramado'},
+ {info:'app'},
+ {k:'month',q:'Em que mês vai ser a viagem?',sub:'O mês muda o clima, a mala, os preços e, nas praias, as marés.',o:[...MONTHS.map((m,i)=>[i+1,m]),[0,'Ainda não sei']],g:'g3'},
+ a.month>0&&{k:'date',cal:1,q:'Que dia você chega?',sub:c.tide?'Os pontinhos marcam os dias de maré mais baixa do mês, bons pras piscinas naturais.':'Com a data certa a gente encaixa cada passeio num dia em que ele funciona.'},
+ {k:'knowt',q:'Já sabe que horas chega e vai embora?',sub:'Se não souber, o 1º e o último dia ficam mais leves.',o:[['sim','Sim, já sei'],['nao','Ainda não sei']],g:'g2'},
+ a.knowt==='sim'&&{k:'arr',q:'Que horas você chega no 1º dia?',sub:'Pode ser aproximado.',o:[['cedo','Bem cedo','até 9h'],['manha','De manhã','9h ao meio-dia'],['almoco','Na hora do almoço','meio-dia às 14h'],['tarde','À tarde','14h às 18h'],['noite','À noite','depois das 18h']]},
+ a.knowt==='sim'&&a.days>1&&{k:'dep',q:'E que horas vai embora no último dia?',o:[['cedo','Bem cedo','até 9h'],['manha','De manhã','9h ao meio-dia'],['almoco','Na hora do almoço','meio-dia às 14h'],['tarde','À tarde','14h às 18h'],['noite','À noite','depois das 18h']]},
+ {k:'base',q:'Onde você vai ficar hospedado?',sub:'Assim o roteiro começa perto de você.',o:c.bases},
+ {k:'transport',q:'Como você vai se locomover?',o:[['carro','Carro'],['app','Táxi ou aplicativo'],['excursao','Excursões e transfer'],['pe','A pé'],['nsei','Ainda não sei']],g:'g2'},
+ {k:'booked',multi:1,none:1,q:'Já comprou algum passeio?',sub:'Marque os que já estão pagos. A gente encaixa no roteiro e não soma no custo.',o:c.places.filter(p=>p.cost!==0&&!(p.months&&a.month&&!p.months.includes(a.month))).map(p=>[p.n,p.n]),noneL:'Ainda não comprei nada'},
+ {k:'pace',lv:1,q:'Qual ritmo de passeio você prefere?',o:[[1,'Fácil','1 passeio por dia'],[2,'Equilibrado','2 por dia'],[3,'Difícil','ver o máximo']],g:'g3'},
+ {k:'budget',q:'Quanto pretende gastar por dia, somando todos?',o:BUDGET.map(b=>[b.id,b.l]),g:'g2'},
+ {k:'avoid',multi:1,none:1,q:'Tem algo que a gente deve evitar?',sub:'Ninguém quer um passeio que não aproveita.',o:c.avoid,g:'g2'},
+ {k:'name',text:1,q:'Como você se chama?',sub:'Seu roteiro vai com seu nome.'},
+ {k:'phone',tel:1,q:'Pra onde mandamos seu plano e os cupons?',sub:'Seu WhatsApp com DDD. Neste protótipo nada é enviado.'},
+ {load:1},
+ {result:1}];
+ return L.filter(Boolean)}
+
+/* ---------- render ---------- */
+function render(){
+ document.body.className=S.city?CITIES[S.city].cls:'';
+ if(!S.city||!CITIES[S.city])S.city='gramado';
+ const c=CITIES[S.city],L=steps(c);S.step=Math.min(S.step,L.length-1);const st=L[S.step];
+ const pct=Math.round(S.step/(L.length-1)*100);
+ const top=st.hero?'':`<div class="top"><button class="back" id="back" aria-label="Voltar para a etapa anterior">‹ Voltar</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>`;
+ let h='';
+ if(st.intro)h=introHTML(c);
+ else if(st.hero)h=`<div class="hero"><button class="back" id="home" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">‹ Destinos</button><div style="margin-top:14px"><span class="tag">${esc(c.tag)} · Roteiro Personalizado</span></div><h1>${esc(c.hook)}</h1><p style="opacity:.9">Responda umas perguntas rápidas e veja o primeiro dia do seu roteiro na hora, de graça.</p>${ART[S.city]}</div><div class="screen"><h2>${esc(st.q)}</h2>${opts(st)}<p class="note">Leva uns 2 minutos.</p></div>`;
+ else if(st.info==='app')h=infoApp(c);
+ else if(st.info==='obj')h=infoObj(c);
+ else if(st.info==='fear')h=infoFear(c);
+ else if(st.cal)h=cal(c,st);
+ else if(st.text)h=`<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><input type="text" id="name" autocomplete="given-name" placeholder="Seu primeiro nome" value="${esc(S.a.name||'')}"><button class="go" id="next" ${S.a.name?'':'disabled'}>Continuar</button></div>`;
+ else if(st.tel)h=`<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><label class="lbl" for="phone" style="text-align:center">Seu WhatsApp</label><input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" value="${esc(maskTel(S.a.phone||''))}"><p class="err" id="perr" hidden>Confira o número: DDD + 9 dígitos do celular.</p><button class="go" id="next" ${telOk(S.a.phone)?'':'disabled'}>Continuar</button></div>`;
+ else if(st.load)h=loading(c);
+ else if(st.result)h=result(c);
+ else h=`<div class="screen">${st.img?`<figure class="ph"><img src="${IMG(st.img)}" alt=""></figure>`:''}<h2>${esc(st.q)}</h2>${st.sub?`<p class="sub">${esc(st.sub)}</p>`:''}${opts(st)}${st.multi?`<button class="go" id="next" ${(S.a[st.k]||[]).length||st.none?'':'disabled'}>${st.none&&!(S.a[st.k]||[]).length?(st.noneL||'Nada a evitar'):'Continuar'}</button>`:''}</div>`;
+ app.innerHTML=`<div class="wrap">${top}${h}</div>`;
+ bind(st,L);
+ save()}
+
+function opts(st){const v=S.a[st.k];const on=id=>st.multi?(v||[]).includes(id):v===id;
+ if(st.photo)return `<div class="pc ${st.photo==='ic'?'ic':''}">${st.o.map(([id,l])=>`<button class="opt" data-v="${esc(JSON.stringify(id))}" aria-pressed="${on(id)}"><img src="${IMG(st.im(id))}" alt="" loading="lazy"><span>${esc(l)}</span></button>`).join('')}</div>`;
+ const bars=n=>`<span class="lv" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?` style="background:${LV_COL[n]}"`:''}></i>`).join('')}</span>`;
+ return `<div class="opts ${st.g||''}">${st.o.map(([id,l,sm])=>`<button class="opt" data-v="${esc(JSON.stringify(id))}" aria-pressed="${on(id)}">${st.lv?bars(id):''}${esc(l)}${sm?`<small>${esc(sm)}</small>`:''}</button>`).join('')}</div>`}
+
+function qCount(c){const L=steps(c);return L.filter(x=>x.k).length+(S.a.month?0:1)}
+function infoApp(c){const a=S.a,opt=(c.interestsBy&&c.interestsBy[a.profile])||c.interests;const ch=(a.interests||[]).map(i=>(opt.find(o=>o[0]===i)||[0,i])[1]);
+ const inc=['Roteiro dia a dia com horário em cada parada','Mapa com a rota e a ordem das paradas','Quanto custa cada dia, por pessoa',c.tide?'Piscinas naturais nos dias de maré baixa':'Plano B pra chuva e o que levar na mala',c.coupon||'Cupons de desconto quando houver'];
+ const f=ch[0]||'Lago Negro';
+ return `<div class="screen"><h2>No seu roteiro vai ter tudo isso</h2>${ch.length?`<div class="chips">${ch.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
+ <div class="apps" aria-hidden="true">
+  <div class="ap"><h4>Dia 1</h4><div class="row"><span class="tm">9h</span><b>Rua Coberta</b></div><div class="row"><span class="tm">14h</span><b>${esc(f)}</b></div><div class="row"><span class="tm">19h30</span><b>Jantar</b></div><div class="btn">Ver o dia</div></div>
+  <div class="ap mid"><h4>Seu dia de hoje</h4><div class="bad">Dia 1: chegada e o centro de Gramado</div><div class="row"><span>Mapa da rota</span><b>4 paradas</b></div><div class="row"><span>Descontos</span><b>até 30%</b></div><div class="row"><span>Clima</span><b>Plano B</b></div><div class="btn">Abrir roteiro</div></div>
+  <div class="ap"><h4>Quanto custa</h4>${[70,95,40].map((w,i)=>`<div class="row" style="flex-direction:column"><span>Dia ${i+1}</span><i style="display:block;height:6px;border-radius:3px;background:var(--gold);width:${w}%"></i></div>`).join('')}<div class="row"><span>Grátis</span><b>3 paradas</b></div></div>
+ </div><p class="capt">Tudo no seu celular, um dia de cada vez.</p>
+ <ul class="gets">${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="go" id="next">Continuar</button></div>`}
+function fbText(c,k,v){const a=S.a,n=x=>(Array.isArray(x)?x.length:0);
+ const P={casal:'Roteiro a dois: jantares e lugares românticos vêm primeiro.',familia:'Roteiro em família: ritmo de criança e atrações que elas amam.',amigos:'Roteiro de turma: programas pra grupo e custo por pessoa.',melhor:'Roteiro com calma: menos escadas e mais conforto.',solo:'Roteiro solo: lugares fáceis de chegar sozinho.'};
+ switch(k){
+ case'profile':return P[v];
+ case'people':return 'Anotado: '+(v>=6?'6 ou mais':v)+' pessoas. O custo sai pro grupo todo.';
+ case'kids':return (v||[]).includes('bebe')?'Com criança pequena, a gente evita fila longa e mostra o preço por idade.':'Anotado: o roteiro mostra o preço por idade das crianças.';
+ case'days':return c.fbDays?c.fbDays(v):'';
+ case'objective':return 'Seu objetivo vem primeiro: '+v+'.';
+ case'worry':return v==='sim'?'Anotado: a gente mostra o que é grátis e o que vale o preço.':'Anotado: a gente prioriza as melhores experiências.';
+ case'interests':return n(v)?n(v)+(n(v)>1?' escolhas anotadas. Cada uma vira parada no roteiro.':' escolha anotada. Ela vira parada no roteiro.'):'';
+ case'month':return v>0?(c.fbMonth?c.fbMonth(v):''):'Sem problema: dá pra escolher a data depois.';
+ case'date':return v?('Chegada em '+v.d+'/'+v.m+' anotada.'+(c.tide&&goodTide(v.y,v.m,v.d)?' Esse dia tem maré boa.':'')):'';
+ case'knowt':return v==='nao'?'Sem problema: o 1º e o último dia ficam mais leves.':'';
+ case'arr':case'dep':return 'Horário anotado: o dia se ajusta a ele.';
+ case'base':return 'O roteiro começa perto de onde você fica.';
+ case'transport':return ({carro:'Com carro, entram bate-voltas e dicas de estacionamento.',pe:'A pé: paradas perto umas das outras.',app:'Com aplicativo, a gente junta paradas pra economizar corridas.',excursao:'Com excursões, os passeios caem nos dias de saída.',nsei:'Sem problema, dá pra decidir depois.'})[v];
+ case'booked':return n(v)?n(v)+' passeio(s) já pago(s): entram no roteiro e saem da conta.':'Anotado: nada comprado ainda.';
+ case'pace':return ({1:'Ritmo tranquilo: 1 passeio por dia.',2:'Ritmo equilibrado: 2 passeios por dia.',3:'Ritmo intenso: o máximo que couber.'})[v];
+ case'budget':return 'Gasto anotado: o custo de cada dia aparece no roteiro.';
+ case'avoid':return n(v)?'Vamos deixar de fora o que você marcou.':'Anotado: nada a evitar.';
+ case'name':return v?'Prazer, '+v+'!':'';
+ }return ''}
+function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.info||p.intro)return '';if(p.k){const t=fbText(c,p.k,S.a[p.k]);return t?`<div class="fb" role="status">✓ ${esc(t)}</div>`:''}}return ''}
+function introHTML(c){const n=qCount(c),min=Math.max(2,Math.round(n*7/60));const lt=S.later;
+ return `<div class="intro"><h1>${esc(c.hook)}</h1><span class="pill">Roteiro dia a dia + cupons de desconto</span><div class="hp"><img src="${IMG('centro-gramado')}" alt="Centro de Gramado, com a Igreja de São Pedro"></div><p>Responda o quiz e veja o primeiro dia do seu roteiro na hora, de graça.</p>
+ <div class="eta"><b>Uns ${min} minutos</b><span>${n} perguntas rápidas, quase todas de tocar</span></div>
+ <ul class="gets"><li>Roteiro dia a dia com horário em cada parada</li><li>Quanto vai custar e onde dá pra economizar</li><li>${c.tide?'Piscinas naturais nos dias de maré baixa':'Plano B pra chuva e o que abre em cada dia'}</li></ul>
+ <button class="go" id="start">Começar agora</button>
+ <button class="go ghost" id="later">Fazer o quiz mais tarde</button>
+ ${lt?`<p class="note" style="margin-top:10px">Lembrete marcado: ${esc(lt.quando)} por ${lt.canal==='wa'?'WhatsApp':'e-mail'}. Neste protótipo nada é enviado.</p>`:''}
+ </div>
+ <div class="modal" id="lmodal" hidden><div role="dialog" aria-modal="true" aria-labelledby="lt">
+  <div id="lform"><h3 id="lt">A gente te lembra depois</h3><p class="note" style="margin-top:-6px">Seu quiz fica guardado. Escolha por onde e quando quer o lembrete.</p>
+  <div class="opts g2" role="radiogroup" aria-label="Canal"><button class="opt" data-ch="wa" aria-pressed="true">WhatsApp</button><button class="opt" data-ch="mail" aria-pressed="false">E-mail</button></div>
+  <label class="lbl" for="lval" id="llab">Seu WhatsApp</label><input type="tel" id="lval" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="(00) 00000-0000">
+  <div class="opts g3" role="radiogroup" aria-label="Quando" style="margin-top:12px"><button class="opt" data-q="hoje à noite" aria-pressed="true">Hoje à noite</button><button class="opt" data-q="amanhã de manhã" aria-pressed="false">Amanhã cedo</button><button class="opt" data-q="no fim de semana" aria-pressed="false">Fim de semana</button></div>
+  <p class="err" id="lerr" hidden>Confira o número ou o e-mail.</p>
+  <button class="go" id="lsend">Me lembrar</button><p class="note">Usamos só pra este lembrete. Neste protótipo nada é enviado.</p><button class="link" id="lclose">Agora não</button></div>
+  <div id="ldone" hidden><h3>Lembrete marcado</h3><p id="ldtxt"></p><button class="go" id="lstart">Prefiro começar agora</button><button class="link" id="lclose2">Fechar</button></div>
+ </div></div>`}
+function infoObj(c){const o=S.a.objective||'';const p=PROFILES.find(x=>x.id===S.a.profile);
+ return `<div class="screen"><h2>Boa escolha. É pra isso que seu roteiro vai trabalhar.</h2><div class="chips"><span class="chip">${esc(p?p.l:'')}</span><span class="chip">${esc(S.a.days===8?'8+ dias':S.a.days+' dia(s)')}</span><span class="chip">${esc(o)}</span></div><div class="fact"><p>Em vez de uma lista genérica de "o que fazer em ${esc(c.short)}", você recebe <b>a ordem dos passeios, dia por dia</b>, com horários, quanto custa cada um e o que pular.</p><p style="margin:0">Tudo montado com as suas respostas, não com um modelo pronto.</p></div><button class="go" id="next">Continuar</button></div>`}
+
+function infoFear(c){const f=c.fact[S.a.fear]||c.fact.furada;
+ return `<div class="screen"><h2>Faz sentido se preocupar com isso.</h2><div class="fact warn"><div class="big">${esc(f[0])}</div><p style="margin-top:8px">${esc(f[1])}</p></div><div class="placeholder">Espaço para um depoimento real de cliente.<br><span class="note">Use só depoimentos verdadeiros, com autorização.</span></div><button class="go" id="next">Continuar</button></div>`}
+
+function cal(c,st){const y=calYear(S.a.month),m=S.a.month,first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),sel=S.a.date;
+ let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+ const now=new Date(),past=d=>y===now.getFullYear()&&m===now.getMonth()+1&&d<now.getDate();
+ for(let d=1;d<=n;d++){const t=c.tide&&goodTide(y,m,d);const on=sel&&sel.d===d&&sel.m===m;cells+=`<button class="${t?'tide':''}" data-d="${d}" ${past(d)?'disabled':''} aria-pressed="${!!on}" aria-label="${d} de ${MONTHS[m-1]}${past(d)?', já passou':''}${t?', maré baixa':''}">${d}</button>`}
+ const hasPast=y===now.getFullYear()&&m===now.getMonth()+1&&now.getDate()>1;
+ return `<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><p style="font-weight:700;margin-bottom:6px;text-align:center">${MONTHS[m-1]} de ${y}</p><div class="cal">${['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>${hasPast?'<p class="legend">Os dias riscados já passaram.</p>':''}${c.tide?'<p class="legend">● maré mais baixa (estimativa pela lua; o guia final usa a tábua da Marinha)</p>':''}<button class="go" id="next" ${sel?'':'disabled'}>Continuar</button><button class="link" id="skip">Ainda não sei o dia</button></div>`}
+function calYear(m){const now=new Date(),y=now.getFullYear();return m<now.getMonth()+1?y+1:y}
+
+function loading(c){const a=S.a;const items=['Lendo seu perfil: '+(PROFILES.find(p=>p.id===a.profile)||{l:''}).l,
+ c.tide?'Cruzando suas datas com as marés baixas':'Conferindo o que abre nas suas datas',
+ 'Separando o que combina com: '+((a.interests||[]).length?(a.interests||[]).length+' interesses seus':'seu objetivo'),
+ 'Encaixando tudo no ritmo '+(a.pace===1?'tranquilo':a.pace===3?'intenso':'equilibrado'),
+ 'Calculando quanto vai custar'];
+ return `<div class="screen"><h2>Primeiros passos do seu plano${a.name?', '+esc(a.name):''}…</h2><ul class="loading" id="ld" style="padding:0">${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="proof"><b>Quem já viajou com a gente</b><span>Espaço pros prints reais dos primeiros clientes. Neste protótipo fica vazio de propósito.</span></div><button class="go" id="next" disabled>Aguarde…</button></div>`}
+
+function when(d,k,p){if(d.full&&k==='manha')return p.early?'6h30':'7h30';if(d.full&&k==='tarde')return 'Até 17h';
+ if(p.low)return 'Maré baixa';if(k==='manha')return '9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(S.a.arr==='almoco'||S.a.arr==='tarde')?'15h':'14h');return '19h30'}
+function dayHTML(d,locked,r){const sl=['manha','tarde','noite'].filter(k=>d.items[k]);
+ const date=d.dt?`${d.dt.d}/${d.dt.m} · ${['dom','seg','ter','qua','qui','sex','sáb'][d.dt.w]}`:'';
+ const body=sl.length?sl.map(k=>{const p=d.items[k];const b=[];const bk=r&&r.booked.has(p.n);if(bk)b.push('<span class="badge t">já comprado</span>');if(p.low)b.push('<span class="badge t">depende da maré</span>');if(bk){}else if(p.cost===0&&p.tags.length)b.push('<span class="badge">grátis</span>');else if(p.cost)b.push(`<span class="badge">≈ ${brl(p.cost)} por pessoa</span>`);if(p.indoor)b.push('<span class="badge">coberto</span>');
+  const sw=!locked&&r&&k!=='noite'&&!d.full&&!bk&&r.alts.length?`<button class="swap" data-sw="${d.i}-${k}">Trocar</button>`:'';
+  return `<div class="slot"><em>${when(d,k,p)}<br><span class="per">${({manha:'manhã',tarde:'tarde',noite:'noite'})[k]}</span></em><div><strong>${esc(p.n)}</strong>${p.d?`<small>${esc(p.d)}</small>`:''}${b.join('')}${sw}</div></div>`}).join(''):`<div class="slot"><em>Dia</em><div><strong>Check-out e viagem de volta</strong></div></div>`;
+ return `<div class="day ${locked?'locked':''}"><h3>Dia ${d.i+1}${d.title?': '+esc(d.title):''} <span>${date}${d.tide?' · maré boa':''}${d.cost?' · ≈ '+brl(d.cost)+' no dia':''}</span></h3>${body}${locked?'<div class="lockmsg">Liberado no guia completo</div>':''}</div>`}
+
+function applyOv(r,c){for(const [key,nm] of Object.entries(S.ov||{})){const [i,k]=key.split('-');const d=r.days[+i];const p=c.places.find(x=>x.n===nm);if(d&&p&&!d.full)d.items[k]=p}
+ const inPlan=new Set();r.days.forEach(d=>['manha','tarde'].forEach(k=>d.items[k]&&inPlan.add(d.items[k])));r.alts=r.alts.filter(p=>!inPlan.has(p));
+ r.total=0;for(const d of r.days){d.cost=dayCost(d,r.ppl,r.booked);r.total+=d.cost}return r}
+function result(c){const a=S.a,r=applyOv(plan(S.city,a),c);const n=r.days.length;
+ const perDay=(39.9/n).toFixed(2).replace('.',',');
+ const tideDays=r.days.filter(d=>d.tide).length;
+ const showAll=S.full;
+ return `<div class="screen"><h2>${a.name?esc(a.name)+', seu':'Seu'} roteiro de ${esc(c.short)} está pronto</h2>
+ <div class="chips">${[PROFILES.find(p=>p.id===a.profile)?.l,n+' dia(s)',a.month?MONTHS[a.month-1]:'',a.objective].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+ <div class="sum"><div><b>${r.total?brl(r.total):'—'}</b><span>passeios e ingressos previstos para ${r.ppl} pessoa(s)${r.unknownPrices?', fora '+r.unknownPrices+' com preço a confirmar':''}</span></div><div><b>${c.tide?(a.date?tideDays+' de '+n:'—'):r.planB.length}</b><span>${c.tide?(a.date?'dias com maré boa pras piscinas':'escolha a data pra ver as marés'):'opções de plano B pra chuva'}</span></div></div>
+ <p class="sub">Veja o primeiro dia completo. O resto do roteiro vem no guia.</p>
+ <div class="testbar"><span>Modo de teste</span><button id="toggle">${showAll?'Bloquear dias 2+':'Ver roteiro inteiro'}</button></div>
+ ${r.days.map((d,i)=>dayHTML(d,i>0&&!showAll,r)).join('')}
+ ${showAll&&r.left.length?`<div class="day"><h3>Ficou de fora, e por quê</h3>${r.left.map(x=>`<div class="slot"><em>Fora</em><div><strong>${esc(x.n)}</strong><small>${esc(x.why)}</small></div></div>`).join('')}</div>`:''}
+ ${showAll&&r.planB.length?`<div class="day"><h3>Plano B se chover</h3>${r.planB.map(p=>`<div class="slot"><em>Coberto</em><div><strong>${esc(p.n)}</strong><small>${esc(p.d||'')}</small></div></div>`).join('')}</div>`:''}
+ <div class="offer"><h2>Guia completo de ${esc(c.short)}</h2>
+ <ul>
+ <li>Seu roteiro de ${n} dia(s) com horários, ordem e mapa de cada parada</li>
+ ${c.tide?'<li>Piscinas naturais marcadas nos dias e horários de maré baixa, pela tábua da Marinha</li>':'<li>Atrações encaixadas nos dias em que funcionam, com a agenda da temporada</li>'}
+ <li>Quanto vai custar cada dia e onde economizar</li>
+ <li>Plano B pra chuva e o que levar na mala em ${a.month?MONTHS[a.month-1].toLowerCase():'sua época'}</li>
+ <li>Bônus do seu perfil: ${esc(BONUS[a.profile]||'')}</li>
+ <li>Troque passeios e refaça o roteiro quantas vezes quiser, inclusive se as datas mudarem</li>
+ </ul>
+ <div class="price">R$39,90</div><p style="opacity:.9">Pagamento único. Dá R$${perDay} por dia de viagem.</p>
+ <button class="go" id="buy">Quero meu guia completo</button>
+ <p class="note" style="color:#fff;opacity:.8;margin-top:10px">Garantia de 7 dias: se não gostar, devolvemos o valor.</p></div>
+ <p class="note">Preços de 2026 tirados de guias de viagem públicos, por pessoa; confira antes de comprar. Horários são sugestões. Maré estimada pela fase da lua neste protótipo.</p>
+ <button class="link" id="restart">Refazer o quiz</button></div>`}
+
+function home(){app.innerHTML=`<div class="home"><header><h1>Roteiro Personalizado</h1><p style="margin:0;opacity:.9">Protótipo dos quizzes. Escolha um destino pra testar o funil como um cliente.</p></header><div class="cities">${Object.entries(CITIES).map(([id,c])=>`<button class="city" data-c="${id}" style="--cc:${id==='gramado'?'#6b1f35':id==='maceio'?'#00727c':'#0d5aa7'}">${ART[id]}<div><h3>${esc(c.name)}</h3><p>${esc(c.tag)}</p></div></button>`).join('')}</div><p class="note" style="margin-top:16px">Nome da marca, preço e garantia são provisórios. O checkout ainda não está ligado.</p></div>`;
+ app.querySelectorAll('.city').forEach(b=>b.onclick=()=>{S={city:b.dataset.c,step:0,a:{},full:false};location.hash=HASH[S.city];render();scrollTo(0,0)});save()}
+
+/* ---------- eventos ---------- */
+function next(){S.step++;render();scrollTo(0,0)}
+function bind(st,L){
+ const $=id=>document.getElementById(id);
+ $('back')&&($('back').onclick=()=>{if(L[S.step-1]?.load)S.step--;S.step=Math.max(0,S.step-1);render()});
+ $('home')&&($('home').onclick=()=>{S.city=null;history.replaceState(null,'',location.pathname+location.search);render()});
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=JSON.parse(b.dataset.v);
+  if(st.multi){S.ov={};const cur=new Set(S.a[st.k]||[]);cur.has(v)?cur.delete(v):cur.add(v);S.a[st.k]=[...cur];render();return}
+  S.ov={};S.a[st.k]=v;if(st.k==='month'){S.a.date=null}if(st.k==='profile'){delete S.a.objective;delete S.a.people;delete S.a.kids;delete S.a.interests}if(st.k==='knowt'&&v==='nao'){delete S.a.arr;delete S.a.dep}
+  setTimeout(next,120)});
+ if(st.cal)app.querySelectorAll('.cal button').forEach(b=>b.onclick=()=>{S.a.date={y:calYear(S.a.month),m:S.a.month,d:+b.dataset.d};render()});
+ $('name')&&($('name').oninput=e=>{S.a.name=e.target.value.trim().split(' ')[0].slice(0,20);$('next').disabled=!S.a.name;save()});
+ $('phone')&&($('phone').oninput=e=>{const m=maskTel(e.target.value);e.target.value=m;S.a.phone=m;const ok=telOk(m);$('next').disabled=!ok;if(ok)$('perr').hidden=true;save()});
+ $('phone')&&($('phone').onblur=e=>{const d=e.target.value.replace(/\D/g,'');$('perr').hidden=!d||telOk(d)});
+ $('phone')&&$('phone').addEventListener('keydown',e=>{if(e.key==='Enter'&&telOk(S.a.phone))next()});
+ $('next')&&!st.load&&($('next').onclick=next);
+ $('skip')&&($('skip').onclick=()=>{if(st.cal)S.a.date=null;next()});
+ $('name')&&$('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&S.a.name)next()});
+ if(st.load){const li=[...app.querySelectorAll('#ld li')];let i=0;const t=setInterval(()=>{if(i<li.length){li[i].classList.add('on');i++}else{clearInterval(t);const b=$('next');b.disabled=false;b.textContent='Ver meu roteiro';b.onclick=next}},matchMedia('(prefers-reduced-motion: reduce)').matches?150:900)}
+ if(st.intro){const m=$('lmodal');let ch='wa',q='hoje à noite';
+  $('start').onclick=next;
+  $('later').onclick=()=>{m.hidden=false;$('lform').hidden=false;$('ldone').hidden=true;$('lval').focus()};
+  const close=()=>{m.hidden=true;render()};$('lclose').onclick=close;$('lclose2').onclick=close;
+  $('lstart').onclick=()=>{m.hidden=true;next()};
+  m.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ch=b.dataset.ch;m.querySelectorAll('[data-ch]').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=$('lval');v.value='';$('lerr').hidden=true;
+   if(ch==='wa'){v.type='tel';v.inputMode='numeric';v.maxLength=15;v.autocomplete='tel';v.placeholder='(00) 00000-0000';$('llab').textContent='Seu WhatsApp'}else{v.type='email';v.inputMode='email';v.removeAttribute('maxlength');v.autocomplete='email';v.placeholder='voce@email.com';$('llab').textContent='Seu e-mail'}v.focus()});
+  $('lval').oninput=e=>{if(ch==='wa')e.target.value=maskTel(e.target.value)};
+  m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=b.dataset.q;m.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('lsend').onclick=()=>{const v=$('lval').value.trim();const ok=ch==='wa'?telOk(v):/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+   $('lerr').hidden=ok;if(!ok)return;S.later={canal:ch,quando:q,em:new Date().toISOString()};save();
+   $('ldtxt').textContent='Vamos te lembrar '+q+' por '+(ch==='wa'?'WhatsApp':'e-mail')+', com o link pra voltar de onde parou. Neste protótipo nada foi enviado.';$('lform').hidden=true;$('ldone').hidden=false};
+ }
+ $('toggle')&&($('toggle').onclick=()=>{S.full=!S.full;render()});
+ $('buy')&&($('buy').onclick=()=>{$m.hidden=false;$('mclose').focus()});
+ app.querySelectorAll('.swap').forEach(b=>b.onclick=()=>{const c=CITIES[S.city],[i,k]=b.dataset.sw.split('-'),r=applyOv(plan(S.city,S.a),c),d=r.days[+i];
+  const nx=r.alts.find(p=>!(k==='manha'&&p.pm)&&!(p.low&&!d.tide&&S.a.date)&&p!==d.items[k]);if(!nx)return;S.ov=S.ov||{};S.ov[b.dataset.sw]=nx.n;render()});
+ $('restart')&&($('restart').onclick=()=>{S.ov={};S.step=0;S.a={};S.full=false;render();scrollTo(0,0)});
+}
+const $m=document.getElementById('modal');document.getElementById('mclose').onclick=()=>{$m.hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape'){$m.hidden=true;const l=document.getElementById('lmodal');if(l)l.hidden=true}});
+
+/* ---------- estado ---------- */
+function save(){try{localStorage.setItem('re-quiz',JSON.stringify(S))}catch(e){}}
+function fromHash(){return 'gramado'}
+function start(d){let saved=d&&d.city!==undefined?d:null;if(!saved){try{saved=JSON.parse(localStorage.getItem('re-quiz')||'null')}catch(e){}}
+ const hc=fromHash();
+ if(saved&&saved.city===hc)S=saved;else S={city:hc,step:0,a:{},full:false};
+ render()}
+
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
