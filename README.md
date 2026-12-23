@@ -6,7 +6,7 @@ Quiz de Gramado e Canela que monta um roteiro dia a dia, revela o plano em forma
 - `quiz-2/index.html`: perguntas, regras do roteiro (bloco `core`) e página do plano.
 - `quiz-2/stories.js` e `quiz-2/stories.css`: as telas cheias do resultado, montadas com as respostas.
 - `quiz-2/img/`: fotos das perguntas. `quiz-2/midia/v` e `quiz-2/midia/f`: vídeos e fotos dos stories. Algumas exigem crédito visível (veja `CREDITOS-FOTOS.md`).
-- Pra trocar a imagem de uma parada, mude `v` (vídeo) ou `f` (foto) no objeto `P`, em `stories.js`. `real:1` tira o aviso "Imagem ilustrativa".
+- Pra trocar a imagem de uma parada, mude `v` (vídeo) ou `f` (foto) no objeto `P`, em `stories.js`. `real:1` marca imagem do próprio lugar, que tem preferência nas telas; o aviso de imagens ilustrativas fica só no fim da página do plano.
 - Almoços ficam na lista `lunch` e jantares na lista `nights`, em `index.html`. `cupom` é o preço com desconto de cada atração.
 - `CFG.cupomMedia`: economia por pessoa mostrada quando o roteiro tem poucos ingressos com desconto.
 - `index.html`: manda quem entra na raiz para `/quiz/`.

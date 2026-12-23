@@ -10,7 +10,7 @@ const NATAL=[11,12,1];
 
 /* Imagem e frase de cada parada.
    v = vídeo (midia/v/nome.mp4 + nome.jpg)   f = foto (midia/f/nome.jpg)
-   real:1 = filmado ou fotografado no próprio lugar; sem isso a tela avisa "imagem ilustrativa" */
+   real:1 = filmado ou fotografado no próprio lugar; sem isso é ilustrativo (o aviso geral fica no fim da página do plano) */
 const P={
  'Centro de Gramado a pé':{v:'igreja',real:1,t:'Caminhar no centro de Gramado',x:'Igreja São Pedro, Rua Coberta e Rua Torta, tudo a pé'},
  'Lago Negro':{v:'lago-negro',real:1,casal:{f:'lago-casal'},t:'Visitar o Lago Negro',x:'Volta a pé pela margem; pedalinho é pago à parte'},
@@ -143,7 +143,7 @@ function telas({a,r,preco:valor,media,midia,bonus}){mid=midia;
  // o dia, parada por parada
  const A=abertas(r,a),pos={manha:0,almoco:1,tarde:2,noite:3};
  comMotivo(A.ver,a,r.booked).forEach(({k,p,why})=>{const i=info(p,a),pr=preco(p,r.booked.has(p.n)),lg=lugar(p,a);
-  o.push({d:6500,sol:pos[k],h:`${fundo(i,'--dx:'+(pos[k]-1.5)+'%')}<div class="sh p${pos[k]}"></div><div class="t"><div class="qd"><span class="hr">${hora(A.d,k,p,a)}</span><span class="di">Dia ${A.d.i+1}</span></div><h2 style="--i:1">${esc(i.t)}</h2>${lg?`<p class="lg" style="--i:2">${PINO}<span>${esc(lg)}</span></p>`:''}${pr?`<p class="pr" style="--i:2"><b>${esc(pr)}</b></p>`:''}<p class="why" style="--i:3">${CORACAO}<span>${esc(why)}</span></p>${i.real?'':'<small style="--i:3">Imagem ilustrativa</small>'}</div>`})});
+  o.push({d:6500,sol:pos[k],h:`${fundo(i,'--dx:'+(pos[k]-1.5)+'%')}<div class="sh p${pos[k]}"></div><div class="t"><div class="qd"><span class="hr">${hora(A.d,k,p,a)}</span><span class="di">Dia ${A.d.i+1}</span></div><h2 style="--i:1">${esc(i.t)}</h2>${lg?`<p class="lg" style="--i:2">${PINO}<span>${esc(lg)}</span></p>`:''}${pr?`<p class="pr" style="--i:2"><b>${esc(pr)}</b></p>`:''}<p class="why" style="--i:3">${CORACAO}<span>${esc(why)}</span></p></div>`})});
  // o que falta
  const falta=[...A.resto.map(({k,p})=>({l:{almoco:'Almoço',tarde:'Tarde',noite:'Noite'}[k]||NOME[k],p})),...r.days.filter(d=>d!==A.d).map(d=>{const t=paradas(d);const m=t.find(x=>!livre(x.p)&&!x.p.almoco&&info(x.p,a).real)||t.find(x=>!livre(x.p)&&!x.p.almoco)||t[0];return{l:'Dia '+(d.i+1),p:m&&m.p}})];
  const usadas=new Set(A.ver.map(x=>foto(info(x.p,a)))),alt=['f/igreja-dourada','f/caracol2','f/catedral-flores','f/noite-centro','f/lago-pedalinhos','f/rua-torta','v/luterana','f/igreja-neblina'],lq=[];

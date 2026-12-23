@@ -28,7 +28,7 @@ Fotos livres usadas no quiz (pasta quiz-2/img).
 
 ## Fotos e vídeos dos stories (pasta quiz-2/midia)
 
-"Local real" quer dizer filmado ou fotografado no próprio lugar. As ilustrativas aparecem com esse aviso na tela.
+"Local real" quer dizer filmado ou fotografado no próprio lugar. O aviso de que há imagens ilustrativas fica no fim da página do plano.
 
 | Arquivo | Origem | Licença | Local real? |
 |---|---|---|---|
