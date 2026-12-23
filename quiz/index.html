@@ -144,7 +144,7 @@ input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;pad
 {
 /* ===== Dados dos destinos (preços de 2026 em fontes públicas, conferir antes de vender) ===== */
 const PROFILES=[
- {id:'casal',l:'Casal'},{id:'familia',l:'Família com crianças'},{id:'amigos',l:'Amigos'},{id:'melhor',l:'Melhor idade'},{id:'solo',l:'Viajando sozinho(a)'}];
+ {id:'casal',l:'Companheiro(a)'},{id:'familia',l:'Família com crianças'},{id:'amigos',l:'Amigos'},{id:'melhor',l:'Melhor idade'},{id:'solo',l:'Viajando sozinho(a)'}];
 const PEOPLE={casal:2,solo:1,melhor:2};
 const BONUS={casal:'Roteiro a Dois',familia:'Viagem com Crianças sem Perrengue',amigos:'Rolês e Noite',melhor:'Ritmo Tranquilo e Acessível',solo:'Viajando Sozinho com Segurança'};
 const FEARS=[
@@ -435,15 +435,14 @@ porto:`<svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="1
 function steps(c){const a=S.a,fam=a.profile==='familia',grp=fam||a.profile==='amigos';
  const L=[
  {intro:1,hero:1},
- {k:'profile',q:'Com quem você vai viajar?',sub:'Assim o roteiro já vem no ritmo certo pra quem vai junto.',o:PROFILES.map(p=>[p.id,p.l]),photo:'pc',im:id=>PROF_IMG[id]},
+ {k:'profile',q:'Com quem você vai viajar?',sub:'Precisamos entender quem vai junto pra ajustar o ritmo.',o:PROFILES.map(p=>[p.id,p.l]),photo:'pc',im:id=>PROF_IMG[id]},
  grp&&{k:'people',img:PEOPLE_IMG[a.profile],q:'Quantas pessoas vão, contando você?',o:[[3,'3'],[4,'4'],[5,'5'],[6,'6 ou mais']],g:'g2'},
  fam&&{k:'kids',multi:1,img:'familia-personagens',q:'Qual a idade das crianças?',sub:'Marque todas as faixas. O preço dos ingressos muda por idade.',o:[['bebe','0 a 3 anos'],['peq','4 a 7 anos'],['med','8 a 11 anos'],['teen','12 a 17 anos']],g:'g2'},
  {k:'days',q:'Quantos dias vai durar a viagem?',o:[1,2,3,4,5,6,7,8].map(n=>[n,n===8?'8 ou mais':n+(n>1?' dias':' dia')]),g:'g2'},
  {k:'objective',img:OBJ_IMG[a.profile],q:'Qual o seu maior objetivo nessa viagem?',sub:'Isso define o que vem primeiro no seu roteiro.',o:(c.objectives[a.profile]||c.objectives.casal).map(x=>[x,x])},
  {k:'worry',q:'O orçamento é uma preocupação pra você?',o:[['sim','Sim, não quero gastar com furada'],['nao','Não, quero aproveitar o máximo']]},
  {k:'interests',multi:1,q:'Selecione tudo que você quer no roteiro',sub:'Pode marcar mais de uma.',o:(c.interestsBy&&c.interestsBy[a.profile])||c.interests,photo:'ic',im:id=>(INT_IMG[a.profile]||{})[id]||'centro-gramado'},
- {info:'app'},
- {k:'month',q:'Em que mês vai ser a viagem?',sub:'O mês muda o clima, a mala, os preços e, nas praias, as marés.',o:[...MONTHS.map((m,i)=>[i+1,m]),[0,'Ainda não sei']],g:'g3'},
+ {k:'month',q:'Em que mês vai ser a viagem?',sub:c.tide?'O mês muda o clima, a mala, os preços e as marés.':'O mês muda o clima, a mala e os preços.',o:[...MONTHS.map((m,i)=>[i+1,m]),[0,'Ainda não sei']],g:'g3'},
  a.month>0&&{k:'date',cal:1,q:'Que dia você chega?',sub:c.tide?'Os pontinhos marcam os dias de maré mais baixa do mês, bons pras piscinas naturais.':'Com a data certa a gente encaixa cada passeio num dia em que ele funciona.'},
  {k:'knowt',q:'Já sabe que horas chega e vai embora?',sub:'Se não souber, o 1º e o último dia ficam mais leves.',o:[['sim','Sim, já sei'],['nao','Ainda não sei']],g:'g2'},
  a.knowt==='sim'&&{k:'arr',q:'Que horas você chega no 1º dia?',sub:'Pode ser aproximado.',o:[['cedo','Bem cedo','até 9h'],['manha','De manhã','9h ao meio-dia'],['almoco','Na hora do almoço','meio-dia às 14h'],['tarde','À tarde','14h às 18h'],['noite','À noite','depois das 18h']]},
