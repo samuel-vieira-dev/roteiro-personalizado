@@ -5,7 +5,10 @@ Quiz de Gramado e Canela que monta um roteiro dia a dia, revela o plano em forma
 - `quiz-2/`: versão nova, com resultado em stories. `quiz/`: versão anterior, mantida pra comparação (ainda usa fotos provisórias do Guia do Pobre).
 - `quiz-2/index.html`: perguntas, regras do roteiro (bloco `core`) e página do plano.
 - `quiz-2/stories.js` e `quiz-2/stories.css`: as telas cheias do resultado, montadas com as respostas.
-- `quiz-2/img/`: fotos livres. As da pasta `st` exigem crédito visível (veja `CREDITOS-FOTOS.md`).
+- `quiz-2/img/`: fotos das perguntas. `quiz-2/midia/v` e `quiz-2/midia/f`: vídeos e fotos dos stories. Algumas exigem crédito visível (veja `CREDITOS-FOTOS.md`).
+- Pra trocar a imagem de uma parada, mude `v` (vídeo) ou `f` (foto) no objeto `P`, em `stories.js`. `real:1` tira o aviso "Imagem ilustrativa".
+- Almoços ficam na lista `lunch` e jantares na lista `nights`, em `index.html`. `cupom` é o preço com desconto de cada atração.
+- `CFG.cupomMedia`: economia por pessoa mostrada quando o roteiro tem poucos ingressos com desconto.
 - `index.html`: manda quem entra na raiz para `/quiz/`.
 - `_headers` e `robots.txt`: pedem para buscadores não indexarem enquanto o site está em teste.
 
@@ -31,6 +34,6 @@ Confira também os preços das atrações, a validade dos cupons (`coupon` e `co
 
 ## Comparar versões
 
-`/quiz-2/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `story_1` a `story_8_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
+`/quiz-2/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `roteiro_pronto`, `story_1` até `story_9_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
 
 Nome e respostas ficam só no navegador da pessoa (localStorage). O botão "Ver roteiro inteiro" só aparece no computador local e nas prévias do Cloudflare. O roteiro é calculado no navegador, então alguém com conhecimento técnico ainda consegue ver os outros dias.
