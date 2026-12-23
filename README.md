@@ -1,12 +1,36 @@
 # Roteiro Personalizado
 
-Quiz de Gramado e Canela que monta um roteiro dia a dia, com oferta do guia completo.
+Quiz de Gramado e Canela que monta um roteiro dia a dia, revela o plano em formato de stories e oferece o guia completo.
 
-- `quiz/index.html`: o quiz inteiro, num arquivo só (HTML, CSS e JavaScript).
-- `quiz/img/`: fotos **provisórias** tiradas do quiz do Guia do Pobre, só para teste. Trocar por fotos próprias ou livres antes de abrir o site ao público.
+- `quiz-2/`: versão nova, com resultado em stories. `quiz/`: versão anterior, mantida pra comparação (ainda usa fotos provisórias do Guia do Pobre).
+- `quiz-2/index.html`: perguntas, regras do roteiro (bloco `core`) e página do plano.
+- `quiz-2/stories.js` e `quiz-2/stories.css`: as telas cheias do resultado, montadas com as respostas.
+- `quiz-2/img/`: fotos livres. As da pasta `st` exigem crédito visível (veja `CREDITOS-FOTOS.md`).
 - `index.html`: manda quem entra na raiz para `/quiz/`.
 - `_headers` e `robots.txt`: pedem para buscadores não indexarem enquanto o site está em teste.
 
 Hospedagem: Cloudflare Pages, sem etapa de build (diretório de saída: raiz do repositório).
 
-O checkout ainda é de exemplo: o botão de compra só abre um aviso, nada é cobrado. Nome e WhatsApp ficam só no navegador da pessoa (localStorage); nada é enviado.
+## Antes de vender
+
+Tudo fica no objeto `CFG`, em `quiz-2/index.html`:
+
+- `checkout`: link do checkout. Vazio, o botão de compra só abre um aviso.
+- `pedirWhats`: pergunta o WhatsApp antes do resultado. Está ligado, mas o número fica só no navegador até a API existir.
+- `lembrete`: botão "fazer o quiz mais tarde". Está desligado até existir envio.
+- `preco`: preço mostrado em todas as telas.
+
+Confira também os preços das atrações, a validade dos cupons (`coupon` e `couponUntil`) e o `robots.txt`.
+
+## Como o resultado é montado
+
+- A preocupação marcada define o diagnóstico; "gastar com furada" também segura passeios caros.
+- As paradas do mesmo dia são agrupadas por cidade, e a chegada começa pela cidade da hospedagem.
+- O dia grátis é o que mais combina com o objetivo e os interesses. Em viagens de 1 ou 2 dias, só parte dele aparece.
+- Cada parada mostra um motivo que os dados confirmam (`motivos`, em `stories.js`).
+
+## Comparar versões
+
+`/quiz-2/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `story_1` a `story_8_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
+
+Nome e respostas ficam só no navegador da pessoa (localStorage). O botão "Ver roteiro inteiro" só aparece no computador local e nas prévias do Cloudflare. O roteiro é calculado no navegador, então alguém com conhecimento técnico ainda consegue ver os outros dias.
