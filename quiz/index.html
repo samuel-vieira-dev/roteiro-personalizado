@@ -130,6 +130,7 @@ input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;pad
 .testbar button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="stories.css">
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){
   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -150,18 +151,17 @@ const PROFILES=[
 const PEOPLE={casal:2,solo:1,melhor:2};
 const BONUS={casal:'Roteiro a Dois',familia:'Viagem com Crianças sem Perrengue',amigos:'Rolês e Noite',melhor:'Ritmo Tranquilo e Acessível',solo:'Viajando Sozinho com Segurança'};
 const FEARS=[
- {id:'furada',l:'Gastar dinheiro em furada'},
- {id:'fila',l:'Perder tempo em fila e lugar lotado'},
- {id:'clima',l:'Chuva ou maré estragar o passeio'},
- {id:'frustrar',l:'Frustrar quem vai comigo'},
- {id:'logistica',l:'Me perder com transporte e horários'}];
+ {id:'furada',l:'Gastar dinheiro com furada'},
+ {id:'clima',l:'A chuva estragar o passeio'},
+ {id:'frustrar',l:'Quem vai comigo não gostar'},
+ {id:'logistica',l:'Perder tempo com deslocamento'}];
 const BUDGET=[{id:1,l:'Até R$500 por dia'},{id:2,l:'R$500 a R$1.000 por dia'},{id:3,l:'R$1.000 a R$1.500 por dia'},{id:4,l:'Mais de R$1.500 por dia'}];
 const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
 const CITIES={
 gramado:{
  name:'Gramado e Canela',short:'Gramado',cls:'gramado',tide:false,filler:['Tempo livre','Compras, chocolate quente ou repetir o que mais gostou'],
- hook:'Seu roteiro de Gramado e Canela feito pra você, dia por dia',
+ hook:'Monte seu roteiro de Gramado e Canela em 2 minutos',
  tag:'Serra Gaúcha',
  objectives:{
   casal:['Viver momentos românticos','Comer bem: fondue, café colonial e vinho','Pedido de namoro ou casamento','Conhecer o máximo possível','Descansar'],
@@ -177,9 +177,9 @@ gramado:{
   melhor:[['cafe','Café colonial'],['fondue','Fondue'],['chocolate','Chocolates e doces'],['natal','Natal Luz, shows e desfile'],['mirantes','Cascatas e mirantes'],['hortensias','Hortênsias e jardins'],['compras','Malhas e outlets'],['vinho','Vinícolas e Maria Fumaça'],['centro','Centro a pé: Rua Coberta e Lago Negro']],
   solo:[['centro','Centro a pé: Rua Coberta e Lago Negro'],['mirantes','Cascatas e mirantes'],['aventura','Aventura: Skyglass e tirolesa'],['cafe','Café colonial'],['chocolate','Chocolates e doces'],['vinho','Vinícolas e Maria Fumaça'],['cerveja','Cervejarias artesanais'],['hortensias','Hortênsias e jardins'],['fondue','Fondue']]},
  imap:{kidsfood:['criancas','gastronomia'],fondue:['fondue','gastronomia'],jantar:['jantar','romantico'],neve:['neve'],tematico:['tematico','criancas'],cerveja:['cerveja'],centro:['centro','classico'],spa:['spa','relax'],hortensias:['hortensias']},
- coupon:'Descontos de 10% a 30% em 20 atrações de Gramado e Canela (até 31/01)',
+ coupon:'Descontos de 10% a 30% em 20 atrações de Gramado e Canela (até 31/01)',couponUntil:[2027,1,31],
  fbDays:n=>n<=2?'Com '+n+(n>1?' dias':' dia')+', o foco é o centro de Gramado e Canela.':n<=4?'Com '+n+' dias cabe Gramado, Canela e um dia de parques.':'Com '+n+' dias cabe até um bate-volta ao Vale dos Vinhedos.',
- fbMonth:m=>[11,12,1].includes(m)?'Época de Natal Luz: a gente encaixa os shows.':[6,7,8].includes(m)?'Inverno: fondue, roupa de frio e plano B entram no roteiro.':'Mês anotado: clima e mala entram no roteiro.',
+ fbMonth:m=>[11,12,1].includes(m)?'Época de Natal Luz: ele entra com prioridade.':[6,7,8].includes(m)?'Inverno: fondue, roupa de frio e plano B entram no roteiro.':'Mês anotado: clima e mala entram no roteiro.',
  bases:[['centro','No centro de Gramado'],['gramado','Em Gramado, longe do centro'],['canela','Em Canela'],['nsei','Ainda não sei']],
  avoid:[['height','Altura (plataformas de vidro, bondinho)'],['stairs','Escadas e caminhadas longas'],['caro','Atrações muito caras'],['cedo','Acordar muito cedo']],
  fact:{furada:['R$259','é o ingresso do Snowland na alta temporada. Um dia de parques pra um casal passa fácil de R$600. Seu roteiro só coloca o que combina com vocês.'],
@@ -310,9 +310,28 @@ const SLOT_DEP={cedo:[],manha:[],almoco:['manha'],tarde:['manha'],noite:['manha'
 const SL={manha:'Manhã',tarde:'Tarde',noite:'Noite'};
 function people(s){return PEOPLE[s.profile]||s.people||2}
 function ints(s,c){const o=[];for(const i of (s.interests||[]))o.push(...((c.imap&&c.imap[i])||[i]));return o}
+/* quem marca "gastar com furada" recebe a regra que segura passeio caro */
+const poupa=s=>s.fear==='furada'||s.worry==='sim';
+const caro=(p,s)=>(p.cost||0)>150&&(poupa(s)||s.budget<=1||(s.avoid||[]).includes('caro')||(s.budget<=2&&p.cost>200));
+/* o assunto principal de cada interesse; kidsfood não tem parada própria */
+const FOCO={fondue:'fondue',jantar:'jantar',cafe:'cafe',chocolate:'chocolate',natal:'natal',neve:'neve',tematico:'tematico',mirantes:'mirantes',aventura:'aventura',vinho:'vinho',cerveja:'cerveja',compras:'compras',centro:'centro',spa:'spa',hortensias:'hortensias'};
+const casa=(p,i)=>!!FOCO[i]&&p.tags.includes(FOCO[i])&&!(i==='natal'&&!p.months);
+/* junta as paradas do mesmo dia na mesma cidade e aproxima a chegada da hospedagem.
+   Só troca a ordem: as atrações escolhidas continuam as mesmas. */
+function agrupa(days,base){
+ const home=base==='canela'?'c':base==='centro'||base==='gramado'?'g':null;
+ const pos=[];days.forEach(d=>{if(!d.full)['manha','tarde'].forEach(k=>{if(d.items[k]&&d.items[k].area)pos.push([d,k])})});
+ const val=()=>days.reduce((t,d)=>{if(d.full)return t;const a=d.items.manha,b=d.items.tarde;
+  if(a&&b&&a.area&&b.area&&a.area===b.area)t+=3;
+  if(d.i===0&&home)['manha','tarde'].forEach(k=>{if(d.items[k]&&d.items[k].area===home)t+=1});return t},0);
+ for(let go=true,n=0;go&&n<40;n++){go=false;const v=val();let best=v,sw=null;
+  for(let x=0;x<pos.length;x++)for(let y=x+1;y<pos.length;y++){const [d,k]=pos[x],[e,l]=pos[y],p=d.items[k],q=e.items[l];
+   if(p.area===q.area||(q.pm&&k==='manha')||(p.pm&&l==='manha'))continue;
+   d.items[k]=q;e.items[l]=p;const w=val();d.items[k]=p;e.items[l]=q;if(w>best){best=w;sw=[x,y]}}
+  if(sw){const [d,k]=pos[sw[0]],[e,l]=pos[sw[1]],p=d.items[k];d.items[k]=e.items[l];e.items[l]=p;go=true}}}
 function score(p,s,c){
  let v=0;const want=new Set([...ints(s,c),...objTags(s.objective)]);
- if(s.worry==='sim'&&(p.cost||0)>150)v-=2;if(s.worry==='sim'&&p.cost===0)v+=.5;
+ if(poupa(s)&&(p.cost||0)>150)v-=2;if(poupa(s)&&p.cost===0)v+=.5;
  for(const t of p.tags)if(want.has(t))v+=3;
  if(p.tags.includes('classico'))v+=1.5;
  if(s.profile==='familia')v+=p.kids?2:-4;
@@ -336,8 +355,8 @@ function score(p,s,c){
  if(c.tide&&p.low&&ints(s,c).includes('mergulho'))v+=2;
  return v}
 function objTags(o){if(!o)return[];o=o.toLowerCase();const m=[];
- if(/rom|pedido/.test(o))m.push('romantico');if(/com|fondue|frutos/.test(o))m.push('gastronomia','cafe','fondue');if(/crian|divert/.test(o))m.push('criancas');
- if(/natal|neve/.test(o))m.push('natal');if(/piscina/.test(o))m.push('mergulho');if(/descans|tranquil|calma/.test(o))m.push('relax','spa');
+ if(/rom|pedido/.test(o))m.push('romantico');if(/comer|fondue|frutos/.test(o))m.push('gastronomia','cafe','fondue');if(/crian|divert/.test(o))m.push('criancas');
+ if(/natal|neve/.test(o))m.push('natal');if(/neve/.test(o))m.push('neve');if(/piscina/.test(o))m.push('mergulho');if(/descans|tranquil|calma/.test(o))m.push('relax','spa');
  if(/aventura|buggy|adrenal/.test(o))m.push('aventura');if(/foto|paisag|bonitas/.test(o))m.push('instagram','mirantes');if(/rolê|noite|risada/.test(o))m.push('noite','cerveja');
  if(/compras|chocolate/.test(o))m.push('compras','chocolate');if(/máximo/.test(o))m.push('classico');return m}
 function dayCost(d,ppl,booked){let t=0;for(const sl of['manha','tarde']){const p=d.items[sl];if(p&&p.cost&&!(booked&&booked.has(p.n)))t+=p.cost*ppl}return t}
@@ -354,7 +373,7 @@ function plan(cityId,s){
   let slots=['manha','tarde','noite'];
   if(i===0)slots=SLOT_ARR[s.arr||'almoco']||SLOT_ARR.almoco;
   if(i===N-1&&N>1)slots=SLOT_DEP[s.dep||'nsei'];
-  if(N===1)slots=(SLOT_ARR[s.arr||'cedo']||[]).filter(x=>x!=='noite'||s.dep==='noite');
+  if(N===1)slots=(SLOT_ARR[s.arr||'cedo']||SLOT_ARR.cedo).slice();
   days.push({i,dt,slots,items:{},tide:dt&&c.tide?goodTide(dt.y,dt.m,dt.d):null})}
  const used=new Set();
  // dias inteiros: no máximo 1 a cada 2 (intenso), 3 (equilibrado) ou 4 (lento) dias
@@ -383,6 +402,7 @@ function plan(cityId,s){
    if(n>=perDay){d.items[sl]={n:c.filler[0],d:pace===1?'Sem pressa, no seu tempo':c.filler[1],cost:0,tags:[]};continue}
    const x=rest.find(r=>!used.has(r.p)&&r.v>0&&!(sl==='manha'&&r.p.pm));if(!x){d.items[sl]={n:c.filler[0],d:c.filler[1],cost:0,tags:[]};continue}
    d.items[sl]=x.p;used.add(x.p);n++}}
+ agrupa(days,s.base);
  // noites
  const lvl=Math.min(s.budget||2,3);
  const nights=c.nights.filter(nt=>!nt.months||(s.month&&nt.months.includes(s.month)))
@@ -404,30 +424,43 @@ function plan(cityId,s){
   else if(av.includes('boat')&&p.boat)why='É de barco, e você pediu pra evitar';
   else if(p.months&&s.month&&!p.months.includes(s.month))why='Não acontece em '+MONTHS[s.month-1].toLowerCase();
   else if(s.profile==='familia'&&!p.kids)why='Não é bom pra criança pequena';
-  else{const x=ranked.find(r=>r.p===p);if(x&&x.v>2)why='Combina com você, mas não coube no ritmo escolhido'}
-  if(why)left.push({n:p.n,why,v:(ranked.find(r=>r.p===p)||{v:0}).v})}
- left.sort((a,b)=>b.v-a.v);
+  else{const x=ranked.find(r=>r.p===p),quis=(s.interests||[]).some(i=>casa(p,i));
+   if(x&&caro(p,s)&&(quis||x.v>2))why='Custa cerca de R$ '+p.cost+' por pessoa, e você quer segurar os gastos';
+   else if(x&&(quis||x.v>2))why='Combina com você, mas não coube no número de dias e no ritmo que você escolheu'}
+  if(why)left.push({n:p.n,why,p,falta:(s.interests||[]).some(i=>casa(p,i)&&![...used].some(u=>casa(u,i))),v:(ranked.find(r=>r.p===p)||{v:0}).v})}
+ left.sort((a,b)=>b.falta-a.falta||b.v-a.v);
  const alts=halfs.map(x=>x.p).filter(p=>!used.has(p));
  return{days,total,ppl,planB,left:left.slice(0,5),alts,booked,unknownPrices:[...used].filter(p=>p.cost==null).length}
 }
 if(typeof module!=='undefined')module.exports={CITIES,plan,goodTide,moonAge,dayCost};
-self.RE={CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
+self.RE={casa,objTags,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
 }
 </script>
 
+<script src="stories.js"></script>
 <script>
 {
-const {CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=self.RE;
+const {casa,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=self.RE;
+/* ===== o que falta ligar antes de vender ===== */
+const CFG={
+ checkout:'',        // link do checkout (Pix e cartão). Vazio: o botão só mostra um aviso
+ pedirWhats:false,   // ligar só quando a mensagem for enviada de verdade
+ preco:39.9};
+const TESTE=/^(localhost|127\.0\.0\.1)$|^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname); // mostra "ver roteiro inteiro" só na prévia
+const SIMPLES=/[?&]resultado=simples\b/.test(location.search);                  // pula os stories, pra comparar as duas versões
+const track=n=>{try{self.clarity&&self.clarity('event',n)}catch(e){}};
 const app=document.getElementById('app');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl=n=>'R$'+Math.round(n).toLocaleString('pt-BR');
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
 const HASH={gramado:'gramado',maceio:'maceio',porto:'porto-de-galinhas'};
+/* crédito exigido pelas licenças das fotos da pasta st: manter visível */
+const CREDITOS=`Fotos do Wikimedia Commons, redimensionadas e com cor ajustada: <a href="https://commons.wikimedia.org/wiki/File:Igreja_S%C3%A3o_Pedro_de_Gramado.jpg">Igreja São Pedro</a>, Yeuxpapilon (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Pedalinho_no_Lago_Negro_-_Gramado.JPG">Lago Negro</a>, Emillie Pinheiro Barros (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:FESTIVAL_DE_HORTENSIAS_EM_GRAMADO_-RS.jpg">Hortênsias</a>, Stella Segatti (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Rua_Coberta_-_Gramado_-_panoramio_%281%29.jpg">Rua Coberta</a>, Larissa Fraga (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Gramado_-_Centro_-_panoramio.jpg">Centro</a>, Larissa Fraga (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Catedral_de_Pedra%2C_Canela_RS.jpg">Catedral de Pedra</a>, Rosanetur (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Catedral_de_Pedra_%284654785790%29.jpg">Catedral à noite</a>, Leandro Neumann Ciuffo (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Caracol_falls_%282_April_2008%29.jpg">Cascata do Caracol</a>, Tiago Fioreze (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>). Outras fotos: Unsplash e Pexels.`;
 let S={city:'gramado',step:0,a:{},full:false};
-/* fotos provisórias (tiradas do quiz do Guia do Pobre; trocar antes de ir ao ar) */
+/* fotos livres: ver CREDITOS-FOTOS.md */
 const IMG=n=>(location.pathname.startsWith('/quiz')?'/quiz/img/':'img/')+n+'.jpg';
-const PROF_IMG={casal:'casal',familia:'familia',amigos:'amigos',melhor:'melhoridade',solo:'solo'};
+const PROF_IMG={casal:'pedido',familia:'kids-restaurante',amigos:'cervejaria',melhor:'calma',solo:'cascata'};
 const OBJ_PHOTO={'Viver momentos românticos':'romantico','Comer bem: fondue, café colonial e vinho':'fondue','Pedido de namoro ou casamento':'pedido','Conhecer o máximo possível':'centro','Descansar':'descanso','Divertir as crianças':'neve','Ver o Natal e a neve':'natal','Comer bem sem gastar muito':'familia-mesa','Aproveitar e dar risada':'cervejaria','Comer e beber bem':'fondue','Aventura e adrenalina':'aventura','Passear com calma e conforto':'calma','Comer bem':'cafe-colonial','Ver as paisagens':'cascata','Compras e chocolate':'chocolate','Fotos e paisagens':'cascata'};
-const PEOPLE_IMG={familia:'familia-neve',amigos:'amigos-roda'};
+const PEOPLE_IMG={familia:'familia-mesa',amigos:'cervejaria'};
 const INT_IMG={fondue:'fondue',jantar:'jantar',cafe:'cafe-colonial',chocolate:'chocolate',natal:'natal',neve:'neve',tematico:'miniatura',mirantes:'cascata',aventura:'aventura',vinho:'vinicola',cerveja:'cervejaria',compras:'malhas',centro:'centro',spa:'spa',hortensias:'hortensias',kidsfood:'kids-restaurante'};
 const LV_COL={1:'#2E9E5B',2:'#D99A00',3:'#E36A0C'};
 const maskTel=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,11);if(!d)return'';if(d.length<3)return'('+d;const a='('+d.slice(0,2)+') ',r=d.slice(2);if(r.length<=4)return a+r;if(d.length<=10)return a+r.slice(0,4)+'-'+r.slice(4);return a+r.slice(0,5)+'-'+r.slice(5)};
@@ -445,29 +478,28 @@ function steps(c){const a=S.a,fam=a.profile==='familia',grp=fam||a.profile==='am
  {intro:1,hero:1},
  {k:'profile',q:'Com quem você vai viajar?',sub:'Precisamos entender quem vai junto pra ajustar o ritmo.',o:PROFILES.map(p=>[p.id,p.l]),photo:'pc',im:id=>PROF_IMG[id]},
  grp&&{k:'people',img:PEOPLE_IMG[a.profile],q:'Quantas pessoas vão, contando você?',o:[[3,'3'],[4,'4'],[5,'5'],[6,'6 ou mais']],g:'g2'},
- fam&&{k:'kids',multi:1,img:'familia-personagens',q:'Qual a idade das crianças?',sub:'Marque todas as faixas. O preço dos ingressos muda por idade.',o:[['bebe','0 a 3 anos'],['peq','4 a 7 anos'],['med','8 a 11 anos'],['teen','12 a 17 anos']],g:'g2'},
  {k:'days',q:'Quantos dias vai durar a viagem?',o:[1,2,3,4,5,6,7,8].map(n=>[n,n===8?'8 ou mais':n+(n>1?' dias':' dia')]),g:'g2'},
  {k:'visits',q:'Já foi a '+c.short+' antes?',sub:'Quem volta não precisa repetir os clássicos.',o:[[1,'É a primeira vez'],[2,'Já fui uma vez'],[3,'Já fui mais de uma vez']]},
  {k:'objective',q:'Qual o seu maior objetivo nessa viagem?',sub:'Isso define o que vem primeiro no seu roteiro.',o:(c.objectives[a.profile]||c.objectives.casal).map(x=>[x,x]),photo:'ic',im:id=>OBJ_PHOTO[id]||'centro'},
- {k:'worry',q:'O orçamento é uma preocupação pra você?',o:[['sim','Sim, não quero gastar com furada'],['nao','Não, quero aproveitar o máximo']]},
- {k:'interests',multi:1,q:'Selecione tudo que você quer no roteiro',sub:'Pode marcar mais de uma.',o:(c.interestsBy&&c.interestsBy[a.profile])||c.interests,photo:'ic',im:id=>INT_IMG[id]||'centro'},
+ {k:'fear',q:'O que mais te preocupa nessa viagem?',sub:'O roteiro começa resolvendo isso.',o:FEARS.filter(f=>f.id!=='frustrar'||a.profile!=='solo').map(f=>[f.id,f.l])},
+ {k:'interests',multi:1,q:'O que você gostaria de fazer em '+c.short+'?',sub:'Marque o que mais te anima. Se algo não couber, a gente te conta o motivo.',o:(c.interestsBy&&c.interestsBy[a.profile])||c.interests,photo:'ic',im:id=>INT_IMG[id]||'centro'},
  {k:'month',q:'Em que mês vai ser a viagem?',sub:c.tide?'O mês muda o clima, a mala, os preços e as marés.':'O mês muda o clima, a mala e os preços.',o:[...MONTHS.map((m,i)=>[i+1,m]),[0,'Ainda não sei']],g:'g3'},
- a.month>0&&{k:'date',cal:1,q:'Que dia você chega?',sub:c.tide?'Os pontinhos marcam os dias de maré mais baixa do mês, bons pras piscinas naturais.':'Com a data certa a gente encaixa cada passeio num dia em que ele funciona.'},
+ a.month>0&&{k:'date',cal:1,q:'Que dia você chega?',sub:c.tide?'Os pontinhos marcam os dias de maré mais baixa do mês, bons pras piscinas naturais.':'O roteiro sai com a data e o dia da semana de cada passeio.'},
  {k:'knowt',q:'Já sabe que horas chega e vai embora?',sub:'Se não souber, o 1º e o último dia ficam mais leves.',o:[['sim','Sim, já sei'],['nao','Ainda não sei']],g:'g2'},
  a.knowt==='sim'&&{k:'arr',q:'Que horas você chega no 1º dia?',sub:'Pode ser aproximado.',o:[['cedo','Bem cedo','até 9h'],['manha','De manhã','9h ao meio-dia'],['almoco','Na hora do almoço','meio-dia às 14h'],['tarde','À tarde','14h às 18h'],['noite','À noite','depois das 18h']]},
  a.knowt==='sim'&&a.days>1&&{k:'dep',q:'E que horas vai embora no último dia?',o:[['cedo','Bem cedo','até 9h'],['manha','De manhã','9h ao meio-dia'],['almoco','Na hora do almoço','meio-dia às 14h'],['tarde','À tarde','14h às 18h'],['noite','À noite','depois das 18h']]},
  {k:'occasion',q:'Tem alguma data especial na viagem?',sub:'A gente prepara uma noite especial pra ela.',o:[['niver','Aniversário de alguém'],a.profile==='casal'&&['luademel','Lua de mel'],['casal','melhor','familia'].includes(a.profile)&&['bodas','Aniversário de namoro ou casamento'],['nao','Nenhuma']].filter(Boolean)},
  a.occasion&&a.occasion!=='nao'&&a.days>1&&{k:'occday',q:'Em que dia da viagem é a data especial?',o:[...Array.from({length:Math.min(a.days||1,8)},(_,i)=>{const t=a.date?new Date(a.date.y,a.date.m-1,a.date.d+i):null;return[i+1,(i+1)+'º dia'+(t?' · '+t.getDate()+'/'+(t.getMonth()+1):'')]}),[0,'Ainda não sei']],g:'g2'},
- {k:'base',q:'Onde você vai ficar hospedado?',sub:'Assim o roteiro começa perto de você.',o:c.bases},
- {k:'transport',q:'Como você vai se locomover?',o:[['carro','Carro'],['app','Táxi ou aplicativo'],['excursao','Excursões e transfer'],['pe','A pé'],['nsei','Ainda não sei']],g:'g2'},
+ {k:'base',q:'Onde você vai ficar hospedado?',sub:'O dia da chegada começa pela cidade onde você está.',o:c.bases},
  {k:'booked',multi:1,none:1,q:'Já comprou algum passeio?',sub:'Marque os que já estão pagos. A gente encaixa no roteiro e não soma no custo.',o:c.places.filter(p=>p.cost!==0&&!(p.months&&a.month&&!p.months.includes(a.month))).map(p=>[p.n,p.n]),noneL:'Ainda não comprei nada'},
- {k:'pace',lv:1,q:'Qual ritmo de passeio você prefere?',o:[[1,'Fácil','1 passeio por dia'],[2,'Equilibrado','2 por dia'],[3,'Difícil','ver o máximo']],g:'g3'},
+ {k:'pace',lv:1,q:'Qual ritmo de passeio você prefere?',o:[[1,'Tranquilo','1 passeio por dia'],[2,'Equilibrado','2 por dia'],[3,'Intenso','ver o máximo']],g:'g3'},
  {k:'budget',q:'Quanto pretende gastar por dia, somando todos?',o:BUDGET.map(b=>[b.id,b.l]),g:'g2'},
- {k:'food',multi:1,none:1,q:'Alguém tem restrição na comida?',sub:'A gente escolhe os restaurantes pensando nisso.',o:[['veg','Vegetariano ou vegano'],['lactose','Sem lactose'],['gluten','Sem glúten'],['queijo','Não gosta de queijo']],noneL:'Ninguém tem restrição',g:'g2'},
+ {k:'food',multi:1,none:1,q:'Alguém tem restrição na comida?',sub:'A gente leva em conta na escolha dos jantares.',o:[['veg','Vegetariano ou vegano'],['lactose','Sem lactose'],['gluten','Sem glúten'],['queijo','Não gosta de queijo']],noneL:'Ninguém tem restrição',g:'g2'},
  {k:'avoid',multi:1,none:1,q:'Tem algo que a gente deve evitar?',sub:'Ninguém quer um passeio que não aproveita.',o:c.avoid,g:'g2'},
  {k:'name',text:1,q:'Como você se chama?',sub:'Seu roteiro vai com seu nome.'},
- {k:'phone',tel:1,q:'Pra onde mandamos seu plano e os cupons?',sub:'Seu WhatsApp com DDD. Neste protótipo nada é enviado.'},
+ CFG.pedirWhats&&{k:'phone',tel:1,q:'Pra onde mandamos o link do seu roteiro?',sub:'Seu WhatsApp com DDD.'},
  {load:1},
+ !SIMPLES&&{stories:1},
  {result:1}];
  return L.filter(Boolean)}
 
@@ -481,15 +513,13 @@ function render(){
  let h='';
  if(st.intro)h=introHTML(c);
  else if(st.hero)h=`<div class="hero"><button class="back" id="home" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">‹ Destinos</button><div style="margin-top:14px"><span class="tag">${esc(c.tag)} · Roteiro Personalizado</span></div><h1>${esc(c.hook)}</h1><p style="opacity:.9">Responda umas perguntas rápidas e veja o primeiro dia do seu roteiro na hora, de graça.</p>${ART[S.city]}</div><div class="screen"><h2>${esc(st.q)}</h2>${opts(st)}<p class="note">Leva uns 2 minutos.</p></div>`;
- else if(st.info==='app')h=infoApp(c);
- else if(st.info==='obj')h=infoObj(c);
- else if(st.info==='fear')h=infoFear(c);
  else if(st.cal)h=cal(c,st);
  else if(st.text)h=`<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><input type="text" id="name" autocomplete="given-name" placeholder="Seu primeiro nome" value="${esc(S.a.name||'')}"><button class="go" id="next" ${S.a.name?'':'disabled'}>Continuar</button></div>`;
  else if(st.tel)h=`<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><label class="lbl" for="phone" style="text-align:center">Seu WhatsApp</label><input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" value="${esc(maskTel(S.a.phone||''))}"><p class="err" id="perr" hidden>Confira o número: DDD + 9 dígitos do celular.</p><button class="go" id="next" ${telOk(S.a.phone)?'':'disabled'}>Continuar</button></div>`;
  else if(st.load)h=loading(c);
+ else if(st.stories){app.innerHTML='';Stories.abre({c,a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,img:IMG,track,plano:next,comprar:buy});save();return}
  else if(st.result)h=result(c);
- else h=`<div class="screen">${st.img?`<figure class="ph"><img src="${IMG(st.img)}" alt=""></figure>`:''}<h2>${esc(st.q)}</h2>${st.sub?`<p class="sub">${esc(st.sub)}</p>`:''}${opts(st)}${st.multi?`<button class="go" id="next" ${(S.a[st.k]||[]).length||st.none?'':'disabled'}>${st.none&&!(S.a[st.k]||[]).length?(st.noneL||'Nada a evitar'):'Continuar'}</button>`:''}</div>`;
+ else h=`<div class="screen">${fbHTML(c,L)}${st.img?`<figure class="ph"><img src="${IMG(st.img)}" alt=""></figure>`:''}<h2>${esc(st.q)}</h2>${st.sub?`<p class="sub">${esc(st.sub)}</p>`:''}${opts(st)}${st.multi?`<button class="go" id="next" ${(S.a[st.k]||[]).length||st.none?'':'disabled'}>${st.none&&!(S.a[st.k]||[]).length?(st.noneL||'Nada a evitar'):'Continuar'}</button>`:''}</div>`;
  app.innerHTML=`<div class="wrap">${top}${h}</div>`;
  bind(st,L);
  save()}
@@ -500,46 +530,21 @@ function opts(st){const v=S.a[st.k];const on=id=>st.multi?(v||[]).includes(id):v
  return `<div class="opts ${st.g||''}">${st.o.map(([id,l,sm])=>`<button class="opt" data-v="${esc(JSON.stringify(id))}" aria-pressed="${on(id)}">${st.lv?bars(id):''}${esc(l)}${sm?`<small>${esc(sm)}</small>`:''}</button>`).join('')}</div>`}
 
 function qCount(c){const L=steps(c);return L.filter(x=>x.k).length+(S.a.month?0:1)}
-function infoApp(c){const a=S.a,opt=(c.interestsBy&&c.interestsBy[a.profile])||c.interests;const ch=(a.interests||[]).map(i=>(opt.find(o=>o[0]===i)||[0,i])[1]);
- const inc=['Roteiro dia a dia com horário em cada parada','Mapa com a rota e a ordem das paradas','Quanto custa cada dia, por pessoa',c.tide?'Piscinas naturais nos dias de maré baixa':'Plano B pra chuva e o que levar na mala',c.coupon||'Cupons de desconto quando houver'];
- const f=ch[0]||'Lago Negro';
- return `<div class="screen"><h2>No seu roteiro vai ter tudo isso</h2>${ch.length?`<div class="chips">${ch.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
- <div class="apps" aria-hidden="true">
-  <div class="ap"><h4>Dia 1</h4><div class="row"><span class="tm">9h</span><b>Rua Coberta</b></div><div class="row"><span class="tm">14h</span><b>${esc(f)}</b></div><div class="row"><span class="tm">19h30</span><b>Jantar</b></div><div class="btn">Ver o dia</div></div>
-  <div class="ap mid"><h4>Seu dia de hoje</h4><div class="bad">Dia 1: chegada e o centro de Gramado</div><div class="row"><span>Mapa da rota</span><b>4 paradas</b></div><div class="row"><span>Descontos</span><b>até 30%</b></div><div class="row"><span>Clima</span><b>Plano B</b></div><div class="btn">Abrir roteiro</div></div>
-  <div class="ap"><h4>Quanto custa</h4>${[70,95,40].map((w,i)=>`<div class="row" style="flex-direction:column"><span>Dia ${i+1}</span><i style="display:block;height:6px;border-radius:3px;background:var(--gold);width:${w}%"></i></div>`).join('')}<div class="row"><span>Grátis</span><b>3 paradas</b></div></div>
- </div><p class="capt">Tudo no seu celular, um dia de cada vez.</p>
- <ul class="gets">${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="go" id="next">Continuar</button></div>`}
-function fbText(c,k,v){const a=S.a,n=x=>(Array.isArray(x)?x.length:0);
- const P={casal:'Roteiro a dois: jantares e lugares românticos vêm primeiro.',familia:'Roteiro em família: ritmo de criança e atrações que elas amam.',amigos:'Roteiro de turma: programas pra grupo e custo por pessoa.',melhor:'Roteiro com calma: menos escadas e mais conforto.',solo:'Roteiro solo: lugares fáceis de chegar sozinho.'};
+function fbText(c,k,v){
  switch(k){
- case'profile':return P[v];
- case'people':return 'Anotado: '+(v>=6?'6 ou mais':v)+' pessoas. O custo sai pro grupo todo.';
- case'kids':return (v||[]).includes('bebe')?'Com criança pequena, a gente evita fila longa e mostra o preço por idade.':'Anotado: o roteiro mostra o preço por idade das crianças.';
- case'days':return c.fbDays?c.fbDays(v):'';
- case'objective':return 'Seu objetivo vem primeiro: '+v+'.';
- case'worry':return v==='sim'?'Anotado: a gente mostra o que é grátis e o que vale o preço.':'Anotado: a gente prioriza as melhores experiências.';
- case'interests':return n(v)?n(v)+(n(v)>1?' escolhas anotadas. Cada uma vira parada no roteiro.':' escolha anotada. Ela vira parada no roteiro.'):'';
+ case'objective':return 'Seu objetivo vem primeiro: '+v.charAt(0).toLowerCase()+v.slice(1)+'.';
+ case'fear':return ({furada:'Anotado: a gente mostra o que é grátis e quanto custa o resto.',clima:'Anotado: seu roteiro vem com opções cobertas.',frustrar:'Anotado: o ritmo e o que evitar entram na conta.',logistica:'Anotado: a gente junta as paradas por cidade.'})[v];
  case'month':return v>0?(c.fbMonth?c.fbMonth(v):''):'Sem problema: dá pra escolher a data depois.';
- case'date':return v?('Chegada em '+v.d+'/'+v.m+' anotada.'+(c.tide&&goodTide(v.y,v.m,v.d)?' Esse dia tem maré boa.':'')):'';
- case'knowt':return v==='nao'?'Sem problema: o 1º e o último dia ficam mais leves.':'';
- case'arr':case'dep':return 'Horário anotado: o dia se ajusta a ele.';
- case'base':return 'O roteiro começa perto de onde você fica.';
- case'transport':return ({carro:'Com carro, entram bate-voltas e dicas de estacionamento.',pe:'A pé: paradas perto umas das outras.',app:'Com aplicativo, a gente junta paradas pra economizar corridas.',excursao:'Com excursões, os passeios caem nos dias de saída.',nsei:'Sem problema, dá pra decidir depois.'})[v];
- case'booked':return n(v)?n(v)+' passeio(s) já pago(s): entram no roteiro e saem da conta.':'Anotado: nada comprado ainda.';
  case'pace':return ({1:'Ritmo tranquilo: 1 passeio por dia.',2:'Ritmo equilibrado: 2 passeios por dia.',3:'Ritmo intenso: o máximo que couber.'})[v];
- case'budget':return 'Gasto anotado: o custo de cada dia aparece no roteiro.';
- case'avoid':return n(v)?'Vamos deixar de fora o que você marcou.':'Anotado: nada a evitar.';
- case'name':return v?'Prazer, '+v+'!':'';
  }return ''}
-function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.info||p.intro)return '';if(p.k){const t=fbText(c,p.k,S.a[p.k]);return t?`<div class="fb" role="status">✓ ${esc(t)}</div>`:''}}return ''}
+function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.intro)return '';if(p.k){const t=fbText(c,p.k,S.a[p.k]);return t?`<div class="fb" role="status">✓ ${esc(t)}</div>`:''}}return ''}
 function introHTML(c){const n=qCount(c),min=Math.max(2,Math.round(n*7/60));const lt=S.later;
- return `<div class="intro"><h1>${esc(c.hook)}</h1><span class="pill">Roteiro dia a dia + cupons de desconto</span><div class="hp"><img src="${IMG('centro-gramado')}" alt="Centro de Gramado, com a Igreja de São Pedro"></div><p>Responda o quiz e veja o primeiro dia do seu roteiro na hora, de graça.</p>
+ return `<div class="intro"><h1>${esc(c.hook)}</h1><div class="hp"><img src="${IMG('abertura')}" alt="Centro de Gramado, com a Igreja de São Pedro"></div><p>Responda algumas perguntas e veja, de graça, o dia da viagem que mais combina com você.</p>
  <div class="eta"><b>Uns ${min} minutos</b><span>${n} perguntas rápidas, quase todas de tocar</span></div>
- <ul class="gets"><li>Roteiro dia a dia com horário em cada parada</li><li>Quanto vai custar e onde dá pra economizar</li><li>${c.tide?'Piscinas naturais nos dias de maré baixa':'Plano B pra chuva e o que abre em cada dia'}</li></ul>
- <button class="go" id="start">Começar agora</button>
- <button class="go ghost" id="later">Fazer o quiz mais tarde</button>
- ${lt?`<p class="note" style="margin-top:10px">Lembrete marcado: ${esc(lt.quando)} por ${lt.canal==='wa'?'WhatsApp':'e-mail'}. Neste protótipo nada é enviado.</p>`:''}
+ <ul class="gets"><li>Roteiro dia a dia com horário em cada parada</li><li>Quanto vai custar e onde dá pra economizar</li><li>${c.tide?'Piscinas naturais nos dias de maré baixa':'Opções cobertas pra trocar se chover'}</li></ul>
+ <button class="go" id="start">Montar meu roteiro</button>
+ ${CFG.pedirWhats?'<button class="go ghost" id="later">Fazer o quiz mais tarde</button>':''}
+ ${lt?`<p class="note" style="margin-top:10px">Lembrete marcado: ${esc(lt.quando)} por ${lt.canal==='wa'?'WhatsApp':'e-mail'}. </p>`:''}
  </div>
  <div class="modal" id="lmodal" hidden><div role="dialog" aria-modal="true" aria-labelledby="lt">
   <div id="lform"><h3 id="lt">A gente te lembra depois</h3><p class="note" style="margin-top:-6px">Seu quiz fica guardado. Escolha por onde e quando quer o lembrete.</p>
@@ -547,14 +552,10 @@ function introHTML(c){const n=qCount(c),min=Math.max(2,Math.round(n*7/60));const
   <label class="lbl" for="lval" id="llab">Seu WhatsApp</label><input type="tel" id="lval" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="(00) 00000-0000">
   <div class="opts g3" role="radiogroup" aria-label="Quando" style="margin-top:12px"><button class="opt" data-q="hoje à noite" aria-pressed="true">Hoje à noite</button><button class="opt" data-q="amanhã de manhã" aria-pressed="false">Amanhã cedo</button><button class="opt" data-q="no fim de semana" aria-pressed="false">Fim de semana</button></div>
   <p class="err" id="lerr" hidden>Confira o número ou o e-mail.</p>
-  <button class="go" id="lsend">Me lembrar</button><p class="note">Usamos só pra este lembrete. Neste protótipo nada é enviado.</p><button class="link" id="lclose">Agora não</button></div>
+  <button class="go" id="lsend">Me lembrar</button><p class="note">Usamos só pra este lembrete.</p><button class="link" id="lclose">Agora não</button></div>
   <div id="ldone" hidden><h3>Lembrete marcado</h3><p id="ldtxt"></p><button class="go" id="lstart">Prefiro começar agora</button><button class="link" id="lclose2">Fechar</button></div>
  </div></div>`}
-function infoObj(c){const o=S.a.objective||'';const p=PROFILES.find(x=>x.id===S.a.profile);
- return `<div class="screen"><h2>Boa escolha. É pra isso que seu roteiro vai trabalhar.</h2><div class="chips"><span class="chip">${esc(p?p.l:'')}</span><span class="chip">${esc(S.a.days===8?'8+ dias':S.a.days+' dia(s)')}</span><span class="chip">${esc(o)}</span></div><div class="fact"><p>Em vez de uma lista genérica de "o que fazer em ${esc(c.short)}", você recebe <b>a ordem dos passeios, dia por dia</b>, com horários, quanto custa cada um e o que pular.</p><p style="margin:0">Tudo montado com as suas respostas, não com um modelo pronto.</p></div><button class="go" id="next">Continuar</button></div>`}
 
-function infoFear(c){const f=c.fact[S.a.fear]||c.fact.furada;
- return `<div class="screen"><h2>Faz sentido se preocupar com isso.</h2><div class="fact warn"><div class="big">${esc(f[0])}</div><p style="margin-top:8px">${esc(f[1])}</p></div><div class="placeholder">Espaço para um depoimento real de cliente.<br><span class="note">Use só depoimentos verdadeiros, com autorização.</span></div><button class="go" id="next">Continuar</button></div>`}
 
 function cal(c,st){const y=calYear(S.a.month),m=S.a.month,first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),sel=S.a.date;
  let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
@@ -564,12 +565,12 @@ function cal(c,st){const y=calYear(S.a.month),m=S.a.month,first=new Date(y,m-1,1
  return `<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><p style="font-weight:700;margin-bottom:6px;text-align:center">${MONTHS[m-1]} de ${y}</p><div class="cal">${['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>${hasPast?'<p class="legend">Os dias riscados já passaram.</p>':''}${c.tide?'<p class="legend">● maré mais baixa (estimativa pela lua; o guia final usa a tábua da Marinha)</p>':''}<button class="go" id="next" ${sel?'':'disabled'}>Continuar</button><button class="link" id="skip">Ainda não sei o dia</button></div>`}
 function calYear(m){const now=new Date(),y=now.getFullYear();return m<now.getMonth()+1?y+1:y}
 
-function loading(c){const a=S.a;const items=['Lendo seu perfil: '+(PROFILES.find(p=>p.id===a.profile)||{l:''}).l,
- c.tide?'Cruzando suas datas com as marés baixas':'Conferindo o que abre nas suas datas',
- 'Separando o que combina com: '+((a.interests||[]).length?(a.interests||[]).length+' interesses seus':'seu objetivo'),
+function loading(c){const a=S.a;const items=['Lendo seu perfil: '+({casal:'viagem a dois',familia:'família com crianças',amigos:'turma de amigos',melhor:'melhor idade',solo:'viagem solo'})[a.profile],
+ c.tide?'Cruzando suas datas com as marés baixas':a.month?'Tirando o que não acontece em '+MONTHS[a.month-1].toLowerCase():'Escolhendo o que vale em qualquer época',
+ 'Separando o que combina com '+((a.interests||[]).length>1?a.interests.length+' interesses seus':'o seu objetivo'),
  'Encaixando tudo no ritmo '+(a.pace===1?'tranquilo':a.pace===3?'intenso':'equilibrado'),
  'Calculando quanto vai custar'];
- return `<div class="screen"><h2>Primeiros passos do seu plano${a.name?', '+esc(a.name):''}…</h2><ul class="loading" id="ld" style="padding:0">${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="proof"><b>Quem já viajou com a gente</b><span>Espaço pros prints reais dos primeiros clientes. Neste protótipo fica vazio de propósito.</span></div><button class="go" id="next" disabled>Aguarde…</button></div>`}
+ return `<div class="screen"><h2>Primeiros passos do seu plano${a.name?', '+esc(a.name):''}…</h2><ul class="loading" id="ld" style="padding:0">${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><button class="go" id="next" disabled>Aguarde…</button></div>`}
 
 function when(d,k,p){if(d.full&&k==='manha')return p.early?'6h30':'7h30';if(d.full&&k==='tarde')return 'Até 17h';
  if(p.low)return 'Maré baixa';if(k==='manha')return '9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(S.a.arr==='almoco'||S.a.arr==='tarde')?'15h':'14h');return '19h30'}
@@ -583,32 +584,42 @@ function dayHTML(d,locked,r){const sl=['manha','tarde','noite'].filter(k=>d.item
 function applyOv(r,c){for(const [key,nm] of Object.entries(S.ov||{})){const [i,k]=key.split('-');const d=r.days[+i];const p=c.places.find(x=>x.n===nm);if(d&&p&&!d.full)d.items[k]=p}
  const inPlan=new Set();r.days.forEach(d=>['manha','tarde'].forEach(k=>d.items[k]&&inPlan.add(d.items[k])));r.alts=r.alts.filter(p=>!inPlan.has(p));
  r.total=0;for(const d of r.days){d.cost=dayCost(d,r.ppl,r.booked);r.total+=d.cost}return r}
-function result(c){const a=S.a,r=applyOv(plan(S.city,a),c);const n=r.days.length;
- const perDay=(39.9/n).toFixed(2).replace('.',',');
- const tideDays=r.days.filter(d=>d.tide).length;
- const showAll=S.full;
- return `<div class="screen"><h2>${a.name?esc(a.name)+', seu':'Seu'} roteiro de ${esc(c.short)} está pronto</h2>
- <div class="chips">${[PROFILES.find(p=>p.id===a.profile)?.l,n+' dia(s)',a.month?MONTHS[a.month-1]:'',a.objective].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
- <div class="sum"><div><b>${r.total?brl(r.total):'—'}</b><span>passeios e ingressos previstos para ${r.ppl} pessoa(s)${r.unknownPrices?', fora '+r.unknownPrices+' com preço a confirmar':''}</span></div><div><b>${c.tide?(a.date?tideDays+' de '+n:'—'):r.planB.length}</b><span>${c.tide?(a.date?'dias com maré boa pras piscinas':'escolha a data pra ver as marés'):'opções de plano B pra chuva'}</span></div></div>
- ${(a.food||[]).length?`<p class="note">Restrição anotada: ${esc((a.food||[]).map(f=>({veg:'vegetariano',lactose:'sem lactose',gluten:'sem glúten',queijo:'sem queijo'})[f]).join(', '))}. Avise o restaurante ao reservar.</p>`:''}
- <p class="sub">Veja o primeiro dia completo. O resto do roteiro vem no guia.</p>
- <div class="testbar"><span>Modo de teste</span><button id="toggle">${showAll?'Bloquear dias 2+':'Ver roteiro inteiro'}</button></div>
- ${r.days.map((d,i)=>dayHTML(d,i>0&&!showAll,r)).join('')}
- ${showAll&&r.left.length?`<div class="day"><h3>Ficou de fora, e por quê</h3>${r.left.map(x=>`<div class="slot"><em>Fora</em><div><strong>${esc(x.n)}</strong><small>${esc(x.why)}</small></div></div>`).join('')}</div>`:''}
- ${showAll&&r.planB.length?`<div class="day"><h3>Plano B se chover</h3>${r.planB.map(p=>`<div class="slot"><em>Coberto</em><div><strong>${esc(p.n)}</strong><small>${esc(p.d||'')}</small></div></div>`).join('')}</div>`:''}
- <div class="offer"><h2>Guia completo de ${esc(c.short)}</h2>
- <ul>
- <li>Seu roteiro de ${n} dia(s) com horários, ordem e mapa de cada parada</li>
- ${c.tide?'<li>Piscinas naturais marcadas nos dias e horários de maré baixa, pela tábua da Marinha</li>':'<li>Atrações encaixadas nos dias em que funcionam, com a agenda da temporada</li>'}
- <li>Quanto vai custar cada dia e onde economizar</li>
- <li>Plano B pra chuva e o que levar na mala em ${a.month?MONTHS[a.month-1].toLowerCase():'sua época'}</li>
- <li>Bônus do seu perfil: ${esc(BONUS[a.profile]||'')}</li>
- <li>Troque passeios e refaça o roteiro quantas vezes quiser, inclusive se as datas mudarem</li>
- </ul>
- <div class="price">R$39,90</div><p style="opacity:.9">Pagamento único. Dá R$${perDay} por dia de viagem.</p>
- <button class="go" id="buy">Quero meu guia completo</button>
- <p class="note" style="color:#fff;opacity:.8;margin-top:10px">Garantia de 7 dias: se não gostar, devolvemos o valor.</p></div>
- <p class="note">Preços de 2026 tirados de guias de viagem públicos, por pessoa; confira antes de comprar. Horários são sugestões. Maré estimada pela fase da lua neste protótipo.</p>
+function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=Stories,pf=St.perfil(a);
+ const D=St.diagnostico(r,a),A=St.abertas(r,a),ver=St.comMotivo(A.ver,a,r.booked),preco=CFG.preco.toFixed(2).replace('.',',');
+ const u=f=>IMG(f),dia=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],d=A.d,per=St.periodo(a);
+ const quando=d.dt?dia[d.dt.w]+', '+d.dt.d+'/'+d.dt.m:'Dia '+(d.i+1);
+ const f=r.left.find(x=>x.falta)||r.left.find(x=>/Combina/.test(x.why))||r.left[0];
+ const lim=c.couponUntil,fim=a.date&&new Date(a.date.y,a.date.m-1,a.date.d+n-1),cupom=c.coupon&&lim&&fim&&fim<=new Date(lim[0],lim[1]-1,lim[2]);
+ const resto=n-1,um=n===1;
+ const fx=[['furada','E se eu gastar com algo que não vale a pena?','Cada parada mostra o preço previsto, quando disponível, e o motivo de estar ali. Se não gostar de alguma, você troca.'],
+  ['clima','E se chover?','O guia vem com '+r.planB.length+' opções cobertas pra trocar no dia.'],
+  ['frustrar','E se alguém do grupo não gostar?','Você troca qualquer passeio e refaz o roteiro quantas vezes quiser.'],
+  ['logistica','Vou perder tempo indo e voltando?','O roteiro junta as paradas por cidade sempre que dá.'],
+  ['data','E se eu mudar a data?','Você refaz o roteiro com as novas datas, sem pagar de novo.']]
+  .filter(x=>x[0]!=='frustrar'||a.profile!=='solo').sort((x,y)=>(y[0]===a.fear)-(x[0]===a.fear));
+ return `<div class="screen"><h2>${a.name?esc(a.name)+', '+pf.res.charAt(0).toLowerCase()+pf.res.slice(1):pf.res} de ${St.dias(n)} está pronto</h2>
+ <div class="chips">${[per,a.objective&&a.objective.split(':')[0],'Ritmo '+({1:'tranquilo',2:'equilibrado',3:'intenso'})[a.pace||2]].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+ <div class="risco"><h3>${esc(D.risco)}</h3><p>${esc(D.x)}</p><div class="nums"><div><b>${D.gratis}</b><span>${D.gratis===1?'parada grátis':'paradas grátis'}</span></div><div><b>${r.total?brl(r.total):'—'}</b><span>${r.total?'em ingressos, '+(r.ppl>1?'pra '+r.ppl+' pessoas':'no total'):'sem ingresso com preço definido'}</span></div><div><b>${r.planB.length}</b><span>opções cobertas se chover</span></div></div></div>
+ ${r.unknownPrices?`<p class="note">Falta confirmar o preço de ${r.unknownPrices} ${r.unknownPrices>1?'atrações':'atração'}. ${a.profile==='familia'?'O total usa o preço de adulto; confira os valores por idade.':''}</p>`:a.profile==='familia'&&r.total?'<p class="note">O total usa o preço de adulto; confira os valores por idade.</p>':''}
+ ${TESTE?`<div class="testbar"><span>Só na prévia</span><button id="toggle">${S.full?'Fechar roteiro inteiro':'Ver roteiro inteiro'}</button></div>`:''}
+ <div class="day"><h3>${um?'O começo do seu dia':'O dia que mais combina com '+pf.voz} <span>${quando}</span></h3>
+ ${ver.map(({k,p,why})=>{const bk=r.booked.has(p.n),sw=k!=='noite'&&!d.full&&!bk&&r.alts.length;return `<div class="par"><i style="background-image:url('${u(St.info(p).f)}')"></i><div><em>${St.hora(d,k,p,a)}</em><strong>${esc(p.n)}</strong><small>${esc(why)}.${bk?' Já comprado.':p.cost?' Cerca de '+brl(p.cost)+' por pessoa.':p.cost===0&&p.tags.length?' Grátis.':''}</small>${sw?`<button class="swap" data-sw="${d.i}-${k}">Trocar</button>`:''}</div></div>`}).join('')}</div>
+ ${f?`<div class="fora"><h3>Deixamos de fora: ${esc(f.n.split(' – ')[0])}</h3><p>${esc(f.why)}. No guia, você pode trocar.</p></div>`:''}
+ ${S.full&&TESTE?r.days.map(x=>dayHTML(x,false,r)).join(''):''}
+ <div class="offer"><h2>${um?'Leve o dia inteiro pronto':'Leve os '+n+' dias prontos'}</h2><ul>
+ <li>${um?'O resto do dia':resto===1?'O outro dia':'Os outros '+resto+' dias'}, ${pf.item}</li>
+ <li>Horário e ordem de cada parada</li>
+ <li>O custo previsto de cada dia</li>
+ <li>${r.planB.length} opções cobertas pra trocar se chover</li>
+ <li>Troca de passeios e novo roteiro se as datas mudarem</li>
+ ${cupom?`<li>${esc(c.coupon)}</li>`:''}
+ <li>Bônus: ${esc(BONUS[a.profile]||'')}</li></ul>
+ <div class="price">R$ ${preco}</div><p>${St.cada(CFG.preco,r.ppl)}.</p>
+ <button class="go" data-buy>Quero meu roteiro completo</button>
+ <p class="note" style="margin:10px 0 0;text-align:center">Garantia de 7 dias: se não gostar, devolvemos o valor.</p></div>
+ <div class="duv">${fx.map((x,i)=>`<details${i?'':' open'}><summary>${x[1]}</summary><p>${x[2]}</p></details>`).join('')}</div>
+ <p class="note" style="margin-top:20px">Preços de 2026 tirados de guias de viagem públicos; confira antes de comprar. Horários são sugestões. Algumas fotos são ilustrativas.</p>
+ <p class="cred">${CREDITOS}</p>
  <button class="link" id="restart">Refazer o quiz</button></div>`}
 
 function home(){app.innerHTML=`<div class="home"><header><h1>Roteiro Personalizado</h1><p style="margin:0;opacity:.9">Protótipo dos quizzes. Escolha um destino pra testar o funil como um cliente.</p></header><div class="cities">${Object.entries(CITIES).map(([id,c])=>`<button class="city" data-c="${id}" style="--cc:${id==='gramado'?'#6b1f35':id==='maceio'?'#00727c':'#0d5aa7'}">${ART[id]}<div><h3>${esc(c.name)}</h3><p>${esc(c.tag)}</p></div></button>`).join('')}</div><p class="note" style="margin-top:16px">Nome da marca, preço e garantia são provisórios. O checkout ainda não está ligado.</p></div>`;
@@ -616,6 +627,7 @@ function home(){app.innerHTML=`<div class="home"><header><h1>Roteiro Personaliza
 
 /* ---------- eventos ---------- */
 function next(){S.step++;render();scrollTo(0,0)}
+function buy(){track('clicou_comprar');if(CFG.checkout){location.href=CFG.checkout;return}$m.hidden=false;document.getElementById('mclose').focus()}
 function bind(st,L){
  const $=id=>document.getElementById(id);
  $('back')&&($('back').onclick=()=>{if(L[S.step-1]?.load)S.step--;S.step=Math.max(0,S.step-1);render()});
@@ -625,17 +637,17 @@ function bind(st,L){
   S.ov={};S.a[st.k]=v;if(st.k==='month'){S.a.date=null}if(st.k==='profile'){delete S.a.objective;delete S.a.people;delete S.a.kids;delete S.a.interests}if(st.k==='knowt'&&v==='nao'){delete S.a.arr;delete S.a.dep}
   setTimeout(next,120)});
  if(st.cal)app.querySelectorAll('.cal button').forEach(b=>b.onclick=()=>{S.a.date={y:calYear(S.a.month),m:S.a.month,d:+b.dataset.d};render()});
- $('name')&&($('name').oninput=e=>{S.a.name=e.target.value.trim().split(' ')[0].slice(0,20);$('next').disabled=!S.a.name;save()});
+ $('name')&&($('name').oninput=e=>{{const w=e.target.value.trim().split(/\s+/);S.a.name=(/^(dona|seu|sr\.?|sra\.?|dr\.?|dra\.?)$/i.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]).slice(0,24)};$('next').disabled=!S.a.name;save()});
  $('phone')&&($('phone').oninput=e=>{const m=maskTel(e.target.value);e.target.value=m;S.a.phone=m;const ok=telOk(m);$('next').disabled=!ok;if(ok)$('perr').hidden=true;save()});
  $('phone')&&($('phone').onblur=e=>{const d=e.target.value.replace(/\D/g,'');$('perr').hidden=!d||telOk(d)});
  $('phone')&&$('phone').addEventListener('keydown',e=>{if(e.key==='Enter'&&telOk(S.a.phone))next()});
  $('next')&&!st.load&&($('next').onclick=next);
  $('skip')&&($('skip').onclick=()=>{if(st.cal)S.a.date=null;next()});
  $('name')&&$('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&S.a.name)next()});
- if(st.load){const li=[...app.querySelectorAll('#ld li')];let i=0;const t=setInterval(()=>{if(i<li.length){li[i].classList.add('on');i++}else{clearInterval(t);const b=$('next');b.disabled=false;b.textContent='Ver meu roteiro';b.onclick=next}},matchMedia('(prefers-reduced-motion: reduce)').matches?150:900)}
+ if(st.load){if(!SIMPLES)Stories.prepara({a:S.a,r:applyOv(plan(S.city,S.a),CITIES[S.city]),preco:CFG.preco,img:IMG});const li=[...app.querySelectorAll('#ld li')];let i=0;const t=setInterval(()=>{if(i<li.length){li[i].classList.add('on');i++}else{clearInterval(t);const b=$('next');b.disabled=false;b.textContent='Ver meu roteiro';b.onclick=next}},matchMedia('(prefers-reduced-motion: reduce)').matches?150:900)}
  if(st.intro){const m=$('lmodal');let ch='wa',q='hoje à noite';
   $('start').onclick=next;
-  $('later').onclick=()=>{m.hidden=false;$('lform').hidden=false;$('ldone').hidden=true;$('lval').focus()};
+  if($('later'))$('later').onclick=()=>{m.hidden=false;$('lform').hidden=false;$('ldone').hidden=true;$('lval').focus()};
   const close=()=>{m.hidden=true;render()};$('lclose').onclick=close;$('lclose2').onclick=close;
   $('lstart').onclick=()=>{m.hidden=true;next()};
   m.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ch=b.dataset.ch;m.querySelectorAll('[data-ch]').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=$('lval');v.value='';$('lerr').hidden=true;
@@ -644,10 +656,10 @@ function bind(st,L){
   m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=b.dataset.q;m.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $('lsend').onclick=()=>{const v=$('lval').value.trim();const ok=ch==='wa'?telOk(v):/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
    $('lerr').hidden=ok;if(!ok)return;S.later={canal:ch,quando:q,em:new Date().toISOString()};save();
-   $('ldtxt').textContent='Vamos te lembrar '+q+' por '+(ch==='wa'?'WhatsApp':'e-mail')+', com o link pra voltar de onde parou. Neste protótipo nada foi enviado.';$('lform').hidden=true;$('ldone').hidden=false};
+   $('ldtxt').textContent='Vamos te lembrar '+q+' por '+(ch==='wa'?'WhatsApp':'e-mail')+', com o link pra voltar de onde parou.';$('lform').hidden=true;$('ldone').hidden=false};
  }
  $('toggle')&&($('toggle').onclick=()=>{S.full=!S.full;render()});
- $('buy')&&($('buy').onclick=()=>{$m.hidden=false;$('mclose').focus()});
+ app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=buy);
  app.querySelectorAll('.swap').forEach(b=>b.onclick=()=>{const c=CITIES[S.city],[i,k]=b.dataset.sw.split('-'),r=applyOv(plan(S.city,S.a),c),d=r.days[+i];
   const nx=r.alts.find(p=>!(k==='manha'&&p.pm)&&!(p.low&&!d.tide&&S.a.date)&&p!==d.items[k]);if(!nx)return;S.ov=S.ov||{};S.ov[b.dataset.sw]=nx.n;render()});
  $('restart')&&($('restart').onclick=()=>{S.ov={};S.step=0;S.a={};S.full=false;render();scrollTo(0,0)});
@@ -656,9 +668,9 @@ const $m=document.getElementById('modal');document.getElementById('mclose').oncl
 addEventListener('keydown',e=>{if(e.key==='Escape'){$m.hidden=true;const l=document.getElementById('lmodal');if(l)l.hidden=true}});
 
 /* ---------- estado ---------- */
-function save(){try{localStorage.setItem('re-quiz',JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem('re-quiz-2',JSON.stringify(S))}catch(e){}}
 function fromHash(){return 'gramado'}
-function start(d){let saved=d&&d.city!==undefined?d:null;if(!saved){try{saved=JSON.parse(localStorage.getItem('re-quiz')||'null')}catch(e){}}
+function start(d){let saved=d&&d.city!==undefined?d:null;if(!saved){try{saved=JSON.parse(localStorage.getItem('re-quiz-2')||'null')}catch(e){}}
  const hc=fromHash();
  if(saved&&saved.city===hc)S=saved;else S={city:hc,step:0,a:{},full:false};
  render()}
