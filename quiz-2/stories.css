@@ -132,7 +132,6 @@
 .st-room .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .st-room .bg video.ok{opacity:1}
 .st-room .on .bg[data-v]{animation:none;transform:none}
-.intro .hp video{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 34%}
 
 /* abertura */
 .st-room .lsh{background:linear-gradient(#0a1a15a6,#0a1a1580 45%,#0a1a15e6)}

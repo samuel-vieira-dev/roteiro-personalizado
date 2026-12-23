@@ -49,6 +49,11 @@ Fotos livres usadas no quiz (pasta quiz-2/img).
 | v/hortensias (vídeo) | https://www.pexels.com/video/38554916/ | Pexels License | ilustrativo |
 | v/spa (vídeo) | https://www.pexels.com/video/6708119/ | Pexels License | ilustrativo |
 | v/velas (vídeo) | https://www.pexels.com/video/41159929/ | Pexels License | ilustrativo |
+| f/quem-casal.jpg | https://www.pexels.com/photo/33524734/ (recorte) | Pexels License | sim (Lago Negro) |
+| f/quem-familia.jpg | https://www.pexels.com/photo/20008921/ | Pexels License | ilustrativo |
+| f/quem-amigos.jpg | https://www.pexels.com/photo/7363845/ | Pexels License | ilustrativo |
+| f/quem-melhor.jpg | https://www.pexels.com/photo/7330154/ | Pexels License | ilustrativo |
+| f/quem-solo.jpg | https://www.pexels.com/photo/17277283/ | Pexels License | ilustrativo |
 | f/lago-casal.jpg | https://www.pexels.com/photo/33524734/ | Pexels License | sim |
 | f/lago-pedalinhos.jpg | https://www.pexels.com/photo/33524735/ | Pexels License | sim |
 | f/rua-torta.jpg | https://www.pexels.com/photo/33524718/ | Pexels License | sim |

@@ -22,6 +22,7 @@ Tudo fica no objeto `CFG`, em `quiz-2/index.html`:
 - `pedirWhats`: pergunta o WhatsApp antes do resultado. Está ligado, mas o número fica só no navegador até a API existir.
 - `lembrete`: botão "fazer o quiz mais tarde". Está desligado até existir envio.
 - `preco`: preço mostrado em todas as telas.
+- `headlines`: títulos da entrada. O link normal mostra o primeiro; `?h=2` e `?h=3` mostram os outros, pra testar em anúncios diferentes. A primeira escolha gera o evento `comecou_quiz` no Clarity.
 
 Confira também os preços das atrações, a validade dos cupons (`coupon` e `couponUntil`) e o `robots.txt`.
 
