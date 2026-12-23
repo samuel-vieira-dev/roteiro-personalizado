@@ -498,6 +498,7 @@ const CFG={
  // headline da entrada: [texto, trecho em destaque]. O | quebra a linha do destaque. ?h=2 e ?h=3 no link mostram as outras, bom pra testar anúncios
  headlines:[['Gramado sem pagar','preço de|turista'],['Sua Gramado, pronta','em 2|minutos'],['Qual Gramado combina','com|você?']],
  tempo:120,                                   // cronômetro do quiz, em segundos; 0 desliga
+ economiaEntrada:[400,'por dia'],              // cupom da tela inicial: "Economize até R$ 400 por dia"
  cupomMedia:120};    // economia por pessoa com os cupons, usada quando o roteiro tem poucos ingressos com desconto
 const TESTE=/^(localhost|127\.0\.0\.1)$|^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname); // mostra "ver roteiro inteiro" só na prévia
 const SIMPLES=/[?&]resultado=simples\b/.test(location.search);                  // pula os stories, pra comparar as duas versões
@@ -602,7 +603,7 @@ function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.i
 function introHTML(c,st){const lt=S.later,[t,d]=CFG.headlines[(+new URLSearchParams(location.search).get('h')||1)-1]||CFG.headlines[0];
  return `<main class="ent"><div class="ev" style="background-image:url('${MID('f/avenida')}.jpg')"></div>
  <div class="ec"><div class="lado"><h1>${esc(t)} ${d.split('|').map(x=>`<span>${esc(x)}</span>`).join(' ')}</h1>
- <p class="tq"><span>Economize até<b>R$ ${CFG.cupomMedia}</b></span><em>por pessoa<br>nas atrações</em></p></div>
+ <p class="tq"><span>Economize até<b>R$ ${CFG.economiaEntrada[0]}</b></span><em>${esc(CFG.economiaEntrada[1])}</em></p></div>
  <div class="eq"><p class="exp">${RELOGIO}<span>Faça o quiz de <b>2 minutos</b> e veja seu roteiro</span></p><h2>${esc(st.q)}</h2><div class="qs">${st.o.map(([id],i)=>`<button class="opt" style="--n:${i}" data-v="${esc(JSON.stringify(id))}" aria-pressed="${S.a.profile===id}"><img src="${IMG(st.im(id))}" alt="" style="object-position:50% ${PROF_Y[id]}%"><b>${PROF_L[id]}</b></button>`).join('')}</div>
  ${CFG.lembrete?'<button class="link" id="later" style="color:#fff">Fazer o quiz mais tarde</button>':''}${lt?`<p class="ep">Lembrete marcado: ${esc(lt.quando)} por ${lt.canal==='wa'?'WhatsApp':'e-mail'}.</p>`:''}</div></div></main>
 ${!CFG.lembrete?'':` <div class="modal" id="lmodal" hidden><div role="dialog" aria-modal="true" aria-labelledby="lt">
