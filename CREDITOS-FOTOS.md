@@ -1,6 +1,6 @@
 # Créditos das fotos
 
-Fotos livres usadas no quiz (pasta quiz/img).
+Fotos livres usadas no quiz (pasta quiz-2/img).
 
 | Arquivo | Fotógrafo | Página | Licença |
 |---|---|---|---|
