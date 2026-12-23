@@ -199,4 +199,4 @@
 .st-room .ofx li em{display:block;font-style:normal;font-weight:600;font-size:14px;color:var(--gold)}
 .st-room .val span,.st-room .ofx li em{text-wrap:balance}
 .st-room .fan.f3 b{font-size:13px;padding:3px 8px}
-.st-room .fan.f3 div:first-child b{left:6px}.st-room .fan.f3 div:last-child b{right:6px}
+.st-room .fan.f3 div:first-child b{left:6px}.st-room .fan.f3 div:nth-child(2) b{right:6px}
