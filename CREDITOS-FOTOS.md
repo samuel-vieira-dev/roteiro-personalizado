@@ -71,6 +71,7 @@ Fotos livres usadas no quiz (pasta quiz-2/img).
 | f/natal-largo.jpg | https://images.unsplash.com/photo-1661790322288 (número da imagem) | Unsplash License | sim |
 | f/noite-centro.jpg | https://images.unsplash.com/photo-1667401765863 (número da imagem) | Unsplash License | sim |
 | f/hortensia.jpg | https://images.unsplash.com/photo-1673616052826 (número da imagem) | Unsplash License | sim |
+| f/avenida.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_%C3%B4nibustur%C3%ADstico_Gramado_RS_%2827030946738%29.jpg | Domínio público; o autor pede o crédito "Renato Soares - MTUR" | sim |
 | f/snowland-ursos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_SnowLand_Gramado_RS_%2840193258034%29.jpg | Domínio público (Renato Soares/MTur) | sim |
 | f/bondinhos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Bondinho_Cascata_Caracol_Canela_RS_%2827014122518%29.jpg | Domínio público (Renato Soares/MTur) | sim |
 | f/cafe-colonial.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Caf%C3%A9_Colonial_Canela_RS_%2839074607090%29.jpg | Domínio público (Renato Soares/MTur) | sim |
