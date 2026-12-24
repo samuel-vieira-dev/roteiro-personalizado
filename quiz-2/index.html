@@ -531,7 +531,8 @@ self.RE={casa,objTags,efetivo,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,pl
 const {casa,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=self.RE;
 /* ===== o que falta ligar antes de vender ===== */
 const CFG={
- checkout:'',        // link do checkout (Pix e cartão). Vazio: o botão só mostra um aviso
+ checkout:'https://pay.cakto.com.br/vdgrksf', // produto na Cakto, R$ 39,90
+ vendaNoAr:false,    // false: só a prévia leva ao checkout; no site o botão mostra um aviso. Ligar quando a entrega funcionar
  pedirWhats:true,    // pergunta o WhatsApp antes do resultado; falta ligar a API que envia
  lembrete:false,     // botão "fazer o quiz mais tarde"; ligar junto com o envio
  preco:39.9,
@@ -718,7 +719,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  ${St.pacote(r,a,BONUS[a.profile]||'',CFG.cupomMedia).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('')}</ul>
  <div class="price">R$ ${preco}</div><p>${St.cada(CFG.preco,r.ppl)}.</p>
  <button class="go" data-buy>Quero meu roteiro completo</button>
- <p class="note" style="margin:10px 0 0;text-align:center">Garantia de 7 dias: se não gostar, devolvemos o valor.</p></div>
+ <p class="note" style="margin:10px 0 0;text-align:center">Garantia de 7 dias: se não gostar, devolvemos o valor.<br>No checkout, a Cakto soma R$ 0,99 de taxa de serviço.</p></div>
  <div class="duv">${fx.map((x,i)=>`<details${i?'':' open'}><summary>${x[1]}</summary><p>${x[2]}</p></details>`).join('')}</div>
  <p class="note" style="margin-top:20px">Preços de 2026 tirados de guias de viagem públicos; confira antes de comprar. Horários são sugestões. Restaurantes são sugestões: confirme horário e reserva. Algumas imagens são ilustrativas.</p>
  <p class="cred">${CREDITOS}</p>
@@ -736,7 +737,7 @@ const origem=(()=>{const q=new URLSearchParams(location.search),o={};for(const k
 /* checkout da Cakto: leva nome, WhatsApp e origem, pra pessoa não digitar de novo e a venda sair com o anúncio certo */
 function linkCheckout(base){const u=new URL(base),n=(S.a.name||'').trim(),t=String(S.a.phone||'').replace(/\D/g,'');
  for(const k in origem)u.searchParams.set(k,origem[k]);if(n)u.searchParams.set('name',n);if(t.length===10||t.length===11)u.searchParams.set('phone',t);return u.href}
-function buy(){track('clicou_comprar');if(CFG.checkout){location.href=linkCheckout(CFG.checkout);return}$m.hidden=false;document.getElementById('mclose').focus()}
+function buy(){track('clicou_comprar');if(CFG.checkout&&(CFG.vendaNoAr||TESTE)){location.href=linkCheckout(CFG.checkout);return}$m.hidden=false;document.getElementById('mclose').focus()}
 /* a foto escolhida cresce até tomar a tela, mostra a palavra do perfil e revela a próxima pergunta */
 let entrando=false;
 function entra(b){if(entrando)return;if(!S.t0||Date.now()-S.t0>6e5){S.t0=Date.now();S.mediu=0}track('comecou_quiz');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!b.animate){next();return}
