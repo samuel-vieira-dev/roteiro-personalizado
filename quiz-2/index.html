@@ -40,6 +40,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:12px;width:100%;min-height:44px}
 input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;padding:15px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
 .fact{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.opts.mini{gap:9px}.mini .opt{padding:8px 5px;min-height:60px;font-size:clamp(13px,3.6vw,15px);line-height:1.25}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}
 .chip{background:var(--soft);color:var(--c);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
 .pill{display:inline-block;background:var(--gold);color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px}
@@ -549,7 +550,7 @@ function steps(c){const a=S.a,fam=a.profile==='familia',grp=fam||a.profile==='am
  {k:'occasion',q:'Tem alguma data especial na viagem?',sub:'A gente prepara uma noite especial pra ela.',o:[['niver','Aniversário de alguém'],a.profile==='casal'&&['luademel','Lua de mel'],['casal','melhor','familia'].includes(a.profile)&&['bodas','Aniversário de namoro ou casamento'],['nao','Nenhuma']].filter(Boolean)},
  a.occasion&&a.occasion!=='nao'&&a.days>1&&{k:'occday',q:'Em que dia da viagem é a data especial?',o:[...Array.from({length:Math.min(a.days||1,8)},(_,i)=>{const t=a.date?new Date(a.date.y,a.date.m-1,a.date.d+i):null;return[i+1,(i+1)+'º dia'+(t?' · '+t.getDate()+'/'+(t.getMonth()+1):'')]}),[0,'Ainda não sei']],g:'g2'},
  {k:'base',q:'Onde você vai ficar hospedado?',sub:'O dia da chegada começa pela cidade onde você está.',o:c.bases},
- {k:'booked',multi:1,none:1,q:'Já comprou algum passeio?',sub:'Marque os que já estão pagos. A gente encaixa no roteiro e não soma no custo.',o:c.places.filter(p=>p.cost!==0&&!(p.months&&a.month&&!p.months.includes(a.month))).map(p=>[p.n,p.n]),noneL:'Ainda não comprei nada'},
+ {k:'booked',multi:1,none:1,g:'g3 mini',q:'Já comprou algum passeio?',sub:'Marque só o que já está pago.',o:c.places.filter(p=>p.cost!==0&&!(p.months&&a.month&&!p.months.includes(a.month))).map(p=>[p.n,CURTO[p.n]||p.n]),noneL:'Ainda não comprei nada'},
  {k:'pace',lv:1,q:'Qual ritmo de passeio você prefere?',o:[[1,'Tranquilo','1 passeio por dia'],[2,'Equilibrado','2 por dia'],[3,'Intenso','ver o máximo']],g:'g3'},
  {k:'budget',q:'Quanto pretende gastar por dia, somando todos?',o:BUDGET.map(b=>[b.id,b.l]),g:'g2'},
  {k:'food',multi:1,none:1,q:'Alguém tem restrição na comida?',sub:'A gente leva em conta na escolha dos jantares.',o:[['veg','Vegetariano ou vegano'],['lactose','Sem lactose'],['gluten','Sem glúten'],['queijo','Não gosta de queijo']],noneL:'Ninguém tem restrição',g:'g2'},
@@ -591,6 +592,8 @@ setInterval(()=>{const e=document.getElementById('tempo');if(e&&S.t0){e.querySel
 function mede(){if(!S.t0||S.mediu)return;const t=Math.round((Date.now()-S.t0)/1000);S.mediu=1;track(t<=120?'quiz_ate_2min':t<=180?'quiz_2_a_3min':'quiz_mais_3min');try{self.clarity&&self.clarity('set','tempo_quiz_seg',String(t))}catch(e){}}
 let fechaTela=null;
 const opStories=c=>({a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,media:CFG.cupomMedia,bonus:BONUS[S.a.profile]||'',depoimentos:CFG.depoimentos,midia:MID,track,plano:next,comprar:buy});
+/* nomes curtos pra caber três por linha */
+const CURTO={'Parque do Caracol':'Caracol','Bondinhos Aéreos – Parques da Serra':'Bondinhos','Skyglass Canela':'Skyglass','Terra Mágica Florybal':'Florybal','Dreamland Museu de Cera':'Museu de cera','Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça':'Maria Fumaça','Alpen Park, em Canela':'Alpen Park','Tarde de spa':'Spa'};
 function opts(st){const v=S.a[st.k];const on=id=>st.multi?(v||[]).includes(id):v===id;
  if(st.photo)return `<div class="pc ${st.photo==='ic'?'ic':''}">${st.o.map(([id,l])=>`<button class="opt" data-v="${esc(JSON.stringify(id))}" aria-pressed="${on(id)}"><img src="${IMG(st.im(id))}" alt="" loading="lazy"><span>${esc(l)}</span></button>`).join('')}</div>`;
  const bars=n=>`<span class="lv" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?` style="background:${LV_COL[n]}"`:''}></i>`).join('')}</span>`;
