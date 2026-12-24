@@ -717,7 +717,8 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  ${(l=>l.length?`<h2 class="dh">${l.some(d=>d.parceiro)?'Quem viajou com as dicas do '+esc(l.find(d=>d.parceiro).parceiro)+', nosso parceiro':'Quem já foi com o guia'}</h2><div class="deps">${l.slice(0,3).map(St.fala).join('')}</div>`:'')(St.provas(CFG.depoimentos,a))}
  <div class="offer"><h2>${um?'Leve o dia inteiro pronto':'Leve os '+n+' dias prontos'}</h2><ul>
  ${St.pacote(r,a,BONUS[a.profile]||'',CFG.cupomMedia).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('')}</ul>
- <div class="price">R$ ${preco}</div><p>${St.cada(CFG.preco,r.ppl)}.</p>
+ <div class="price">R$ ${preco}</div><p>${um?'':`Menos de R$ ${St.porDia(CFG.preco,n)} por dia de viagem. `}Pagamento único.</p>
+ <p><b>Você pagaria ${um?'R$ '+preco:'menos de R$ '+St.porDia(CFG.preco,n)+' por dia'} pra economizar cerca de R$ ${E.valor} por pessoa${E.no?' só nos ingressos do seu roteiro':' num dia com 2 ou 3 parques'}?</b></p>
  <button class="go" data-buy>Quero meu roteiro completo</button>
  <p class="note" style="margin:10px 0 0;text-align:center">Garantia de 7 dias: se não gostar, devolvemos o valor.<br>No checkout, a Cakto soma R$ 0,99 de taxa de serviço.</p></div>
  <div class="duv">${fx.map((x,i)=>`<details${i?'':' open'}><summary>${x[1]}</summary><p>${x[2]}</p></details>`).join('')}</div>

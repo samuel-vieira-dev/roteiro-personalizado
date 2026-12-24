@@ -186,7 +186,7 @@
 .st-room .val b{font-weight:800;font-size:clamp(38px,12cqw,54px);line-height:1;letter-spacing:-.04em;margin-right:12px}
 .st-room .val span{font-size:14px;line-height:1.35}
 .st-room .ofx .go2{margin-top:12px;flex:none}
-.st-room .gar{font-size:13px;text-align:center;margin-top:8px!important}
+.st-room .gar{font-size:12.5px;letter-spacing:-.01em;text-align:center;margin-top:8px!important}
 .st-room .ofx .lk{color:#fff;flex:none}
 @container (max-height:660px){.st-room .tk{min-height:62px;height:11cqh}.st-room .tks{top:13cqh;gap:8px}.st-room .hr{font-size:44px}.st-room .ofx{inset:62px 0 0}}
 
