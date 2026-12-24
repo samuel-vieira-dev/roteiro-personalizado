@@ -144,13 +144,13 @@ function pacote(r,a,bonus,media){const n=r.days.length,E=economia(r,media);retur
 
 const CORACAO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg>';
 const PINO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z"/></svg>';
-let mid=n=>n;
+let mid=n=>(location.pathname.startsWith('/quiz')?'/quiz/midia/':'midia/')+n; // igual a MID, pra página do plano aberta direto, sem passar pelos stories
 const fundo=(i,est='')=>`<div class="bg"${i.v?` data-v="${i.v}"`:''} style="background-image:url('${mid(foto(i))}.jpg')${est?';'+est:''}"></div>`;
 
 /* depoimentos reais: primeiro quem viajou do mesmo jeito que o lead, depois quem disse quanto economizou */
 const provas=(l,a)=>(l||[]).filter(d=>d.texto||d.print).map((d,i)=>({d,i,v:(d.perfil===a.profile?2:0)+(d.economia?1:0)})).sort((x,y)=>y.v-x.v||x.i-y.i).map(x=>x.d);
 const quemFala=l=>l.some(d=>d.parceiro)?'Quem viajou com as dicas de um guia parceiro':'Quem já foi com o guia';
-const fala=d=>`<blockquote class="dep">${d.print?`<img src="${mid('f/'+d.print)}.webp" alt="${esc(d.texto||'Mensagem de cliente')}">`:`<p>${esc(d.texto)}</p>`}<footer>${d.nome?`<b>${esc(d.nome)}</b>`:''}<span>${d.parceiro?'Cliente de um guia parceiro':'Cliente do guia'}</span>${d.viagem?`<span>${esc(d.viagem)}</span>`:''}</footer></blockquote>`;
+const fala=d=>`<blockquote class="dep${d.print?' pr':''}">${d.print?`<img src="${mid('f/'+d.print)}.webp" width="${d.w||464}" height="${d.h||400}" alt="${esc(d.texto||'Mensagem de cliente')}">`:`<p>${esc(d.texto)}</p>`}<footer>${d.nome?`<b>${esc(d.nome)}</b>`:''}<span>${d.parceiro?'Cliente de um guia parceiro':'Cliente do guia'}</span>${d.viagem?`<span>${esc(d.viagem)}</span>`:''}</footer></blockquote>`;
 function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  const pf=perfil(a),n=r.days.length,nome=a.name?esc(a.name):'',o=[],per=periodo(a);
  const vistas=new Set([pf.capa.v?'v/'+pf.capa.v:'f/'+pf.capa.f]);
@@ -178,7 +178,7 @@ function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  const E=economia(r,media);
  o.push({d:8000,cor:pf.bg,h:`<div class="tks">${E.itens.map((p,i)=>`<div class="tk" style="--n:${i}"><i style="background-image:url('${mid(foto(info(p,a)))}.jpg')"></i><span><b>${esc(p.n)}</b><s>${brl(p.cost)}</s> <em>${brl(p.cupom)}</em></span></div>`).join('')}</div><div class="t"><h2 style="--i:6">Economize cerca de <span class="ouro">R$ ${E.valor}</span> por pessoa</h2><p style="--i:7">${E.no?'É o desconto dos ingressos que já estão no seu roteiro.':'É o desconto de quem visita 2 ou 3 parques com os cupons do guia.'} Um parque só já pode pagar o guia.</p><small style="--i:7">Preços de adulto vistos em dezembro de 2026. Podem mudar.</small></div>`});
  // prova social: logo depois da promessa de economia e antes do preço
- const dps=provas(depoimentos,a).slice(0,4),PD=4200;
+ const dps=provas(depoimentos,a).slice(0,4),PD=5000;
  if(dps.length)o.push({d:PD*dps.length,h:`${fundo({f:'noite-centro'})}<div class="sh esc"></div><div class="t"><h2>${quemFala(dps)}</h2><div class="car" style="--t:${PD}ms">${dps.map((d,i)=>`<div class="${i===dps.length-1?'fica':''}" style="--n:${i}">${fala(d)}</div>`).join('')}</div></div>`});
  // o app: vídeo inteiro num cartão, sem cortar, porque as legendas ficam no alto do quadro
  o.push({d:27000,cor:pf.bg,h:`<div class="apx"><h2>${nome?nome+', é':'É'} isto que chega no seu celular</h2><div class="apv">${fundo({v:'app'})}</div></div>`});

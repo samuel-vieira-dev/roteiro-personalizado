@@ -207,12 +207,15 @@
 .dep footer{margin-top:12px;font-size:14px;line-height:1.35}.dep footer b{display:block;font-weight:700}
 .dh{margin:26px 0 12px}.deps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}.deps::-webkit-scrollbar{display:none}
 .deps .dep{flex:0 0 88%;box-sizing:border-box;scroll-snap-align:center;border:1px solid #eadfd6;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.dep img{display:block;width:100%;border-radius:12px}
+.dep img{display:block;width:100%;height:auto;border-radius:12px}
+/* print do WhatsApp: ocupa o cartão, no tom do fundo da conversa */
+.dep.pr,.deps .dep.pr{padding:0;overflow:hidden;background:#F3EFE7}.dep.pr img{border-radius:0}.deps .dep.pr img{margin:auto 0}.dep.pr footer{margin:0;padding:10px 16px 12px;background:#fff}
 .dots{display:flex;justify-content:center;gap:7px;margin:12px 0 4px}.dots i{width:7px;height:7px;border-radius:9px;background:#d9cbbf;transition:width .25s,background .25s}.dots i.on{width:20px;background:var(--c)}
 .st-room .car{display:grid;align-items:center;margin-top:18px}.st-room .car>div{grid-area:1/1;opacity:0}
 .st-room .on .car>div{animation:dep var(--t) calc(var(--n)*var(--t)) both}.st-room .on .car>.fica{animation-name:depf}
 .st-room .paused .car>div{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.st-room .car>div:first-child{opacity:1}} /* sem animação, mostra o primeiro */
+@container (max-height:600px){.st-room .t:has(.car) h2{font-size:21px}.st-room .car{margin-top:10px}}
 @keyframes dep{0%{opacity:0;transform:translateX(38px)}10%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-38px)}}
 @keyframes depf{0%{opacity:0;transform:translateX(38px)}10%,100%{opacity:1;transform:none}}
 .st-room .dep{margin-bottom:22px}.st-room .dep p{font-size:clamp(17px,5cqw,21px)}.st-room .dep footer span{opacity:.75}

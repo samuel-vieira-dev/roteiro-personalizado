@@ -593,12 +593,13 @@ const CFG={
  // {perfil:'familia', nome:'Primeiro nome', viagem:'4 pessoas, 3 dias', texto:'O que a pessoa escreveu', economia:1500}
  // perfil: casal, familia, amigos, melhor ou solo. viagem e economia são opcionais.
  // parceiro:1 = cliente de um guia parceiro, não do nosso. A tela diz isso, sem citar a marca.
- // print:'dep-1' mostra a imagem midia/f/dep-1.webp no lugar do texto. Só print original, com sobrenome, telefone e marca cobertos.
+ // print:'dep-1' mostra a imagem midia/f/dep-1.webp no lugar do texto, que vira a descrição pra quem usa leitor de tela. w e h: tamanho da imagem. Só print original, com rosto, sobrenome, telefone e marca cobertos.
  depoimentos:[
-  {parceiro:1,economia:1700,texto:'Economizamos uns 1700 reais só com os cupons! [...] Com certeza vou querer voltar em Gramado outra vez.'},
-  {parceiro:1,texto:'Passando aqui pra agradecer todas as dicas de passeio e os cupons de desconto que fizeram toda a diferença na minha viagem. Deus abençoe 🙏🏻'},
-  {parceiro:1,texto:'Hoje estou indo embora de Gramado, já com um gostinho de “quero mais”. E vou levar no coração o encanto da Serra Gaúcha. E quero agradecer pelas dicas e cupons.'},
-  {parceiro:1,texto:'Voltei ontem de Gramado e já estamos com muitas saudades!!! [...] Conseguimos aproveitar bastante nossa viagem!!!'}],
+  {parceiro:1,print:'dep-1',w:464,h:501,texto:'Ale: Bom dia. Hoje estou indo embora de Gramado, já com um gostinho de “quero mais”. E vou levar no coração o encanto da Serra Gaúcha. E quero agradecer pelas dicas e cupons. Vou recomendar o guia aos amigos e parentes com ctz! Até a próxima.'},
+  {parceiro:1,print:'dep-2',w:464,h:353,texto:'Ulisses: Olá pessoal passando aqui pra agradecer vcs por tudo tivemos uma semana maravilhosa aproveitamos todos os desconto e as dicas de passeio indo embora já com saudades dessa cidade maravilhosa já fazendo planos pra voltar o mais breve possível obrigado a todos'},
+  {parceiro:1,print:'dep-3',w:464,h:419,texto:'Marcia: Fomos no campo e vinho hoje tudo maravilhoso rodizio de pizza perfeito. Estamos indo embora amanhã e gostaria de agradecer as dicas e ou cupons... Vcs são perfeitos, tudo ótimo maravilhoso. estao de parabéns'},
+  {parceiro:1,print:'dep-4',w:464,h:309,texto:'Lilian: Quero agradecer ao grupo [nome coberto] por tantas dicas e desconto. Retornei ontem e foram dias maravilhoso. Vcs são 1000 até ano que vem'},
+  {parceiro:1,print:'dep-5',w:464,h:267,texto:'Larisse: Passando para agradecer todo suporte do grupo! Fiz uma ótima viagem e aproveitei bastante os cupons e as dicas.'}],
  cupomMedia:120};    // economia por pessoa com os cupons, usada quando o roteiro tem poucos ingressos com desconto
 const TESTE=/^(localhost|127\.0\.0\.1)$|^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname); // mostra "ver roteiro inteiro" só na prévia
 const SIMPLES=/[?&]resultado=simples\b/.test(location.search);                  // pula os stories, pra comparar as duas versões
