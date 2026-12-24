@@ -168,7 +168,9 @@ input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;pad
 .modal>div{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:520px;width:100%}
 .testbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:6px 10px;margin:10px 0}
 .testbar button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;font-size:13px}
-/* aviso de cookies: some durante os stories e volta na página do plano */
+.nt{margin:clamp(8px,1.6svh,14px) 0 0;color:#ffffffb8;font-size:11px;line-height:1.45;text-align:center}
+.nt a,.nt button{color:inherit;font:inherit;text-decoration:underline}.nt button{background:none;border:0;padding:8px 6px;margin:-8px -2px}
+/* escolha de privacidade: só abre pelo link "Privacidade e cookies" */
 .ck{position:fixed;inset:auto 0 0;z-index:8;margin:0 auto;max-width:520px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(35,26,26,.18);padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.45}
 .ck p{margin:0 0 9px}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ck button{background:var(--card);color:var(--c);border:1.5px solid var(--c);border-radius:12px;min-height:44px;font-weight:700;font-size:15px}
@@ -543,7 +545,7 @@ self.RE={casa,objTags,efetivo,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,pl
 }
 </script>
 
-<aside class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Se você aceitar, a Meta (Facebook e Instagram) recebe dados desta visita e um código gerado a partir do seu WhatsApp, pra medirmos nossos anúncios. O quiz funciona igual se você recusar.<span id="ckp"></span></p><div><button id="cknao">Recusar</button><button id="cksim">Aceitar</button></div></aside>
+<aside class="ck" id="ck" aria-label="Privacidade e cookies" hidden><p>Podemos dividir com a Meta (Facebook e Instagram) dados desta visita e um código gerado a partir do seu WhatsApp, pra melhorar nossos anúncios? O quiz funciona igual se você recusar.<span id="ckp"></span></p><div><button id="cknao">Recusar</button><button id="cksim">Aceitar</button></div></aside>
 <script src="stories.js"></script>
 <script src="meta.js"></script>
 <script>
@@ -553,7 +555,7 @@ const {casa,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=sel
 const CFG={
  checkout:'https://pay.cakto.com.br/vdgrksf', // na Cakto o produto custa R$ 38,91: com a taxa de R$ 0,99 do comprador, ele paga os R$ 39,90 de `preco`
  vendaNoAr:false,    // false: só a prévia leva ao checkout; no site o botão mostra um aviso. Ligar quando a entrega funcionar
- privacidade:'',     // endereço da política de privacidade; aparece no aviso de cookies. Preencher antes de anunciar
+ privacidade:'',     // endereço da política de privacidade; aparece na frase da entrada e em "Privacidade e cookies". Preencher antes de anunciar
  pedirWhats:true,    // pergunta o WhatsApp antes do resultado; falta ligar a API que envia
  lembrete:false,     // botão "fazer o quiz mais tarde"; ligar junto com o envio
  preco:39.9,
@@ -674,11 +676,14 @@ function fbText(c,k,v){
  case'pace':return ({1:'Ritmo tranquilo: 1 passeio por dia.',2:'Ritmo equilibrado: 2 passeios por dia.',3:'Ritmo intenso: o máximo que couber.'})[v];
  }return ''}
 function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.intro)return '';if(p.k){const t=fbText(c,p.k,S.a[p.k]);return t?`<div class="fb" role="status">✓ ${esc(t)}</div>`:''}}return ''}
+/* quem começa o quiz concorda com o envio pra Meta; "Prefiro não" desliga na hora */
+const fraseMeta=()=>RM.escolha===false?'Combinado: nada desta visita vai pra Meta. Bom quiz!':`Ao continuar, você concorda em dividir dados da visita e seu WhatsApp em código com a Meta (Facebook e Instagram), pra melhorar os anúncios.${CFG.privacidade?` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`:''} <button id="ntnao">Prefiro não</button>`;
 function introHTML(c,st){const lt=S.later,[t,d]=CFG.headlines[(+new URLSearchParams(location.search).get('h')||1)-1]||CFG.headlines[0];
  return `<main class="ent"><div class="ev" style="background-image:url('${MID('f/avenida')}.jpg')"></div>
  <div class="ec"><div class="lado"><h1>${esc(t)} ${d.split('|').map(x=>`<span>${esc(x)}</span>`).join(' ')}</h1>
  <p class="tq"><span>Economize até<b>R$ ${CFG.economiaEntrada[0]}</b></span><em>${esc(CFG.economiaEntrada[1])}</em></p></div>
  <div class="eq"><p class="exp">${RELOGIO}<span>Faça o quiz de <b>2 minutos</b> e veja seu roteiro</span></p><h2>${esc(st.q)}</h2><div class="qs">${st.o.map(([id],i)=>`<button class="opt" style="--n:${i}" data-v="${esc(JSON.stringify(id))}" aria-pressed="${S.a.profile===id}"><img src="${IMG(st.im(id))}" alt="" style="object-position:50% ${PROF_Y[id]}%"><b>${PROF_L[id]}</b></button>`).join('')}</div>
+ <p class="nt" id="nt">${fraseMeta()}</p>
  ${CFG.lembrete?'<button class="link" id="later" style="color:#fff">Fazer o quiz mais tarde</button>':''}${lt?`<p class="ep">Lembrete marcado: ${esc(lt.quando)} por ${lt.canal==='wa'?'WhatsApp':'e-mail'}.</p>`:''}</div></div></main>
 ${!CFG.lembrete?'':` <div class="modal" id="lmodal" hidden><div role="dialog" aria-modal="true" aria-labelledby="lt">
   <div id="lform"><h3 id="lt">A gente te lembra depois</h3><p class="note" style="margin-top:-6px">Seu quiz fica guardado. Escolha por onde e quando quer o lembrete.</p>
@@ -762,10 +767,9 @@ function buy(){track('clicou_comprar');if(CFG.checkout&&(CFG.vendaNoAr||TESTE)){
 const $ck=document.getElementById('ck'),aviso=v=>{$ck.hidden=!v;document.body.style.paddingBottom=v?$ck.offsetHeight+'px':''}; // reserva o espaço, pra não cobrir o Continuar
 if(CFG.privacidade)document.getElementById('ckp').innerHTML=` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`;
 for(const [id,sim] of [['cksim',true],['cknao',false]])document.getElementById(id).onclick=()=>{RM.responde(sim);aviso(false)};
-aviso(RM.escolha===undefined);
 /* a foto escolhida cresce até tomar a tela, mostra a palavra do perfil e revela a próxima pergunta */
 let entrando=false;
-function entra(b){if(entrando)return;if(!S.t0||Date.now()-S.t0>6e5){S.t0=Date.now();S.mediu=0;RM.evento('QuizStart')}track('comecou_quiz');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!b.animate){next();return}
+function entra(b){if(entrando)return;if(RM.escolha===undefined)RM.responde(true);if(!S.t0||Date.now()-S.t0>6e5){S.t0=Date.now();S.mediu=0;RM.evento('QuizStart')}track('comecou_quiz');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!b.animate){next();return}
  entrando=true;const q=b.getBoundingClientRect(),z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${b.querySelector('img').src}" style="object-position:${b.querySelector('img').style.objectPosition}" alt=""><b>${esc(Stories.perfil(S.a).palavra)}</b>`;document.body.append(z);
  z.animate([{top:q.top+'px',left:q.left+'px',width:q.width+'px',height:q.height+'px',borderRadius:'18px'},{top:0,left:0,width:innerWidth+'px',height:innerHeight+'px',borderRadius:0}],{duration:560,easing:'cubic-bezier(.6,.02,.15,1)',fill:'forwards'});
  setTimeout(()=>{next();entrando=false;z.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-out',fill:'forwards'});setTimeout(()=>z.remove(),400)},1150)}
@@ -797,6 +801,7 @@ function bind(st,L){
    $('lerr').hidden=ok;if(!ok)return;S.later={canal:ch,quando:q,em:new Date().toISOString()};save();
    $('ldtxt').textContent='Vamos te lembrar '+q+' por '+(ch==='wa'?'WhatsApp':'e-mail')+', com o link pra voltar de onde parou.';$('lform').hidden=true;$('ldone').hidden=false};
  }
+ $('ntnao')&&($('ntnao').onclick=()=>{RM.responde(false);$('nt').textContent=fraseMeta()});
  $('ckabre')&&($('ckabre').onclick=()=>{aviso(true);$('cknao').focus()});
  if(st.result){const o=app.querySelector('.offer');new IntersectionObserver((x,ob)=>{if(x.some(y=>y.isIntersecting)){ob.disconnect();RM.oferta()}},{threshold:.3}).observe(o)}
  $('toggle')&&($('toggle').onclick=()=>{S.full=!S.full;render()});
