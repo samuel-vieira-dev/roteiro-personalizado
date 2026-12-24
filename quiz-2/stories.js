@@ -1,7 +1,7 @@
 /* Abertura e stories do resultado: transforma o roteiro gerado (RE.plan) em telas cheias.
    Tudo que aparece aqui sai das respostas ou do roteiro; nada é fixo por cliente. */
 self.Stories=(()=>{
-const {casa,objTags,efetivo,PROFILES,MONTHS}=self.RE;
+const {casa,objTags,nivel,efetivo,PROFILES,MONTHS}=self.RE;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
 const mes=m=>MONTHS[m-1].toLowerCase();
@@ -12,38 +12,41 @@ const NATAL=[11,12,1];
    v = vídeo (midia/v/nome.mp4 + nome.jpg)   f = foto (midia/f/nome.jpg)
    real:1 = filmado ou fotografado no próprio lugar; sem isso é ilustrativo (o aviso geral fica no fim da página do plano) */
 const P={
- 'Centro de Gramado a pé':{v:'igreja',real:1,t:'Caminhar no centro de Gramado',x:'Igreja São Pedro, Rua Coberta e Rua Torta, tudo a pé'},
- 'Lago Negro':{v:'lago-negro',real:1,casal:{f:'lago-casal'},t:'Visitar o Lago Negro',x:'Volta a pé pela margem; pedalinho é pago à parte'},
- 'Catedral de Pedra, em Canela':{f:'catedral-sol',real:1,t:'Ver a Catedral de Pedra',x:'No centro de Canela'},
- 'Parque do Caracol':{f:'caracol',real:1,t:'Ver a Cascata do Caracol',x:'131 metros de queda, em Canela'},
- 'Bondinhos Aéreos – Parques da Serra':{f:'bondinhos',real:1,t:'Descer o vale nos Bondinhos',x:'De frente pra cascata, em Canela'},
- 'Skyglass Canela':{f:'caracol-drone',t:'Pisar sobre o vale no Skyglass',x:'Plataforma de vidro, em Canela'},
- 'Snowland':{f:'snowland-ursos',real:1,t:'Brincar na neve do Snowland',x:'Parque coberto, com neve o ano todo'},
- 'Mini Mundo':{f:'mini-mundo-praca',real:1,t:'Virar gigante no Mini Mundo',x:'Cidades inteiras em miniatura'},
- 'Terra Mágica Florybal':{f:'florybal',real:1,t:'Explorar a Terra Mágica Florybal',x:'Parque temático na mata, em Canela'},
- 'Dreamland Museu de Cera':{f:'dreamland',real:1,t:'Tirar foto com os famosos no Dreamland',x:'Museu de cera, coberto'},
- 'Fábricas de chocolate e lojas de malha':{v:'fondue-chocolate',t:'Provar chocolate artesanal',x:'Fábricas com degustação e lojas de malha'},
- 'Café colonial':{f:'cafe-colonial',real:1,t:'Sentar pra um café colonial',x:'Mesa farta no fim da tarde'},
- 'Natal Luz':{f:'natal-luz',real:1,t:'Entrar no clima do Natal Luz',x:'Decoração e espetáculos da temporada'},
- 'Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça':{f:'vinhedo',real:1,t:'Passar o dia no Vale dos Vinhedos',x:'Vinícolas e Maria Fumaça, em Bento Gonçalves'},
- 'Alpen Park, em Canela':{v:'aventura',t:'Sentir o frio na barriga no Alpen Park',x:'Tirolesa e montanha-russa alpina, em Canela'},
- 'Tarde de spa':{v:'spa',t:'Desacelerar numa tarde de spa',x:'Vários hotéis vendem day spa'},
- 'Hortênsias de Gramado e Canela':{v:'hortensias',t:'Passear entre as hortênsias',x:'Estradas e jardins floridos'},
- 'Fondue':{v:'fondue',t:'Jantar fondue'},
- 'Jantar e chocolate quente na Rua Coberta':{v:'chocolate',natal:{v:null,f:'rua-coberta-natal',real:1},t:'Tomar chocolate quente na Rua Coberta'},
- 'Galeto ou massas em Canela':{v:'galeto',t:'Jantar galeto em Canela'},
- 'Jantar à luz de velas':{v:'velas',t:'Jantar à luz de velas'},
- 'Cervejaria artesanal':{v:'cerveja',t:'Brindar com chope da Serra'},
- 'Noite de vinhos no centro':{v:'vinho',t:'Fechar a noite com vinho'},
- 'Espetáculo noturno do Natal Luz':{f:'natal-largo',real:1,t:'Assistir ao espetáculo do Natal Luz',x:'Ingressos esgotam: compre antes'}};
-const PRATO={massa:'prato',risoto:'prato2',brasa:'galeto',buffet:'galeto'};
-function info(p,a={}){
- if(p.almoco)return{v:PRATO[p.prato]||'prato',t:p.t,x:p.d};
- if(p.special)return{v:'velas',t:p.n,x:'Reserve com antecedência'};
- const i=P[p.n];if(!i)return{v:'luterana',real:1,t:'Tempo livre em Gramado',x:'Sem pressa, do seu jeito'};
- const o={...i,...(a.profile==='casal'&&i.casal?{v:null,...i.casal}:{}),...(NATAL.includes(a.month)&&i.natal?i.natal:{})};
- if(p.n==='Tarde de spa'&&a.profile!=='casal'){o.v=null;o.f='deck'}
- return o}
+ 'Centro de Gramado a pé':{im:['v/igreja','f/igreja-dia','f/avenida'],real:1,t:'Caminhar no centro de Gramado',x:'Igreja São Pedro, Rua Coberta e Rua Torta, tudo a pé'},
+ 'Lago Negro':{im:['v/lago-negro','f/lago-pedalinhos'],casal:['f/lago-casal'],real:1,t:'Visitar o Lago Negro',x:'Volta a pé pela margem; pedalinho é pago à parte'},
+ 'Catedral de Pedra, em Canela':{im:['f/catedral-sol','f/catedral-flores'],real:1,t:'Ver a Catedral de Pedra',x:'No centro de Canela'},
+ 'Parque do Caracol':{im:['f/caracol','f/caracol2'],real:1,t:'Ver a Cascata do Caracol',x:'131 metros de queda, em Canela'},
+ 'Bondinhos Aéreos – Parques da Serra':{im:['f/bondinhos','f/caracol2'],real:1,t:'Descer o vale nos Bondinhos',x:'De frente pra cascata, em Canela'},
+ 'Skyglass Canela':{im:['f/caracol-drone'],t:'Pisar sobre o vale no Skyglass',x:'Plataforma de vidro, em Canela'},
+ 'Snowland':{im:['f/snowland-ursos'],real:1,t:'Brincar na neve do Snowland',x:'Parque coberto, com neve o ano todo'},
+ 'Mini Mundo':{im:['f/mini-mundo-praca'],real:1,t:'Virar gigante no Mini Mundo',x:'Cidades inteiras em miniatura'},
+ 'Terra Mágica Florybal':{im:['f/florybal'],real:1,t:'Explorar a Terra Mágica Florybal',x:'Parque temático na mata, em Canela'},
+ 'Dreamland Museu de Cera':{im:['f/dreamland'],real:1,t:'Tirar foto com os famosos no Dreamland',x:'Museu de cera, coberto'},
+ 'Fábricas de chocolate e lojas de malha':{im:['f/bombons'],natal:['v/fondue-chocolate'],compras:['f/malhas','f/bombons'],t:'Provar chocolate artesanal',x:'Fábricas com degustação e lojas de malha'},
+ 'Café colonial':{im:['f/cafe-colonial'],real:1,t:'Sentar pra um café colonial',x:'Bela Vista, Av. das Hortênsias, 3500. Vale por um almoço'},
+ 'Natal Luz':{im:['f/natal-luz'],real:1,t:'Entrar no clima do Natal Luz',x:'Decoração e espetáculos da temporada'},
+ 'Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça':{im:['f/vinhedo'],real:1,t:'Passar o dia no Vale dos Vinhedos',x:'Vinícolas e Maria Fumaça, em Bento Gonçalves'},
+ 'Alpen Park, em Canela':{im:['v/aventura'],t:'Sentir o frio na barriga no Alpen Park',x:'Tirolesa e montanha-russa alpina, em Canela'},
+ 'Tarde de spa':{im:['f/ofuro'],casal:['v/spa'],t:'Desacelerar numa tarde de spa',x:'Vários hotéis vendem day spa'},
+ 'Hortênsias de Gramado e Canela':{im:['v/hortensias','f/hortensia'],t:'Passear entre as hortênsias',x:'Estradas e jardins floridos'},
+ 'Fondue':{im:['v/fondue'],t:'Jantar fondue'},
+ 'Jantar e chocolate quente na Rua Coberta':{im:['v/chocolate'],natal:['f/rua-coberta-natal'],t:'Tomar chocolate quente na Rua Coberta'},
+ 'Galeto ou massas em Canela':{im:['v/galeto','v/prato'],t:'Jantar galeto em Canela'},
+ 'Jantar à luz de velas':{im:['v/velas'],t:'Jantar à luz de velas'},
+ 'Cervejaria artesanal':{im:['v/cerveja'],t:'Brindar com chope da Serra'},
+ 'Noite de vinhos no centro':{im:['v/vinho'],t:'Fechar a noite com vinho'},
+ 'Espetáculo noturno do Natal Luz':{im:['f/natal-largo'],real:1,t:'Assistir ao espetáculo do Natal Luz',x:'Ingressos esgotam: compre antes'}};
+/* pratos do almoço. Os de VEG não têm carne e são os únicos usados pra quem é vegetariano */
+const PRATO={massa:['v/prato','f/almoco-massa'],risoto:['f/almoco-risoto','v/prato2'],buffet:['f/almoco-buffet'],brasa:['v/galeto','f/almoco-buffet'],grelhado:['f/almoco-grelhado']},VEG=['f/almoco-massa','f/almoco-risoto','f/almoco-grelhado'];
+/* escolhe imagem e frase da parada. `us` guarda o que já apareceu, pra não repetir foto na mesma sequência */
+function info(p,a={},us){let im,o;const veg=(a.food||[]).includes('veg');
+ if(p.almoco){im=PRATO[p.prato]||PRATO.massa;if(veg)im=[...im.filter(x=>VEG.includes(x)),...VEG];o={t:p.t,x:p.d}}
+ else if(p.special){im=['v/velas'];o={t:p.n,x:p.tags.includes('fondue')?'Com fondue. Reserve com antecedência':'Reserve com antecedência'};if(p.tags.includes('fondue'))im=['v/fondue','v/velas']}
+ else{const i=P[p.n];if(!i){im=['v/luterana','f/igreja-neblina'];o={real:1,t:'Tempo livre em Gramado',x:'Sem pressa, do seu jeito'}}
+  else{const k=a.interests||[];im=[...(a.profile==='casal'&&i.casal||[]),...(NATAL.includes(a.month)&&i.natal||[]),...(k.includes('compras')&&!k.includes('chocolate')&&i.compras||[]),...i.im];
+   o={t:i.t,x:i.x,real:i.real||(i.natal&&/rua-coberta/.test(im[0])?1:0)};if(/malhas/.test(im[0]))o.t='Comprar malhas e provar chocolate'}}
+ const f=us&&im.find(x=>!us.has(x))||im[0];if(us)us.add(f);
+ return{...o,...(f[0]==='v'?{v:f.slice(2)}:{f:f.slice(2)})}}
 /* caminho da imagem parada (foto ou primeiro quadro do vídeo) */
 const foto=i=>i.v?'v/'+i.v:'f/'+i.f;
 const FOCO={fondue:'fondue',jantar:'jantar romântico',cafe:'café colonial',chocolate:'chocolates',natal:'Natal Luz',neve:'parques de neve',tematico:'parques temáticos',mirantes:'cascatas e mirantes',aventura:'aventura',vinho:'vinícolas',cerveja:'cervejarias',compras:'malhas e outlets',centro:'o centro a pé',spa:'spa e descanso',hortensias:'hortênsias e jardins'};
@@ -61,17 +64,19 @@ const perfil=a=>PERFIL[a.profile]||PERFIL.casal;
 function motivos(p,a,booked){const o=[];
  if(p.special)return ['Porque é a data especial da viagem'];
  if(p.almoco){if(a.profile==='familia'&&p.kids)o.push('Porque é fácil de ir com crianças');
-  if(p.preco&&p.lvl<=(a.budget||2))o.push('Porque cabe no gasto que você escolheu');o.push('Porque fica na cidade dos passeios do dia');return o}
+  if(p.preco&&p.lvl<=nivel(a))o.push('Porque cabe no gasto que você escolheu');o.push('Porque fica na cidade dos passeios do dia');return o}
  if(booked&&booked.has(p.n))o.push('Porque você já comprou');
- for(const i of a.interests||[])if(casa(p,i)&&(i!=='centro'||/Centro|Rua Coberta/.test(p.n))&&!(i==='mirantes'&&p.n==='Lago Negro'))o.push('Porque você marcou '+FOCO[i]);
+ for(const i of a.interests||[])if(casa(p,i)&&(i!=='centro'||/Centro|Rua Coberta/.test(p.n))&&!(i==='mirantes'&&p.n==='Lago Negro'))o.push('Porque você marcou '+(i==='vinho'&&p.lvl?'vinho':FOCO[i]));
+ if(p.months&&a.month&&p.months.includes(a.month)&&p.tags.includes('hortensias'))o.push('Porque '+mes(a.month)+' é época de hortênsia');
+ if(p.lvl&&a.profile==='familia'&&p.tags.includes('criancas'))o.push('Porque é fácil de ir com crianças');
  const ot=objTags(a.objective);
- if(a.objective&&p.tags.some(t=>ot.includes(t)))o.push(/pedido/i.test(a.objective)?'Porque você planeja um pedido especial':'Porque você quer '+baixa(a.objective.split(':')[0]));
- if(p.months&&a.month&&p.months.includes(a.month))o.push(p.tags.includes('hortensias')?'Porque '+mes(a.month)+' é época de hortênsia':'Porque só acontece nessa época do ano');
+ if(a.objective&&p.tags.some(t=>ot.includes(t)&&!(p.lvl&&t==='criancas')))o.push(/pedido/i.test(a.objective)?'Porque você planeja um pedido especial':'Porque você quer '+baixa(a.objective.split(':')[0]));
+ if(p.months&&a.month&&p.months.includes(a.month))if(!p.tags.includes('hortensias'))o.push('Porque só acontece nessa época do ano');
  if(p.cost===0&&a.fear==='furada')o.push('Porque é grátis e segura o orçamento');
  if(p.indoor&&a.fear==='clima')o.push('Porque é coberto e funciona até com chuva');
  if(a.profile==='familia'&&p.kids)o.push('Porque funciona bem com crianças');
  if(p.tags.includes('classico')&&a.visits===1)o.push('Porque é um clássico da primeira viagem');
- if(p.lvl&&p.lvl<=(a.budget||2))o.push('Porque cabe no gasto que você escolheu');
+ if(p.lvl&&p.lvl<=nivel(a))o.push('Porque cabe no gasto que você escolheu');
  if(livre(p))return [a.pace===1?'Porque você escolheu um ritmo tranquilo':'Pra repetir o que mais gostou ou só descansar'];
  if(!o.length)o.push('Porque foi o que melhor encaixou nas suas respostas');
  return o}
@@ -80,13 +85,13 @@ const livre=p=>!p.special&&!p.lvl&&!P[p.n];
 const ORDEM=['manha','almoco','tarde','noite'],NOME={manha:'De manhã',almoco:'No almoço',tarde:'À tarde',noite:'À noite'};
 const paradas=d=>ORDEM.filter(k=>d.items[k]&&d.items[k].n!=='Continuação do passeio').map(k=>({k,p:d.items[k]}));
 /* o dia que mais combina com as respostas; chegada e volta só entram quando não há outro */
-function melhorDia(r,a){const n=r.days.length;let c=r.days;if(n>2)c=c.slice(1,-1);
- const v=d=>paradas(d).reduce((t,{p})=>t+(livre(p)||p.almoco?0:1+((a.interests||[]).some(i=>casa(p,i))?2:0)+(p.tags.some(x=>objTags(a.objective).includes(x))?2:0)+(info(p,a).real?1:0)+(p.special?1:0)),0);
- return c.slice().sort((x,y)=>v(y)-v(x)||x.i-y.i)[0]}
+function melhorDia(r,a){const n=r.days.length;let c=r.days;if(n>2){c=c.slice(1,-1);if(r.alvo&&!c.includes(r.alvo))c=[r.alvo,...c]}
+ const v=d=>paradas(d).reduce((t,{p})=>t+(livre(p)||p.almoco?0:1+((a.interests||[]).some(i=>casa(p,i))?2:0)+(p.tags.some(x=>objTags(a.objective).includes(x))?2:0)+(info(p,a).real?1:0)+(p.special?2:0)),0);
+ const cheio=d=>paradas(d).filter(x=>!livre(x.p)).length>=3;if(c.some(cheio))c=c.filter(cheio);return c.slice().sort((x,y)=>v(y)-v(x)||x.i-y.i)[0]}
 /* quanto do dia fica aberto: viagem curta mostra menos, pra não entregar o roteiro todo */
-const abertas=(r,a)=>{const n=r.days.length,d=melhorDia(r,a),t=paradas(d),q=n===1?1:n===2?2:4;return{d,ver:t.slice(0,q),resto:t.slice(q)}};
+const abertas=(r,a)=>{const n=r.days.length,d=melhorDia(r,a),tt=paradas(d),cc=tt.filter(x=>!livre(x.p)),t=cc.length>1?cc:tt,q=n===1?Math.max(1,Math.min(2,t.length-1)):n===2?2:4;return{d,ver:t.slice(0,q),resto:t.slice(q)}};
 function comMotivo(lista,a,booked){const ja=new Set();let ant;return lista.map(x=>{const m=motivos(x.p,a,booked);let e=m.find(t=>!ja.has(t));if(!e)e=x.p.area&&x.p.area===ant?'Porque fica na mesma cidade da parada anterior':m[0];ja.add(e);if(x.p.area)ant=x.p.area;return{...x,why:e}})}
-function hora(d,k,p,a){if(k==='almoco')return'12h30';if(d.full&&k==='manha')return p.early?'6h30':'7h30';if(k==='manha')return'9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(a.arr==='almoco'||a.arr==='tarde')?'15h':'14h30');return'19h30'}
+function hora(d,k,p,a){if(k==='almoco')return'12h30';if(p.refeicao)return d.i===0?'15h':'13h';if(p.n==='Natal Luz')return'18h';if(d.full&&k==='manha')return'7h30';if(k==='manha')return'9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(a.arr==='almoco'||a.arr==='tarde')?'15h':'14h30');return'19h30'}
 /* etiqueta de preço e linha de lugar */
 const preco=(p,bk)=>bk?'já comprado':p.almoco?p.preco:p.cost===0&&P[p.n]?'grátis':p.cost?(p.cupom?brl(p.cupom)+' com desconto':brl(p.cost)+' por pessoa'):'';
 const lugar=(p,a)=>p.onde?(typeof p.onde==='function'?p.onde(a):p.onde):info(p,a).x||'';
@@ -134,6 +139,7 @@ const provas=(l,a)=>(l||[]).filter(d=>d.nome&&d.texto).map((d,i)=>({d,i,v:(d.per
 const fala=d=>`<blockquote class="dep"><p>${esc(d.texto)}</p><footer><b>${esc(d.nome)}</b>${d.viagem?`<span>${esc(d.viagem)}</span>`:''}</footer></blockquote>`;
 function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  const pf=perfil(a),n=r.days.length,nome=a.name?esc(a.name):'',o=[],per=periodo(a);
+ const vistas=new Set([pf.capa.v?'v/'+pf.capa.v:'f/'+pf.capa.f]);
  // 1. contagem
  let big=n,resto=(n>1?'dias em Gramado':'dia em Gramado')+(nome?', '+nome:'');
  if(a.date){const h=new Date(),f=Math.round((new Date(a.date.y,a.date.m-1,a.date.d)-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);
@@ -142,15 +148,16 @@ function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  // 2. espelho e resposta à preocupação
  const med={furada:'Sem gastar com furada',clima:'E se chover?',frustrar:'Todo mundo tem que gostar',logistica:'Sem perder tempo na estrada'}[a.fear],D=diagnostico(r,a);
  const f=[pf.fala,a.visits===1?'É a primeira vez':a.visits?(pf.voz==='você'?'Já conheço Gramado':'Já conhecemos Gramado'):'',a.objective?'Quero '+(/pedido/i.test(a.objective)?'fazer um pedido especial':baixa(a.objective.split(':')[0])):'',med].filter(Boolean);
- o.push({d:7500,h:`${fundo(pf.capa.v==='rua-torta'?{f:'caracol'}:{v:'rua-torta'},'--dx:1%')}<div class="sh esc"></div><div class="t"><div class="say">${f.map((x,i)=>`<span style="--n:${i}">${esc(x)}</span>`).join('')}</div><h2 style="--i:12">${esc(D.t)}</h2></div>`});
+ o.push({d:7500,h:`${fundo(pf.capa.v==='rua-torta'?{f:'igreja-dia'}:{v:'rua-torta'},'--dx:1%')}<div class="sh esc"></div><div class="t"><div class="say">${f.map((x,i)=>`<span style="--n:${i}">${esc(x)}</span>`).join('')}</div><h2 style="--i:12">${esc(D.t)}</h2></div>`});
+ vistas.add(pf.capa.v==='rua-torta'?'f/igreja-dia':'v/rua-torta');
  // o dia, parada por parada
  const A=abertas(r,a),pos={manha:0,almoco:1,tarde:2,noite:3};
- comMotivo(A.ver,a,r.booked).forEach(({k,p,why})=>{const i=info(p,a),pr=preco(p,r.booked.has(p.n)),lg=lugar(p,a);
+ comMotivo(A.ver,a,r.booked).forEach(({k,p,why})=>{const i=info(p,a,vistas),pr=preco(p,r.booked.has(p.n)),lg=lugar(p,a);
   o.push({d:6500,sol:pos[k],h:`${fundo(i,'--dx:'+(pos[k]-1.5)+'%')}<div class="sh p${pos[k]}"></div><div class="t"><div class="qd"><span class="di">Prévia do seu ${n>1?(A.d.i+1)+'º dia':'dia'}</span><span class="hr">${hora(A.d,k,p,a)}</span></div><h2 style="--i:1">${esc(i.t)}</h2>${lg?`<p class="lg" style="--i:2">${PINO}<span>${esc(lg)}</span></p>`:''}${pr?`<p class="pr" style="--i:2"><b>${esc(pr)}</b></p>`:''}<p class="why" style="--i:3">${CORACAO}<span>${esc(why)}</span></p></div>`})});
  // o que falta
  const falta=[...A.resto.map(({k,p})=>({l:{almoco:'Almoço',tarde:'Tarde',noite:'Noite'}[k]||NOME[k],p})),...r.days.filter(d=>d!==A.d).map(d=>{const t=paradas(d);const m=t.find(x=>!livre(x.p)&&!x.p.almoco&&info(x.p,a).real)||t.find(x=>!livre(x.p)&&!x.p.almoco)||t[0];return{l:'Dia '+(d.i+1),p:m&&m.p}})];
- const usadas=new Set(A.ver.map(x=>foto(info(x.p,a)))),alt=['f/igreja-dourada','f/caracol2','f/catedral-flores','f/noite-centro','f/lago-pedalinhos','f/rua-torta','v/luterana','f/igreja-neblina'],lq=[];
- for(const x of falta){let g=x.p?foto(info(x.p,a)):'';if(!g||usadas.has(g))g=alt.find(z=>!usadas.has(z))||'f/igreja-dourada';usadas.add(g);lq.push({l:x.l,f:g})}
+ const usadas=vistas,alt=['f/igreja-dourada','f/caracol2','f/catedral-flores','f/noite-centro','f/lago-pedalinhos','f/rua-torta','v/luterana','f/igreja-neblina'],lq=[];
+ for(const x of falta){let g=x.p?foto(info(x.p,a,new Set(usadas))):'';if(!g||usadas.has(g))g=alt.find(z=>!usadas.has(z))||'f/igreja-dourada';usadas.add(g);lq.push({l:x.l,f:g})}
  const mostra=lq.length>3?[lq[0],lq[Math.floor(lq.length/2)],lq[lq.length-1]]:lq,k=n-1;
  if(mostra.length)o.push({d:6500,cor:pf.bg,h:`<div class="fan f${mostra.length}">${mostra.map((x,i)=>`<div style="--n:${i};background-image:url('${mid(x.f)}.jpg')"><b>${x.l}</b></div>`).join('')}</div><div class="t"><h2 style="--i:5">${n===1?'E o seu dia ainda não acabou':'Este foi só um dos seus '+n+' dias'}</h2><p style="--i:6">${n===1?'O resto já está montado':k===1?'O outro já está montado':'Os outros '+k+' já estão montados'}, com horário, onde comer e quanto custa.</p></div>`});
  // economia

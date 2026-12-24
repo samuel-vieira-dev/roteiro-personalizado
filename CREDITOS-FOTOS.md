@@ -49,6 +49,13 @@ Fotos livres usadas no quiz (pasta quiz-2/img).
 | v/hortensias (vídeo) | https://www.pexels.com/video/38554916/ | Pexels License | ilustrativo |
 | v/spa (vídeo) | https://www.pexels.com/video/6708119/ | Pexels License | ilustrativo |
 | v/velas (vídeo) | https://www.pexels.com/video/41159929/ | Pexels License | ilustrativo |
+| f/almoco-massa.jpg | https://www.pexels.com/photo/10673032/ (recorte) | Pexels License | ilustrativo |
+| f/almoco-risoto.jpg | https://www.pexels.com/photo/2364734/ (recorte) | Pexels License | ilustrativo |
+| f/almoco-buffet.jpg | https://www.pexels.com/photo/36318467/ (recorte) | Pexels License | ilustrativo |
+| f/almoco-grelhado.jpg | https://www.pexels.com/photo/15082406/ (recorte) | Pexels License | ilustrativo |
+| f/bombons.jpg | https://unsplash.com/photos/a-table-topped-with-lots-of-chocolate-candies-yJV8CrhBKx0 (recorte) | Unsplash License | ilustrativo |
+| f/ofuro.jpg | https://unsplash.com/photos/bathtub-on-wooden-deck-by-stream-adsuABJjDWo (recorte) | Unsplash License | ilustrativo |
+| f/malhas.jpg | https://unsplash.com/photos/a-row-of-colorful-sweaters-hangs-on-hangers-xU6GQ_uYdMI (recorte) | Unsplash License | ilustrativo |
 | f/quem-casal.jpg | https://www.pexels.com/photo/33524734/ (recorte) | Pexels License | sim (Lago Negro) |
 | f/quem-familia.jpg | https://www.pexels.com/photo/20008921/ | Pexels License | ilustrativo |
 | f/quem-amigos.jpg | https://www.pexels.com/photo/7363845/ | Pexels License | ilustrativo |

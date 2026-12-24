@@ -217,17 +217,17 @@ gramado:{
  seasons:m=>m>=6&&m<=8?['Inverno','Frio de verdade, às vezes perto de 0 °C à noite. Seu guia traz o que levar na mala.']:m>=12||m<=2?['Verão','Dias quentes e noites frescas na Serra, com pancadas de chuva no fim da tarde.']:m<=5?['Outono','Dias amenos e noites frias. Boa época pra fugir das multidões.']:['Primavera','Hortênsias e flores pela cidade, temperatura agradável.'],
  places:[
   {n:'Centro de Gramado a pé',d:'Avenida Borges de Medeiros, Rua Coberta, Palácio dos Festivais e Rua Torta',cost:0,tags:['romantico','instagram','compras','classico','centro'],kids:1,area:'g'},
-  {n:'Lago Negro',d:'Volta no lago; pedalinho pago à parte',cost:0,tags:['mirantes','romantico','instagram','classico','centro','hortensias'],kids:1,area:'g'},
+  {n:'Lago Negro',d:'Volta no lago; pedalinho pago à parte',cost:0,tags:['romantico','instagram','classico','centro'],kids:1,area:'g'},
   {n:'Catedral de Pedra, em Canela',d:'Entrada gratuita, ótima pra fotos ao fim da tarde',cost:0,tags:['instagram','classico','romantico'],kids:1,area:'c'},
   {n:'Parque do Caracol',d:'Cascata de 131 m. O mirante é fácil; a escadaria até a base tem mais de 900 degraus',cost:135,tags:['mirantes','classico'],kids:1,area:'c'},
   {n:'Bondinhos Aéreos – Parques da Serra',d:'Passeio sobre o vale até a cascata',cost:120,tags:['mirantes','aventura'],height:1,kids:1,area:'c'},
   {n:'Skyglass Canela',d:'Plataforma de vidro sobre o vale',cost:165,cupom:145,tags:['aventura','mirantes','instagram'],height:1,area:'c'},
   {n:'Snowland',d:'Parque de neve coberto',cost:260,cupom:180,tags:['aventura','criancas','natal','neve'],indoor:1,kids:1,area:'g'},
   {n:'Mini Mundo',d:'Cidade em miniatura, as crianças adoram',cost:156,cupom:98,tags:['criancas','classico','tematico'],kids:1,area:'g'},
-  {n:'Terra Mágica Florybal',d:'Parque temático do chocolate',cost:180,cupom:162,tags:['criancas','chocolate','tematico'],kids:1,area:'c'},
+  {n:'Terra Mágica Florybal',d:'Parque temático do chocolate',cost:180,cupom:162,tags:['criancas','tematico'],kids:1,area:'c'},
   {n:'Dreamland Museu de Cera',d:'Bom pra dia de chuva',cost:120,tags:['criancas','instagram','tematico'],indoor:1,kids:1,area:'g'},
   {n:'Fábricas de chocolate e lojas de malha',d:'Degustação e compras sem pressa',cost:0,tags:['compras','chocolate'],indoor:1,kids:1,area:'g'},
-  {n:'Café colonial',d:'Refeição farta típica da Serra, no fim da tarde; dá pra pular o almoço',cost:139,pm:1,tags:['cafe','gastronomia'],kids:1,area:'g'},
+  {n:'Café colonial',d:'Refeição farta típica da Serra; vale por um almoço',cost:139,pm:1,refeicao:1,tags:['cafe','gastronomia'],kids:1,area:'g'},
   {n:'Natal Luz',d:'Decoração e espetáculos da temporada; veja a programação do dia',cost:null,pm:1,tags:['natal','classico','criancas','romantico'],kids:1,months:[10,11,12,1],area:'g'},
   {n:'Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça',d:'Bate-volta de dia inteiro. A Maria Fumaça não sai todo dia: confira as datas antes',cost:null,full:1,tags:['vinho','gastronomia','classico'],early:1,area:'b'},
   {n:'Alpen Park, em Canela',d:'Montanha-russa alpina, tirolesa e outras atrações',cost:149,tags:['aventura','criancas'],kids:1,area:'c'},
@@ -235,23 +235,24 @@ gramado:{
   {n:'Hortênsias de Gramado e Canela',d:'Estradas e jardins floridos, no auge de novembro a janeiro',cost:0,tags:['hortensias','instagram','romantico'],months:[11,12,1],kids:1,area:'c'}],
  lunch:[
   {n:'Casa Lugano',t:'Almoçar na Casa Lugano',d:'Massas e risotos',onde:'Av. Borges de Medeiros, 2716, Gramado',preco:'R$ 129 a R$ 159 a sequência',lvl:3,area:'g',prato:'massa',tags:['romantico','italiano']},
-  {n:'Varanda 61',t:'Almoçar no Varanda 61',d:'Prato executivo, massas e carnes',onde:'Rua Coberta, 61, Gramado',preco:'a partir de R$ 80',lvl:2,area:'g',prato:'risoto',tags:['centro']},
+  {n:'Varanda 61',t:'Almoçar no Varanda 61',d:'Prato executivo, massas e carnes',onde:'Rua Coberta, 61, Gramado',preco:'a partir de R$ 80',lvl:2,area:'g',prato:'massa',tags:['centro']},
   {n:'Lê Spot',t:'Almoçar no Lê Spot',d:'Risotos, sopas no pão e prato kids',onde:'Rua Coberta, 41, Gramado',preco:'R$ 80 a R$ 160',lvl:2,area:'g',prato:'risoto',kids:1,tags:['centro']},
-  {n:'Campo e Vinho',t:'Almoçar no Campo e Vinho',d:'Buffet com parrilla e espaço kids',onde:'Rua Coberta, Gramado',preco:'R$ 80 a R$ 160',lvl:2,area:'g',prato:'buffet',kids:1,carne:1,tags:['centro']},
+  {n:'Campo e Vinho',t:'Almoçar no Campo e Vinho',d:'Buffet com parrilla e espaço kids',onde:'Rua Coberta, Gramado',preco:'R$ 80 a R$ 160',lvl:2,area:'g',prato:'brasa',kids:1,carne:1,tags:['centro']},
   {n:'Nonno Mio',t:'Almoçar no Nonno Mio',d:'Rodízio de galeto e massas',onde:'Av. Borges de Medeiros, 2070, Gramado',preco:'R$ 100 a R$ 200',lvl:3,area:'g',prato:'brasa',kids:1,carne:1,tags:['italiano']},
-  {n:'Rei Arthur',t:'Almoçar no Rei Arthur',d:'Buffet com tema medieval',onde:'Rua Coberta, 79, Gramado',preco:'R$ 90 o buffet',lvl:1,area:'g',prato:'massa',kids:1,tags:['centro']},
+  {n:'Rei Arthur',t:'Almoçar no Rei Arthur',d:'Buffet com tema medieval',onde:'Rua Coberta, 79, Gramado',preco:'R$ 90 o buffet',lvl:1,area:'g',prato:'buffet',kids:1,tags:['centro']},
   {n:'Otto Bistrot',t:'Almoçar no Otto Bistrot',d:'De frente pra Catedral de Pedra',onde:'R. Borges de Medeiros, 706, Canela',preco:'a partir de R$ 50',lvl:1,area:'c',prato:'massa',tags:['romantico']},
   {n:'Empório Canela',t:'Almoçar no Empório Canela',d:'Bistrô com livraria e vinis',onde:'R. Felisberto Soares, 258, Canela',preco:'',lvl:2,fecha:[2],area:'c',prato:'risoto',kids:1,tags:['romantico']},
+  {n:'Alecrim Santo',t:'Almoçar no Alecrim Santo',d:'Menu do dia, com saladas e grelhados',onde:'Av. das Hortênsias, 1377, Gramado',preco:'',lvl:1,area:'g',prato:'grelhado',kids:1,eco:1,tags:['centro']},
   {n:'Tempero Gaúcho',t:'Almoçar no Tempero Gaúcho',d:'Buffet campeiro com churrasco',onde:'Centro de Canela',preco:'a partir de R$ 70',lvl:1,area:'c',prato:'brasa',kids:1,carne:1,tags:[]},
-  {n:'Olímpia',t:'Almoçar no Olímpia',d:'Saladas, grelhados e panquecas',onde:'Av. Osvaldo Aranha, 456, Canela',preco:'',lvl:2,area:'c',prato:'brasa',kids:1,tags:[]}],
+  {n:'Olímpia',t:'Almoçar no Olímpia',d:'Saladas, grelhados e panquecas',onde:'Av. Osvaldo Aranha, 456, Canela',preco:'',lvl:2,area:'c',prato:'grelhado',kids:1,tags:[]}],
  nights:[
-  {n:'Fondue',d:'Das casas mais conhecidas, de R$119 a R$245 por pessoa',lvl:2,onde:a=>a.budget>=3?'Belle du Valais, Av. das Hortênsias, 1432':'Rei Arthur, na Rua Coberta',tags:['romantico','gastronomia','fondue','queijo']},
-  {n:'Jantar e chocolate quente na Rua Coberta',d:'Clima de cidade europeia, sem gastar muito',lvl:1,onde:'Casa da Velha Bruxa, na entrada da rua',tags:['classico','romantico']},
-  {n:'Galeto ou massas em Canela',d:'Costuma sair mais barato que em Gramado',lvl:1,onde:'Cattedrale Galeteria, com vista pra Catedral',tags:['gastronomia','criancas','carne']},
-  {n:'Jantar à luz de velas',d:'Cozinha de montanha ou italiana, com vinho da Serra; reserve antes',lvl:3,onde:'Magnólia, em Canela. De terça a sábado',tags:['jantar','romantico']},
-  {n:'Cervejaria artesanal',d:'Chope da Serra e petiscos. Se for beber, volte de aplicativo',lvl:2,onde:'Cervejaria Farol, em Canela. Volte de aplicativo',tags:['cerveja','noite']},
-  {n:'Noite de vinhos no centro',d:'Wine bar com tábua de queijos',lvl:3,onde:'Abstrato Wine Bar, no centro de Gramado',tags:['vinho','romantico']},
-  {n:'Espetáculo noturno do Natal Luz',d:'Ingressos esgotam: compre antes',lvl:2,tags:['natal'],months:[10,11,12,1]}]
+  {n:'Fondue',d:'Das casas mais conhecidas, de R$119 a R$245 por pessoa',lvl:2,onde:a=>self.RE.nivel(a)>=3?'Belle du Valais, Av. das Hortênsias, 1432':'Rei Arthur, na Rua Coberta',area:'g',pp:119,tags:['romantico','gastronomia','fondue','queijo']},
+  {n:'Jantar e chocolate quente na Rua Coberta',d:'Clima de cidade europeia, sem gastar muito',lvl:1,onde:'Casa da Velha Bruxa, na entrada da rua',area:'g',pp:40,tags:['classico','romantico']},
+  {n:'Galeto ou massas em Canela',d:'Costuma sair mais barato que em Gramado',lvl:1,onde:'Cattedrale Galeteria, com vista pra Catedral',area:'c',tags:['gastronomia','criancas','carne']},
+  {n:'Jantar à luz de velas',d:'Cozinha de montanha ou italiana, com vinho da Serra; reserve antes',lvl:3,onde:'Magnólia, em Canela',area:'c',fecha:[0,1],tags:['jantar','romantico']},
+  {n:'Cervejaria artesanal',d:'Chope da Serra e petiscos. Se for beber, volte de aplicativo',lvl:2,onde:'Cervejaria Farol, em Canela. Volte de aplicativo',area:'c',tags:['cerveja','noite']},
+  {n:'Noite de vinhos no centro',d:'Wine bar com tábua de queijos',lvl:3,onde:'Abstrato Wine Bar, no centro de Gramado',area:'g',tags:['vinho','romantico']},
+  {n:'Espetáculo noturno do Natal Luz',d:'Ingressos esgotam: compre antes',lvl:2,area:'g',tags:['natal'],months:[10,11,12,1]}]
 },
 maceio:{
  name:'Maceió',short:'Maceió',cls:'maceio',tide:true,filler:['Praia perto do hotel','Mar, água de coco e descanso'],
@@ -352,21 +353,27 @@ function ints(s,c){const o=[];for(const i of (s.interests||[]))o.push(...((c.ima
 /* o que a pessoa paga de fato: preço com cupom quando existe */
 const efetivo=p=>p.cupom||p.cost||0;
 const poupa=s=>s.fear==='furada'||s.worry==='sim';
+/* o gasto é do grupo: o mesmo valor rende menos pra família grande. 1 = econômico, 2 = médio, 3 = à vontade */
+const TETO={1:500,2:1000,3:1500,4:1e9};
+const nivel=s=>{const v=(TETO[s.budget]||1000)/people(s);return v<=250?1:v<=500?2:3};
 const caro=(p,s)=>efetivo(p)>150&&(poupa(s)||s.budget<=1||(s.avoid||[]).includes('caro')||(s.budget<=2&&efetivo(p)>200));
 /* o assunto principal de cada interesse; kidsfood não tem parada própria */
 const FOCO={fondue:'fondue',jantar:'jantar',cafe:'cafe',chocolate:'chocolate',natal:'natal',neve:'neve',tematico:'tematico',mirantes:'mirantes',aventura:'aventura',vinho:'vinho',cerveja:'cerveja',compras:'compras',centro:'centro',spa:'spa',hortensias:'hortensias'};
 const casa=(p,i)=>!!FOCO[i]&&p.tags.includes(FOCO[i])&&!(i==='natal'&&!p.months);
 /* junta as paradas do mesmo dia na mesma cidade e aproxima a chegada da hospedagem.
    Só troca a ordem: as atrações escolhidas continuam as mesmas. */
-function agrupa(days,base){
+function agrupa(days,base,alvo,gosto,pesa){
  const home=base==='canela'?'c':base==='centro'||base==='gramado'?'g':null;
  const pos=[];days.forEach(d=>{if(!d.full)['manha','tarde'].forEach(k=>{if(d.items[k]&&d.items[k].area)pos.push([d,k])})});
  const val=()=>days.reduce((t,d)=>{if(d.full)return t;const a=d.items.manha,b=d.items.tarde;
   if(a&&b&&a.area&&b.area&&a.area===b.area)t+=3;
-  if(d.i===0&&home)['manha','tarde'].forEach(k=>{if(d.items[k]&&d.items[k].area===home)t+=1});return t},0);
+  if(d.i===0&&home)['manha','tarde'].forEach(k=>{if(d.items[k]&&d.items[k].area===home)t+=1});
+  /* o dia que vira prévia recebe o que a pessoa mais quer */
+  if(d===alvo)t+=(a?gosto(a):0)+(b?gosto(b):0);
+  if(pesa&&pesa(d))t-=2.5;return t},0);
  for(let go=true,n=0;go&&n<40;n++){go=false;const v=val();let best=v,sw=null;
   for(let x=0;x<pos.length;x++)for(let y=x+1;y<pos.length;y++){const [d,k]=pos[x],[e,l]=pos[y],p=d.items[k],q=e.items[l];
-   if(p.area===q.area||(q.pm&&k==='manha')||(p.pm&&l==='manha'))continue;
+   if((p.area===q.area&&d!==alvo&&e!==alvo)||(q.pm&&k==='manha')||(p.pm&&l==='manha'))continue;
    d.items[k]=q;e.items[l]=p;const w=val();d.items[k]=p;e.items[l]=q;if(w>best){best=w;sw=[x,y]}}
   if(sw){const [d,k]=pos[sw[0]],[e,l]=pos[sw[1]],p=d.items[k];d.items[k]=e.items[l];e.items[l]=p;go=true}}}
 function score(p,s,c){
@@ -390,6 +397,8 @@ function score(p,s,c){
  if(av.includes('boat')&&p.boat)return -99;
  if(av.includes('stairs')&&p.full)v-=1;
  if(av.includes('cedo')&&p.early)v-=3;
+ /* parque infantil só pesa a favor de adulto quando ele marcou */
+ if(['casal','melhor','solo'].includes(s.profile)&&p.tags.includes('tematico')&&!(s.interests||[]).some(i=>casa(p,i)))v-=3;
  if(s.visits>=2)v+=p.tags.includes('classico')?-2.5:1;
  const fd=s.food||[];if((fd.includes('lactose')||fd.includes('gluten'))&&p.tags.includes('cafe'))v-=3;
  if(c.tide&&p.low&&ints(s,c).includes('mergulho'))v+=2;
@@ -419,8 +428,9 @@ function plan(cityId,s){
  // dias inteiros: no máximo 1 a cada 2 (intenso), 3 (equilibrado) ou 4 (lento) dias
  const inner=Math.max(N-2,0)+(N>=2&&SLOT_ARR[s.arr||'almoco'].includes('manha')?1:0);
  const maxFull=c.tide?(pace===3?inner:pace===2?Math.ceil(inner*.6):Math.floor(inner/3)):Math.floor(inner/(pace===3?1.5:pace===2?2.5:4));
+ const quer=p=>(s.interests||[]).some(i=>casa(p,i));
  const freeDays=days.filter(d=>d.slots.includes('manha')&&d.slots.includes('tarde'));
- const booked=new Set(s.booked||[]);const maxF=Math.max(maxFull,fulls.filter(x=>booked.has(x.p.n)).length);
+ const booked=new Set(s.booked||[]);const pediu=fulls.filter(x=>booked.has(x.p.n)).length,maxF=Math.max(c.tide||N>=5||pediu?maxFull:0,pediu,!c.tide&&N>=4&&fulls.some(x=>quer(x.p))?1:0);
  let nf=0,nl=0;const pool=fulls.slice();
  while(nf<maxF&&pool.length){pool.sort((x,y)=>(y.v-(y.p.low?2.5*nl:0))-(x.v-(x.p.low?2.5*nl:0)));const f=pool.shift();if(f.v-(f.p.low?2.5*nl:0)<0.5)break;
   let cand=freeDays.filter(d=>!d.full);
@@ -437,29 +447,55 @@ function plan(cityId,s){
   if(start){const g=cand.filter(d=>d.tide);if(g.length)cand=g}
   const d=cand[0];if(!d)continue;const sl=d.slots.includes('manha')&&!d.items.manha?'manha':!d.items.tarde&&d.slots.includes('tarde')?'tarde':null;
   if(!sl)continue;d.items[sl]=l.p;used.add(l.p)}
- for(const d of days){if(d.full)continue;let n=Object.keys(d.items).filter(k=>k!=='noite').length;
+ // cada interesse marcado ganha a sua parada antes de repetir assunto
+ const coberto=()=>new Set((s.interests||[]).filter(i=>[...used].some(u=>casa(u,i))));
+ const melhor=(ok,soTarde)=>{const cb=coberto();let b=null,bv=0;for(const r of rest){if(used.has(r.p)||r.v<=0||!ok(r.p))continue;const v=r.v+((s.interests||[]).some(i=>casa(r.p,i)&&!cb.has(i))?6+(soTarde&&r.p.pm?4:0):0);if(v>bv){bv=v;b=r}}return b};
+ // o dia que vira prévia escolhe primeiro
+ const alvo=days.find(d=>!d.full&&d.slots.includes('manha')&&d.slots.includes('tarde')&&d.slots.includes('noite'))||null;
+ for(const d of (c.lunch&&alvo?[alvo,...days.filter(d=>d!==alvo)]:days)){if(d.full)continue;let n=Object.keys(d.items).filter(k=>k!=='noite').length;
+  // ritmo tranquilo: café colonial, spa e Natal Luz são de tarde, então a manhã fica livre
+  if(perDay===1&&!n&&d.slots.includes('manha')&&d.slots.includes('tarde')){const x=melhor(()=>true);if(x&&x.p.pm){d.items.tarde=x.p;used.add(x.p);if(!x.p.refeicao)n++}}
   for(const sl of['manha','tarde']){if(!d.slots.includes(sl)||d.items[sl])continue;
+   // café colonial é refeição, não conta como passeio: cabe até no ritmo tranquilo
+   if(n>=perDay&&sl==='tarde'){const r=rest.find(r=>r.p.refeicao&&!used.has(r.p)&&r.v>0&&quer(r.p));if(r){d.items[sl]=r.p;used.add(r.p);continue}}
    if(n>=perDay){d.items[sl]={n:c.filler[0],d:pace===1?'Sem pressa, no seu tempo':c.filler[1],cost:0,tags:[]};continue}
-   const x=rest.find(r=>!used.has(r.p)&&r.v>0&&!(sl==='manha'&&r.p.pm));if(!x){d.items[sl]={n:c.filler[0],d:c.filler[1],cost:0,tags:[]};continue}
+   const x=melhor(p=>!(sl==='manha'&&p.pm),sl==='tarde'&&!d.slots.includes('manha'));if(!x){d.items[sl]={n:c.filler[0],d:c.filler[1],cost:0,tags:[]};continue}
    d.items[sl]=x.p;used.add(x.p);n++}}
- agrupa(days,s.base);
+ const gosto=p=>(quer(p)?3.5:0)+(p.tags.some(t=>objTags(s.objective).includes(t))?1.5:0)+(booked.has(p.n)?1:0);
+ agrupa(days,s.base,alvo,gosto,c.lunch&&(d=>dayCost(d,ppl,booked)>(TETO[s.budget]||1000)*.8));
+ // passeio único do dia vai pra manhã, menos o que é de tarde
+ if(c.lunch)for(const d of days)if(!d.full&&d.items.manha&&!d.items.manha.area&&d.items.tarde&&d.items.tarde.area&&!d.items.tarde.pm){const x=d.items.manha;d.items.manha=d.items.tarde;d.items.tarde=x}
  // almoços: na cidade do passeio do dia, sem repetir, no gasto escolhido
- if(c.lunch){const ja=new Set(),lv=Math.min(s.budget||2,3),veg=(s.food||[]).includes('veg');
+ if(c.lunch){const ja=new Set(),lv=nivel(s),veg=(s.food||[]).includes('veg');
   for(const d of days){const dois=d.slots.includes('manha')&&d.slots.includes('tarde')&&!(N===1&&s.arr==='noite');
-   if(d.full||!(dois||(d.i===N-1&&N>1&&s.dep==='tarde')))continue;
+   if(d.full||(d.items.tarde&&d.items.tarde.refeicao)||!(dois||(d.i===N-1&&N>1&&s.dep==='tarde')||(d.i===0&&s.arr==='manha')))continue;
    const ar=(d.items.manha&&d.items.manha.area)||(d.items.tarde&&d.items.tarde.area)||(s.base==='canela'?'c':'g');
    const dow=s.date?new Date(s.date.y,s.date.m-1,s.date.d+d.i).getDay():-1;
-   const l=c.lunch.filter(x=>x.area===ar&&!(veg&&x.carne)&&!(x.fecha&&x.fecha.includes(dow))).map(x=>({x,v:(x.lvl<=lv?3-(lv-x.lvl)*.6:-3)+(s.profile==='familia'&&x.kids?2:0)+(s.profile==='casal'&&x.tags.includes('romantico')?1.5:0)+(s.profile==='amigos'&&x.carne?1:0)-(ja.has(x)?6:0)})).sort((a,b)=>b.v-a.v)[0];
+   const l=c.lunch.filter(x=>x.area===ar&&!(veg&&x.carne)&&!(x.fecha&&x.fecha.includes(dow))).map(x=>({x,v:(x.lvl<=lv?3-(lv-x.lvl)*.6:-3)+(s.profile==='familia'&&x.kids?2:0)+(s.profile==='casal'&&x.tags.includes('romantico')?1.5:0)+(s.profile==='amigos'&&x.carne?1:0)+(x.eco?(s.budget===1?3:-1.5):0)-(ja.has(x)?6:0)})).sort((a,b)=>b.v-a.v)[0];
    if(l){ja.add(l.x);d.items.almoco={...l.x,almoco:1,cost:0}}}}
  // noites
- const lvl=Math.min(s.budget||2,3);
+ const lvl=nivel(s),fd=s.food||[],ot=objTags(s.objective);
  const nights=c.nights.filter(nt=>!nt.months||(s.month&&nt.months.includes(s.month)))
-  .map(nt=>({nt,v:(nt.lvl<=lvl?2:-2)+nt.tags.filter(t=>ints(s,c).includes(t)||objTags(s.objective).includes(t)).length*2+(s.profile==='familia'&&nt.tags.includes('noite')?-5:0)+(s.profile==='amigos'&&nt.tags.includes('noite')?3:0)-(((s.food||[]).some(f=>f==='lactose'||f==='queijo')&&nt.tags.includes('queijo'))||((s.food||[]).includes('veg')&&nt.tags.includes('carne'))?8:0)}))
-  .sort((a,b)=>b.v-a.v);
- let k=0;for(const d of days){if(d.slots.includes('noite')){d.items.noite=nights[k%nights.length].nt;k++}}
+  .map(nt=>{let v=nt.lvl<=lvl?2:-2;
+   if(c.lunch){v+=(s.interests||[]).filter(i=>FOCO[i]&&nt.tags.includes(FOCO[i])).length*9;
+    v+=nt.tags.filter(t=>ot.includes(t)).length*1.5+(nt.tags.includes('classico')?1:0);
+    if(/pedido/i.test(s.objective||'')&&nt.tags.includes('jantar'))v+=5;
+    if(s.profile==='familia')v+=nt.tags.includes('criancas')?2:nt.tags.some(t=>['noite','vinho','jantar'].includes(t))&&!nt.tags.includes('fondue')?-40:0;
+    if(s.profile==='amigos')v+=nt.tags.includes('noite')?1.5:nt.tags.includes('jantar')?-3:0;
+    if(s.profile==='solo'&&nt.tags.includes('jantar'))v-=5}
+   else v+=nt.tags.filter(t=>ints(s,c).includes(t)||ot.includes(t)).length*2+(s.profile==='familia'&&nt.tags.includes('noite')?-5:0)+(s.profile==='amigos'&&nt.tags.includes('noite')?3:0);
+   if((fd.some(f=>f==='lactose'||f==='queijo')&&nt.tags.includes('queijo'))||(fd.includes('veg')&&nt.tags.includes('carne')))v-=9;
+   return{nt,v,x:0}});
+ // a melhor noite vai pro dia da prévia; depois as outras, sem repetir e sem casa fechada no dia
+ const comNoite=days.filter(d=>d.slots.includes('noite')),especial=s.occasion&&s.occasion!=='nao'?(s.occday||2)-1:-1;
+ for(const d of comNoite.slice().sort((a,b)=>(b===alvo)-(a===alvo)||a.i-b.i)){if(d.i===especial)continue;
+  const ar=['tarde','manha'].map(k=>d.items[k]&&d.items[k].area).find(Boolean);
+  const o=nights.filter(n=>!(n.nt.fecha&&d.dt&&n.nt.fecha.includes(d.dt.w))).sort((a,b)=>(b.v+(b.nt.area&&b.nt.area===ar?1:0)-b.x*12)-(a.v+(a.nt.area&&a.nt.area===ar?1:0)-a.x*12))[0];
+  if(o){o.x++;d.items.noite=o.nt}}
+ for(const d of comNoite)if(!d.items.noite)d.items.noite=nights[0].nt;
  if(s.occasion&&s.occasion!=='nao'){const wd=Math.min(Math.max((s.occday||0)-1,-1),N-1);const order=wd>=0?[wd,...days.map(d=>d.i).filter(i=>i!==wd).sort((a,b)=>Math.abs(a-wd)-Math.abs(b-wd))]:[Math.min(1,N-1),...days.map(d=>d.i)];
   const d=order.map(i=>days[i]).find(d=>d&&d.slots.includes('noite'));
-  if(d)d.items.noite={n:'Jantar especial: '+(OCC[s.occasion]||'data especial'),d:'Reserve com antecedência e avise o restaurante da data'+(s.occday?'':'. Escolhemos esta noite; mude se a data for outra'),lvl:2,tags:['romantico'],special:1}}
+  if(d)d.items.noite={n:'Jantar especial: '+(OCC[s.occasion]||'data especial'),d:'Reserve com antecedência e avise o restaurante da data'+(s.occday?'':'. Escolhemos esta noite; mude se a data for outra'),lvl:2,tags:['romantico','jantar',...((s.interests||[]).includes('fondue')&&!days.some(x=>x!==d&&x.items.noite&&x.items.noite.tags.includes('fondue'))?['fondue']:[])],special:1}}
  // títulos e custo
  let total=0;
  for(const d of days){const free=x=>!x||x.n===c.filler[0]||x.n==='Continuação do passeio';const main=!free(d.items.manha)?d.items.manha:d.items.tarde;
@@ -476,13 +512,16 @@ function plan(cityId,s){
    if(x&&caro(p,s)&&(quis||x.v>2))why='Custa cerca de R$ '+efetivo(p)+' por pessoa, e você quer segurar os gastos';
    else if(x&&(quis||x.v>2))why='Combina com você, mas não coube no número de dias e no ritmo que você escolheu'}
   if(why)left.push({n:p.n,why,p,falta:(s.interests||[]).some(i=>casa(p,i)&&![...used].some(u=>casa(u,i))),v:(ranked.find(r=>r.p===p)||{v:0}).v})}
+ // jantares marcados que não couberam nas noites da viagem
+ if(c.lunch)for(const i of ['fondue','jantar','cerveja'])if((s.interests||[]).includes(i)&&!days.some(d=>d.items.noite&&d.items.noite.tags.includes(i))){const nt=c.nights.find(n=>n.tags.includes(i));left.push({n:nt.n,why:'Combina com você, mas não coube nas noites da viagem',p:nt,falta:true,v:1})}
  left.sort((a,b)=>b.falta-a.falta||b.v-a.v);
  const alts=halfs.map(x=>x.p).filter(p=>!used.has(p));
- const comCupom=c.places.filter(p=>p.cupom&&!(s.profile==='melhor'&&p.height)).sort((a,b)=>(b.cost-b.cupom)-(a.cost-a.cupom));
- return{days,total,ppl,planB,comCupom,left:left.slice(0,5),alts,booked,unknownPrices:[...used].filter(p=>p.cost==null).length}
+ const af=p=>(quer(p)?100:0)+(p.tags.some(t=>ot.includes(t))?40:0)+(s.profile==='melhor'&&p.tags.includes('neve')?-60:0)+p.cost-p.cupom;
+ const comCupom=c.places.filter(p=>p.cupom&&!(s.profile==='melhor'&&p.height)&&!((s.avoid||[]).includes('height')&&p.height)).sort((a,b)=>af(b)-af(a));
+ return{days,total,ppl,planB,comCupom,alvo,left:left.slice(0,5),alts,booked,unknownPrices:[...used].filter(p=>p.cost==null).length}
 }
 if(typeof module!=='undefined')module.exports={CITIES,plan,goodTide,moonAge,dayCost};
-self.RE={casa,objTags,efetivo,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
+self.RE={casa,objTags,efetivo,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
 }
 </script>
 
@@ -633,7 +672,7 @@ function cal(c,st){const y=calYear(S.a.month),m=S.a.month,first=new Date(y,m-1,1
  return `<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><p style="font-weight:700;margin-bottom:6px;text-align:center">${MONTHS[m-1]} de ${y}</p><div class="cal">${['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>${hasPast?'<p class="legend">Os dias riscados já passaram.</p>':''}${c.tide?'<p class="legend">● maré mais baixa (estimativa pela lua; o guia final usa a tábua da Marinha)</p>':''}<button class="go" id="next" ${sel?'':'disabled'}>Continuar</button><button class="link" id="skip">Ainda não sei o dia</button></div>`}
 function calYear(m){const now=new Date(),y=now.getFullYear();return m<now.getMonth()+1?y+1:y}
 
-function when(d,k,p){if(k==='almoco')return'12h30';if(d.full&&k==='manha')return p.early?'6h30':'7h30';if(d.full&&k==='tarde')return 'Até 17h';
+function when(d,k,p){if(k==='almoco')return'12h30';if(p.refeicao)return d.i===0?'15h':'13h';if(p.n==='Natal Luz')return'18h';if(p.area==='b')return'7h30';if(d.full&&k==='manha')return p.early?'6h30':'7h30';if(d.full&&k==='tarde')return 'Até 17h';
  if(p.low)return 'Maré baixa';if(k==='manha')return '9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(S.a.arr==='almoco'||S.a.arr==='tarde')?'15h':'14h');return '19h30'}
 function dayHTML(d,locked,r){const sl=['manha','almoco','tarde','noite'].filter(k=>d.items[k]);
  const date=d.dt?`${d.dt.d}/${d.dt.m} · ${['dom','seg','ter','qua','qui','sex','sáb'][d.dt.w]}`:'';
