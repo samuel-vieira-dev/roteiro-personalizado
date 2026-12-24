@@ -96,7 +96,7 @@ input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;pad
 @keyframes cola{from{opacity:0;transform:rotate(5deg) scale(1.35)}}
 .tq{width:max-content;margin:clamp(8px,1.8svh,18px) 0 0;color:var(--ink);line-height:1.2;transform:rotate(-1deg);filter:drop-shadow(0 10px 14px #0007);animation:sobe .5s .45s cubic-bezier(.2,.8,.2,1) backwards}
 .tq span,.tq em{display:block;background:var(--gold);padding:clamp(5px,1.1svh,8px) 14px;border-radius:12px;font-style:normal;font-weight:700;font-size:14px;line-height:1.15}
-.tq span{border-bottom:2px dashed #231A1A66}.tq b{display:block;font-size:clamp(27px,min(9.4vw,5.6svh),40px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.tq span{border-bottom:2px dashed #231A1A66}.tq .ics{display:flex;padding-left:0;padding-right:0}.tq .ics i{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:0 12px;font-style:normal;white-space:nowrap}.tq .ics i+i{border-left:2px dashed #231A1A66}.tq .ics svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tq b{display:block;font-size:clamp(27px,min(9.4vw,5.6svh),40px);font-weight:800;letter-spacing:-.045em;line-height:1}
 @keyframes sobe{from{opacity:0;transform:translateY(26px)}}
 .eq{position:relative;margin-top:auto;padding-top:clamp(9px,2svh,18px)}
 .exp{display:flex;align-items:center;gap:8px;margin:0 0 clamp(4px,1.2svh,10px);font-size:clamp(12.5px,3.6vw,15.5px);line-height:1.3;font-weight:500}.exp b{color:var(--gold)}.rel{flex:none;width:20px;height:20px}.exp .rel{color:var(--gold)}
@@ -230,12 +230,12 @@ gramado:{
   melhor:{ordem:[0,1,3,2],fora:['kidsfood'],nome:{}},
   solo:{ordem:[1,3,0,2],fora:['jantar','kidsfood'],nome:{}}},
  imap:{kidsfood:['criancas','gastronomia'],fondue:['fondue','gastronomia'],jantar:['jantar','romantico'],neve:['neve'],tematico:['tematico','criancas'],cerveja:['cerveja'],centro:['centro','classico'],spa:['spa','relax'],hortensias:['hortensias']},
- coupon:'Descontos de 10% a 30% em 20 atrações de Gramado e Canela',
+ coupon:'Mais de 30 cupons em Gramado e Canela, com até 28% de desconto',
  fbDays:n=>n<=2?'Com '+n+(n>1?' dias':' dia')+', o foco é o centro de Gramado e Canela.':n<=4?'Com '+n+' dias cabe Gramado, Canela e um dia de parques.':'Com '+n+' dias cabe até um bate-volta ao Vale dos Vinhedos.',
  fbMonth:m=>[11,12,1].includes(m)?'Época de Natal Luz: ele entra com prioridade.':[6,7,8].includes(m)?'Inverno: fondue, roupa de frio e plano B entram no roteiro.':'Mês anotado: clima e mala entram no roteiro.',
  bases:[['centro','No centro de Gramado'],['gramado','Em Gramado, longe do centro'],['canela','Em Canela'],['nsei','Ainda não sei']],
  avoid:[['height','Altura (plataformas de vidro, bondinho)'],['stairs','Escadas e caminhadas longas'],['caro','Atrações muito caras'],['cedo','Acordar muito cedo']],
- fact:{furada:['R$259','é o ingresso do Snowland na alta temporada. Um dia de parques pra um casal passa fácil de R$600. Seu roteiro só coloca o que combina com vocês.'],
+ fact:{furada:['R$300','é o ingresso do Snowland na alta temporada. Um dia de parques pra um casal passa fácil de R$600. Seu roteiro só coloca o que combina com vocês.'],
   fila:['Natal Luz','e férias de julho lotam o centro. O roteiro põe o mais disputado logo cedo e o resto perto um do outro.'],
   clima:['Plano B','Seu roteiro vem com atrações cobertas pra trocar na hora se o tempo virar.'],
   frustrar:['Dia a dia','Cada dia tem um momento pensado pra quem vai com você, no ritmo que você escolheu.'],
@@ -391,8 +391,13 @@ for(const c of Object.values(CITIES))if(c.interestGroups){c.interests=c.interest
 function people(s){return PEOPLE[s.profile]||s.people||2}
 function ints(s,c){const o=[];for(const i of (s.interests||[]))o.push(...((c.imap&&c.imap[i])||[i]));return o}
 /* quem marca "gastar com furada" recebe a regra que segura passeio caro */
-/* o que a pessoa paga de fato: preço com cupom quando existe */
+/* preço usado só pra ESCOLHER os passeios. O app escolhe com os mesmos números, então mudar `cost` ou `cupom` aqui muda o roteiro que a pessoa recebe */
 const efetivo=p=>p.cupom||p.cost||0;
+/* [sem cupom, com cupom]: ingresso de adulto em 28/12/2026 (Alpen Park, 30/12), visto no carrinho em 24/12/2026 e arredondado.
+   Vale pra tudo que aparece na tela e pras contas. É a mesma lista do app: mudou lá, muda aqui. */
+const PRECO={'Skyglass Canela':[165,140],'Snowland':[300,285],'Mini Mundo':[108,103],'Terra Mágica Florybal':[180,171],'Dreamland Museu de Cera':[155,124],'Parque do Caracol':[135,128],'Bondinhos Aéreos – Parques da Serra':[130,124],'Alpen Park, em Canela':[166,158],'Vinícola Jolimont, em Canela':[150,134],'Acquamotion':[180,144],'Super Carros':[100,85],'Hollywood Dream Cars':[100,80],'Mundo a Vapor, em Canela':[129,123],'Café colonial':[165,140],'Olivas de Gramado':[129,128]};
+for(const p of CITIES.gramado.places)if(PRECO[p.n])[p.de,p.por]=PRECO[p.n];
+const cheio=p=>p.de??p.cost,comCupom=p=>p.por||p.cupom||null,paga=p=>comCupom(p)||cheio(p)||0,poupado=p=>comCupom(p)?cheio(p)-comCupom(p):0;
 const poupa=s=>s.fear==='furada'||s.worry==='sim';
 /* o gasto é do grupo: o mesmo valor rende menos pra família grande. 1 = econômico, 2 = médio, 3 = à vontade */
 const TETO={1:500,2:1000,3:1500,4:1e9};
@@ -452,7 +457,7 @@ function objTags(o){if(!o)return[];o=o.toLowerCase();const m=[];
  if(/natal|neve/.test(o))m.push('natal');if(/neve/.test(o))m.push('neve');if(/piscina/.test(o))m.push('mergulho');if(/descans|tranquil|calma/.test(o))m.push('relax','spa');
  if(/aventura|buggy|adrenal/.test(o))m.push('aventura');if(/foto|paisag|bonitas/.test(o))m.push('instagram','mirantes');if(/rolê|noite|risada/.test(o))m.push('noite','cerveja');
  if(/compras|chocolate/.test(o))m.push('compras','chocolate');if(/máximo/.test(o))m.push('classico');return m}
-function dayCost(d,ppl,booked){let t=0;for(const sl of['manha','tarde']){const p=d.items[sl];if(p&&p.cost&&!(booked&&booked.has(p.n)))t+=efetivo(p)*ppl}return t}
+function dayCost(d,ppl,booked,valor=paga){let t=0;for(const sl of['manha','tarde']){const p=d.items[sl];if(p&&cheio(p)&&!(booked&&booked.has(p.n)))t+=valor(p)*ppl}return t}
 function addDays(dt,n){const d=new Date(dt.y,dt.m-1,dt.d+n);return{y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate(),w:d.getDay()}}
 const WD=['dom','seg','ter','qua','qui','sex','sáb'];
 const OCC={niver:'aniversário',luademel:'lua de mel',bodas:'aniversário de namoro ou casamento'};
@@ -506,7 +511,7 @@ function plan(cityId,s){
    const x=melhor(p=>!(sl==='manha'&&p.pm)&&!fechado(p,d),sl==='tarde'&&!d.slots.includes('manha'));if(!x){d.items[sl]={n:c.filler[0],d:c.filler[1],cost:0,tags:[]};continue}
    d.items[sl]=x.p;used.add(x.p);n++}}
  const gosto=p=>(quer(p)?3.5:0)+(p.tags.some(t=>objTags(s.objective).includes(t))?1.5:0)+(booked.has(p.n)?1:0);
- agrupa(days,s.base,alvo,gosto,c.lunch&&(d=>dayCost(d,ppl,booked)>(TETO[s.budget]||1000)*.8));
+ agrupa(days,s.base,alvo,gosto,c.lunch&&(d=>dayCost(d,ppl,booked,efetivo)>(TETO[s.budget]||1000)*.8));
  // passeio único do dia vai pra manhã, menos o que é de tarde
  if(c.lunch)for(const d of days)if(!d.full&&d.items.manha&&!d.items.manha.area&&d.items.tarde&&d.items.tarde.area&&!d.items.tarde.pm){const x=d.items.manha;d.items.manha=d.items.tarde;d.items.tarde=x}
  // almoços: na cidade do passeio do dia, sem repetir, no gasto escolhido
@@ -554,24 +559,24 @@ function plan(cityId,s){
   else if(p.months&&s.month&&!p.months.includes(s.month))why='Não acontece em '+MONTHS[s.month-1].toLowerCase();
   else if(s.profile==='familia'&&!p.kids&&!quis(p,s))why='Não é bom pra criança pequena';
   else{const x=ranked.find(r=>r.p===p),quer=quis(p,s);
-   if(x&&caro(p,s)&&(quer||x.v>2))why='Custa cerca de R$ '+efetivo(p)+' por pessoa, e você quer segurar os gastos';
+   if(x&&caro(p,s)&&(quer||x.v>2))why='Custa cerca de R$ '+paga(p)+' por pessoa, e você quer segurar os gastos';
    else if(x&&(quer||x.v>2))why='Combina com você, mas não coube no número de dias e no ritmo que você escolheu'}
   if(why)left.push({n:p.n,why,p,falta:(s.interests||[]).some(i=>casa(p,i)&&![...used].some(u=>casa(u,i))),v:(ranked.find(r=>r.p===p)||{v:0}).v})}
  // jantares marcados que não couberam nas noites da viagem
  if(c.lunch)for(const i of ['fondue','jantar','cerveja','noite','chocoquente'])if((s.interests||[]).includes(i)&&!days.some(d=>d.items.noite&&d.items.noite.tags.includes(i))){const nt=c.nights.find(n=>n.tags.includes(i));left.push({n:nt.n,why:'Combina com você, mas não coube nas noites da viagem',p:nt,falta:true,v:1})}
  left.sort((a,b)=>b.falta-a.falta||b.v-a.v);
  const alts=halfs.map(x=>x.p).filter(p=>!used.has(p));
- const af=p=>(quer(p)?100:0)+(p.tags.some(t=>ot.includes(t))?40:0)+(s.profile==='melhor'&&p.tags.includes('neve')?-60:0)+p.cost-p.cupom;
- const comCupom=c.places.filter(p=>p.cupom&&!(s.profile==='melhor'&&p.height)&&!((s.avoid||[]).includes('height')&&p.height)).sort((a,b)=>af(b)-af(a));
- return{days,total,ppl,planB,comCupom,alvo,left:left.slice(0,5),alts,booked,unknownPrices:[...used].filter(p=>p.cost==null).length}
+ const af=p=>(quer(p)?100:0)+(p.tags.some(t=>ot.includes(t))?40:0)+(s.profile==='melhor'&&p.tags.includes('neve')?-60:0)+poupado(p);
+ const sugestoes=c.places.filter(p=>poupado(p)>=15&&(!p.so||quer(p))&&!(p.months&&s.month&&!p.months.includes(s.month))&&!(s.profile==='melhor'&&p.height)&&!((s.avoid||[]).includes('height')&&p.height)).sort((a,b)=>af(b)-af(a));
+ return{days,total,ppl,planB,comCupom:sugestoes,alvo,left:left.slice(0,5),alts,booked,unknownPrices:[...used].filter(p=>cheio(p)==null).length}
 }
 if(typeof module!=='undefined')module.exports={CITIES,plan,goodTide,moonAge,dayCost};
-self.RE={casa,objTags,efetivo,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
+self.RE={casa,objTags,efetivo,PRECO,cheio,comCupom,paga,poupado,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
 }
 </script>
 
 <aside class="ck" id="ck" aria-label="Privacidade e cookies" hidden><p>Podemos dividir com a Meta (Facebook e Instagram) dados desta visita e um código gerado a partir do seu WhatsApp, pra melhorar nossos anúncios? O quiz funciona igual se você recusar.<span id="ckp"></span></p><div><button id="cknao">Recusar</button><button id="cksim">Aceitar</button></div></aside>
-<script src="stories.js?v=faf21da7"></script>
+<script src="stories.js?v=cfe3539c"></script>
 <script src="meta.js?v=95e320d7"></script>
 <script>
 {
@@ -588,7 +593,10 @@ const CFG={
  // headline da entrada: [texto, trecho em destaque]. O | quebra a linha do destaque. ?h=2 e ?h=3 no link mostram as outras, bom pra testar anúncios
  headlines:[['Gramado sem pagar','preço de|turista'],['Sua Gramado, pronta','em 2|minutos'],['Qual Gramado combina','com|você?']],
  tempo:120,                                   // cronômetro do quiz, em segundos; 0 desliga
- economiaEntrada:[400,'por dia'],              // cupom da tela inicial: "Economize até R$ 400 por dia"
+ // etiqueta da tela inicial: [em cima, destaque, embaixo]. A primeira vale; ?t=2 e ?t=3 no link mostram as outras.
+ // conta dos R$ 140 num dia, por adulto, com os cupons de 28/12/2026: Jardim Secreto 34 + jantar na Famiglia Pierre 31 + Museu de Cera 31 + Skyglass 25 + Dream Cars 20 = 141
+ // embaixo: texto, ou pares [ícone, texto] com pessoa, mala ou sol
+ etiquetas:[['Economize até','R$ 140',[['pessoa','1 pessoa'],['sol','1 dia']]],['Economize até','R$ 140',[['pessoa','por pessoa'],['mala','na viagem']]],['Cupons com até','28% off','em parques e restaurantes']],
  // só depoimento verdadeiro e autorizado; com a lista vazia, nada aparece. Exemplo de formato:
  // {perfil:'familia', nome:'Primeiro nome', viagem:'4 pessoas, 3 dias', texto:'O que a pessoa escreveu', economia:1500}
  // perfil: casal, familia, amigos, melhor ou solo. viagem e economia são opcionais.
@@ -599,8 +607,7 @@ const CFG={
   {parceiro:1,print:'dep-2',w:464,h:353,texto:'Ulisses: Olá pessoal passando aqui pra agradecer vcs por tudo tivemos uma semana maravilhosa aproveitamos todos os desconto e as dicas de passeio indo embora já com saudades dessa cidade maravilhosa já fazendo planos pra voltar o mais breve possível obrigado a todos'},
   {parceiro:1,print:'dep-3',w:464,h:419,texto:'Marcia: Fomos no campo e vinho hoje tudo maravilhoso rodizio de pizza perfeito. Estamos indo embora amanhã e gostaria de agradecer as dicas e ou cupons... Vcs são perfeitos, tudo ótimo maravilhoso. estao de parabéns'},
   {parceiro:1,print:'dep-4',w:464,h:309,texto:'Lilian: Quero agradecer ao grupo [nome coberto] por tantas dicas e desconto. Retornei ontem e foram dias maravilhoso. Vcs são 1000 até ano que vem'},
-  {parceiro:1,print:'dep-5',w:464,h:267,texto:'Larisse: Passando para agradecer todo suporte do grupo! Fiz uma ótima viagem e aproveitei bastante os cupons e as dicas.'}],
- cupomMedia:120};    // economia por pessoa com os cupons, usada quando o roteiro tem poucos ingressos com desconto
+  {parceiro:1,print:'dep-5',w:464,h:267,texto:'Larisse: Passando para agradecer todo suporte do grupo! Fiz uma ótima viagem e aproveitei bastante os cupons e as dicas.'}]};
 const TESTE=/^(localhost|127\.0\.0\.1)$|^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname); // mostra "ver roteiro inteiro" só na prévia
 const SIMPLES=/[?&]resultado=simples\b/.test(location.search);                  // pula os stories, pra comparar as duas versões
 /* cupom do checkout: chega pelo endereço (?coupon=...) e só é repassado. O código nunca entra aqui: o repositório é público */
@@ -695,7 +702,7 @@ setInterval(()=>{const e=document.getElementById('tempo');if(e&&S.t0){e.querySel
 /* tempo real de quem termina, pra conferir a promessa de 2 minutos no Clarity */
 function mede(){if(!S.t0||S.mediu)return;const t=Math.round((Date.now()-S.t0)/1000);S.mediu=1;track(t<=120?'quiz_ate_2min':t<=180?'quiz_2_a_3min':'quiz_mais_3min');try{self.clarity&&self.clarity('set','tempo_quiz_seg',String(t))}catch(e){}}
 let fechaTela=null;
-const opStories=c=>({a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,media:CFG.cupomMedia,bonus:BONUS[S.a.profile]||'',depoimentos:CFG.depoimentos,midia:MID,track:n=>{track(n);if(n.endsWith('_oferta'))RM.oferta()},plano:next,comprar:buy,
+const opStories=c=>({a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,bonus:BONUS[S.a.profile]||'',depoimentos:CFG.depoimentos,midia:MID,track:n=>{track(n);if(n.endsWith('_oferta'))RM.oferta()},plano:next,comprar:buy,
  debaixo:()=>`<div class="wrap"><div class="top"><button class="back">‹ Voltar</button><div class="bar"><i style="width:100%"></i></div></div>${result(c)}</div>`});
 /* nomes curtos pra caber três por linha */
 /* carrossel dos depoimentos: passa sozinho e para quando a pessoa mexe */
@@ -721,10 +728,11 @@ function fbText(c,k,v){
 function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.intro)return '';if(p.k){const t=fbText(c,p.k,S.a[p.k]);return t?`<div class="fb" role="status">✓ ${esc(t)}</div>`:''}}return ''}
 /* quem começa o quiz concorda com o envio pra Meta; "Prefiro não" desliga na hora */
 const fraseMeta=()=>RM.escolha===false?'Combinado: nada desta visita vai pra Meta. Bom quiz!':`Ao continuar, você concorda em dividir dados da sua visita de forma criptografada com a Meta.${CFG.privacidade?` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`:''} <button id="ntnao">Prefiro não</button>`;
-function introHTML(c,st){const lt=S.later,[t,d]=CFG.headlines[(+new URLSearchParams(location.search).get('h')||1)-1]||CFG.headlines[0];
+const ICO={pessoa:'M12 11.500a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.8-4 3.700-5.500 7.500-5.500s6.700 1.500 7.500 5.500',mala:'M5 8h14a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 8zM9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M8 8v12M16 8v12',sol:'M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5'};
+function introHTML(c,st){const lt=S.later,[t,d]=CFG.headlines[(+new URLSearchParams(location.search).get('h')||1)-1]||CFG.headlines[0],tq=CFG.etiquetas[(+new URLSearchParams(location.search).get('t')||1)-1]||CFG.etiquetas[0];
  return `<main class="ent"><div class="ev" style="background-image:url('${MID('f/avenida')}.jpg')"></div>
  <div class="ec"><div class="lado"><h1>${esc(t)} ${d.split('|').map(x=>`<span>${esc(x)}</span>`).join(' ')}</h1>
- <p class="tq"><span>Economize até<b>R$ ${CFG.economiaEntrada[0]}</b></span><em>${esc(CFG.economiaEntrada[1])}</em></p></div>
+ <p class="tq"><span>${esc(tq[0])}<b>${esc(tq[1])}</b></span><em${Array.isArray(tq[2])?' class="ics"':''}>${Array.isArray(tq[2])?tq[2].map(([i,x])=>`<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>${esc(x)}</i>`).join(''):esc(tq[2])}</em></p></div>
  <div class="eq"><p class="exp">${RELOGIO}<span>Faça o quiz de <b>2 minutos</b> e veja seu roteiro</span></p><h2>${esc(st.q)}</h2><div class="qs">${st.o.map(([id],i)=>`<button class="opt" style="--n:${i}" data-v="${esc(JSON.stringify(id))}" aria-pressed="${S.a.profile===id}"><img src="${IMG(st.im(id))}" alt="" style="object-position:50% ${PROF_Y[id]}%"><b>${PROF_L[id]}</b></button>`).join('')}</div>
  <p class="nt" id="nt">${fraseMeta()}</p>
  ${CFG.lembrete?'<button class="link" id="later" style="color:#fff">Fazer o quiz mais tarde</button>':''}${lt?`<p class="ep">Lembrete marcado: ${esc(lt.quando)} por ${lt.canal==='wa'?'WhatsApp':'e-mail'}.</p>`:''}</div></div></main>
@@ -751,7 +759,7 @@ function when(d,k,p){if(k==='almoco')return'12h30';if(p.refeicao)return d.i===0?
  if(p.low)return 'Maré baixa';if(k==='manha')return '9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(S.a.arr==='almoco'||S.a.arr==='tarde')?'15h':'14h');return '19h30'}
 function dayHTML(d,locked,r){const sl=['manha','almoco','tarde','noite'].filter(k=>d.items[k]);
  const date=d.dt?`${d.dt.d}/${d.dt.m} · ${['dom','seg','ter','qua','qui','sex','sáb'][d.dt.w]}`:'';
- const body=sl.length?sl.map(k=>{const p=d.items[k];const b=[];const bk=r&&r.booked.has(p.n);if(bk)b.push('<span class="badge t">já comprado</span>');if(p.low)b.push('<span class="badge t">depende da maré</span>');if(bk){}else if(p.cost===0&&p.tags.length&&!p.almoco)b.push('<span class="badge">grátis</span>');else if(p.cost)b.push(`<span class="badge">≈ ${brl(p.cost)} por pessoa</span>`);if(p.indoor)b.push('<span class="badge">coberto</span>');if(p.special)b.push('<span class="badge t">data especial</span>');
+ const body=sl.length?sl.map(k=>{const p=d.items[k];const b=[];const bk=r&&r.booked.has(p.n);if(bk)b.push('<span class="badge t">já comprado</span>');if(p.low)b.push('<span class="badge t">depende da maré</span>');if(bk){}else if(p.cost===0&&p.tags.length&&!p.almoco)b.push('<span class="badge">grátis</span>');else if(RE.cheio(p))b.push(`<span class="badge">≈ ${brl(RE.paga(p))} por pessoa</span>`);if(p.indoor)b.push('<span class="badge">coberto</span>');if(p.special)b.push('<span class="badge t">data especial</span>');
   const sw=!locked&&r&&k!=='noite'&&k!=='almoco'&&!d.full&&!bk&&r.alts.length?`<button class="swap" data-sw="${d.i}-${k}">Trocar</button>`:'';
   return `<div class="slot"><em>${when(d,k,p)}<br><span class="per">${({manha:'manhã',almoco:'almoço',tarde:'tarde',noite:'noite'})[k]}</span></em><div><strong>${esc(p.n)}</strong>${p.d?`<small>${esc(p.d)}</small>`:''}${b.join('')}${sw}</div></div>`}).join(''):`<div class="slot"><em>Dia</em><div><strong>Check-out e viagem de volta</strong></div></div>`;
  return `<div class="day ${locked?'locked':''}"><h3>Dia ${d.i+1}${d.title?': '+esc(d.title):''} <span>${date}${d.tide?' · maré boa':''}${d.cost?' · ≈ '+brl(d.cost)+' no dia':''}</span></h3>${body}${locked?'<div class="lockmsg">Liberado no guia completo</div>':''}</div>`}
@@ -768,7 +776,7 @@ function celular(r,a,d,ver,quando){const St=Stories,n=r.days.length,q=Math.min(n
  <div class="nv">${NAV.map(([t,p],x)=>`<span${x===1?' class="on"':''}><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${t}</span>`).join('')}</div></div>`}
 const appHTML=(r,a,d,ver,quando)=>`<section class="noapp"><h2 class="dh">Seu roteiro vira um app no celular</h2>
  <div class="tels" tabindex="0" role="group" aria-label="Telas do app"><figure>${celular(r,a,d,ver,quando)}<figcaption>Hora a hora, do café ao jantar.</figcaption></figure>
- ${[['custo','Quanto custa a viagem, já somado.','Tela do app com a lista dos dias e o total da viagem'],['chuva','Choveu? Troque por um passeio coberto.','Tela do app com passeios cobertos pra trocar']].map(([f,t,alt])=>`<figure><img class="cel" src="${MID('f/print-'+f)}.webp" width="780" height="1520" loading="lazy" alt="${alt}"><figcaption>${t}</figcaption></figure>`).join('')}</div>
+ ${[['custo','Quanto custa a viagem, já somado.','Tela do app com a lista dos dias e o total da viagem'],['chuva','Choveu? Troque por um passeio coberto.','Tela do app com passeios cobertos pra trocar']].map(([f,t,alt])=>`<figure><img class="cel" src="${MID('f/print2-'+f)}.webp" width="780" height="1520" loading="lazy" alt="${alt}"><figcaption>${t}</figcaption></figure>`).join('')}</div>
  <p class="note">Telas do app com uma viagem de exemplo.</p>
  <div class="receb"><h3>Como você recebe</h3><ol><li>Você paga por Pix ou cartão.</li><li>O link do app chega no e-mail da compra.</li><li>Você entra com o e-mail e o celular que usou na compra. Seu roteiro já está lá.</li></ol><p>Abre no navegador do celular. Não precisa baixar nada na loja.</p></div></section>`;
 function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=Stories,pf=St.perfil(a);
@@ -776,7 +784,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  const dia=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],d=A.d,per=St.periodo(a);
  const quando=d.dt?dia[d.dt.w]+', '+d.dt.d+'/'+d.dt.m:'Dia '+(d.i+1);
  const f=r.left.find(x=>x.falta)||r.left.find(x=>/Combina/.test(x.why))||r.left[0];
- const E=St.economia(r,CFG.cupomMedia);
+ const E=St.economia(r);
  const um=n===1;
  const fx=[['furada','E se eu gastar com algo que não vale a pena?','Cada parada mostra o preço previsto, quando disponível, e o motivo de estar ali. Se não gostar de alguma, você troca.'],
   ['clima','E se chover?','O guia vem com '+r.planB.length+' opções cobertas pra trocar no dia.'],
@@ -795,17 +803,17 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  ${f?`<div class="fora"><h3>Deixamos de fora: ${esc(f.n.split(' – ')[0])}</h3><p>${esc(f.why)}. No guia, você pode trocar.</p></div>`:''}
  ${S.full&&TESTE?r.days.map(x=>dayHTML(x,false,r)).join(''):''}
  ${n>1?`<div class="outros">${St.vitrine(r,a).map(x=>`<div style="background-image:url('${MID(x.f)}.jpg')"><b>${x.l}</b></div>`).join('')}</div>`:''}
- <div class="eco"><h3>Economize cerca de R$ ${E.valor} por pessoa</h3><p>${E.no?'É o desconto dos ingressos que já estão no seu roteiro.':'É o desconto de quem visita 2 ou 3 parques com os cupons do guia.'} Um parque só já pode pagar o guia.</p>${E.itens.map(p=>`<div class="ln"><span>${esc(p.n)}</span><span><s>${brl(p.cost)}</s> <b>${brl(p.cupom)}</b></span></div>`).join('')}<p class="note">Preços de adulto vistos em dezembro de 2026. Podem mudar conforme a data.</p></div>
+ ${E.ok?`<div class="eco"><h3>${E.titulo}</h3><p>${E.texto}</p>${E.itens.map(p=>`<div class="ln"><span>${esc(p.n)}</span><span><s>${brl(RE.cheio(p))}</s> <b>${brl(RE.comCupom(p))}</b></span></div>`).join('')}${E.mais?`<div class="ln"><span>e mais ${E.mais} com desconto</span></div>`:''}<p class="note">Preços de adulto, por pessoa, vistos em dezembro de 2026. Mudam conforme a data.</p></div>`:''}
  ${(l=>l.length?`<h2 class="dh">${St.quemFala(l)}</h2><div class="deps" id="deps" tabindex="0" role="region" aria-label="Depoimentos">${l.map(St.fala).join('')}</div><div class="dots" aria-hidden="true">${l.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:'')(St.provas(CFG.depoimentos,a))}
  ${appHTML(r,a,d,ver,quando)}
  <div class="offer"><h2>${um?'Leve o dia inteiro pronto':'Leve os '+n+' dias prontos'}</h2><ul>
- ${St.pacote(r,a,BONUS[a.profile]||'',CFG.cupomMedia).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('')}</ul>
+ ${St.pacote(r,a,BONUS[a.profile]||'').map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('')}</ul>
  <div class="price">R$ ${preco}</div><p>${um?'':`Menos de R$ ${St.porDia(CFG.preco,n)} por dia de viagem. `}Pagamento único.</p>
- <p><b>Você pagaria ${um?'R$ '+preco:'menos de R$ '+St.porDia(CFG.preco,n)+' por dia'} pra economizar cerca de R$ ${E.valor} por pessoa${E.no?' só nos ingressos do seu roteiro':' num dia com 2 ou 3 parques'}?</b></p>
+ ${E.ok?`<p><b>Você pagaria ${um?'R$ '+preco:'menos de R$ '+St.porDia(CFG.preco,n)+' por dia'} pra economizar cerca de R$ ${E.valor} ${E.onde}?</b></p>`:''}
  <button class="go" data-buy>Quero meu roteiro completo</button>
  <p class="note" style="margin:10px 0 0;text-align:center">Garantia de 7 dias: se não gostar, devolvemos o valor.</p></div>
  <div class="duv">${fx.map((x,i)=>`<details${i?'':' open'}><summary>${x[1]}</summary><p>${x[2]}</p></details>`).join('')}</div>
- <p class="note" style="margin-top:20px">Preços de 2026 tirados de guias de viagem públicos; confira antes de comprar. Horários são sugestões. Restaurantes são sugestões: confirme horário e reserva. Algumas imagens são ilustrativas.</p>
+ <p class="note" style="margin-top:20px">Preços de dezembro de 2026, vistos na venda de ingressos e em guias de viagem públicos; confira antes de comprar. Horários são sugestões. Restaurantes são sugestões: confirme horário e reserva. Algumas imagens são ilustrativas.</p>
  <p class="cred">${CREDITOS}</p>
  <button class="link" id="restart">Refazer o quiz</button></div>`}
 

@@ -8,7 +8,6 @@ Quiz de Gramado e Canela que monta um roteiro dia a dia, revela o plano em forma
 - `quiz/img/`: fotos das perguntas. `quiz/midia/v` e `quiz/midia/f`: vídeos e fotos dos stories. Algumas exigem crédito visível (veja `CREDITOS-FOTOS.md`).
 - Pra trocar a imagem de uma parada, mude a lista `im` no objeto `P`, em `stories.js` (`v/` é vídeo, `f/` é foto). A primeira que ainda não apareceu nos stories é usada; `casal`, `natal` e `compras` têm prioridade nesses casos. Pratos do almoço ficam em `PRATO`, e os sem carne em `VEG`. `real:1` marca imagem do próprio lugar, que tem preferência nas telas; o aviso de imagens ilustrativas fica só no fim da página do plano.
 - Almoços ficam na lista `lunch` e jantares na lista `nights`, em `index.html`. `cupom` é o preço com desconto de cada atração.
-- `CFG.cupomMedia`: economia por pessoa mostrada quando o roteiro tem poucos ingressos com desconto.
 - `index.html`: manda quem entra na raiz para `/quiz/`.
 - `robots.txt` libera só `/quiz`, pra Meta revisar o anúncio e montar a prévia do link. `_headers` mantém tudo fora dos buscadores (`noindex`).
 
@@ -30,7 +29,8 @@ Tudo fica no objeto `CFG`, em `quiz/index.html`:
 - `tempo`: segundos do cronômetro do quiz (0 desliga). Começa na primeira escolha, some quando o roteiro começa a ser montado e, se zerar, mostra "Sem pressa" sem travar nada. O tempo real de cada pessoa vai pro Clarity: `quiz_ate_2min`, `quiz_2_a_3min`, `quiz_mais_3min` e a etiqueta `tempo_quiz_seg`.
 - Na última tela dos stories, a página sobe um pouco e volta em looping, mostrando o plano embaixo. Quem arrasta ou rola gera `arrastou_plano` no Clarity; quem toca no link gera `abriu_plano`.
 - `depoimentos`: prova social. Preencha só com mensagem real e autorizada (o formato está no comentário). Aparece no story entre a economia e o preço e na página do plano, logo acima da oferta. O story escolhe quem viajou no mesmo perfil do lead. Lista vazia não mostra nada.
-- `economiaEntrada`: valor e texto do cupom da tela inicial. As telas do resultado usam `cupomMedia` e a soma real do roteiro.
+- `etiquetas`: a etiqueta da tela inicial. O link normal mostra a primeira; `?t=2` e `?t=3` mostram as outras. A conta do valor está no comentário ao lado: se os cupons mudarem, refaça.
+- `PRECO` (perto de `plan`): preço de hoje, sem e com cupom, usado nas telas e nas contas. É a mesma lista do app, então mude nos dois. `cost` e `cupom` de cada lugar só servem pra escolher os passeios: o app escolhe com os mesmos números.
 
 Confira também os preços das atrações, a validade dos cupons (`coupon` e `couponUntil`) e o `robots.txt`.
 

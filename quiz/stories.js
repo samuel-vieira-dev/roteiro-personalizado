@@ -1,7 +1,7 @@
 /* Abertura e stories do resultado: transforma o roteiro gerado (RE.plan) em telas cheias.
    Tudo que aparece aqui sai das respostas ou do roteiro; nada é fixo por cliente. */
 self.Stories=(()=>{
-const {casa,objTags,nivel,efetivo,PROFILES,MONTHS}=self.RE;
+const {casa,objTags,nivel,efetivo,cheio,comCupom,poupado,PROFILES,MONTHS}=self.RE;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
 const mes=m=>MONTHS[m-1].toLowerCase();
@@ -104,7 +104,7 @@ const abertas=(r,a)=>{const n=r.days.length,d=melhorDia(r,a),tt=paradas(d),cc=tt
 function comMotivo(lista,a,booked){const ja=new Set();let ant;return lista.map(x=>{const m=motivos(x.p,a,booked);let e=m.find(t=>!ja.has(t));if(!e)e=x.p.area&&x.p.area===ant?'Porque fica na mesma cidade da parada anterior':m[0];ja.add(e);if(x.p.area)ant=x.p.area;return{...x,why:e}})}
 function hora(d,k,p,a){if(k==='almoco')return'12h30';if(p.refeicao)return d.i===0?'15h':'13h';if(p.n==='Natal Luz')return'18h';if(d.full&&k==='manha')return'7h30';if(k==='manha')return'9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(a.arr==='almoco'||a.arr==='tarde')?'15h':'14h30');return'19h30'}
 /* etiqueta de preço e linha de lugar */
-const preco=(p,bk)=>bk?'já comprado':p.almoco?p.preco:p.cost===0&&P[p.n]?'grátis':p.cost?(p.cupom?brl(p.cupom)+' com desconto':brl(p.cost)+' por pessoa'):'';
+const preco=(p,bk)=>bk?'já comprado':p.almoco?p.preco:p.cost===0&&P[p.n]?'grátis':cheio(p)?(comCupom(p)?brl(comCupom(p))+' com desconto':brl(cheio(p))+' por pessoa'):'';
 const lugar=(p,a)=>p.onde?(typeof p.onde==='function'?p.onde(a):p.onde):info(p,a).x||'';
 
 /* o que responde à preocupação */
@@ -121,20 +121,23 @@ function diagnostico(r,a){const todas=r.days.flatMap(d=>['manha','tarde'].map(k=
 function vitrine(r,a){const d0=melhorDia(r,a),us=new Set(paradas(d0).map(x=>foto(info(x.p,a)))),alt=['f/igreja-dourada','f/caracol2','f/catedral-flores','f/noite-centro','f/lago-pedalinhos','f/rua-torta','v/luterana'];
  return r.days.filter(d=>d!==d0).map(d=>{const t=paradas(d).filter(x=>!livre(x.p)&&!x.p.almoco);let g=(t.map(x=>info(x.p,a)).sort((x,y)=>(y.real||0)-(x.real||0)).map(foto).find(f=>!us.has(f)))||alt.find(z=>!us.has(z))||'f/igreja-dourada';us.add(g);return{l:'Dia '+(d.i+1),f:g}})}
 
-/* desconto nos ingressos: soma o que está no roteiro; se for pouco, usa a média informada em CFG */
-function economia(r,media){const ps=[...new Set(r.days.flatMap(d=>['manha','tarde'].map(k=>d.items[k])))].filter(p=>p&&p.cupom&&!r.booked.has(p.n)),soma=Math.floor(ps.reduce((t,p)=>t+p.cost-p.cupom,0)/5)*5;
- return{soma,no:soma>=40,media,valor:soma>=40?soma:media,
-  itens:[...ps,...r.comCupom.filter(p=>!ps.includes(p)&&!r.booked.has(p.n))].slice(0,3)}}
+/* o que os cupons tiram da conta do grupo inteiro, com os preços medidos (PRECO). Soma o que já está no roteiro; se for pouco, soma as três atrações
+   sugeridas na tela. Abaixo do preço do guia, a promessa não aparece (ok: false) */
+function economia(r){const g=r.ppl,soma=l=>Math.floor(l.reduce((t,p)=>t+poupado(p),0)*g/5)*5,maior=l=>l.slice().sort((x,y)=>poupado(y)-poupado(x)),
+  ps=maior([...new Set(r.days.flatMap(d=>['manha','tarde'].map(k=>d.items[k])))].filter(p=>p&&poupado(p)>0&&!r.booked.has(p.n))),no=soma(ps)>=40,
+  itens=no?ps.slice(0,3):maior(r.comCupom.filter(p=>!r.booked.has(p.n)).slice(0,3)),valor=soma(no?ps:itens),q=itens.length,quem=g>1?' pra '+g+' pessoas':'';
+ return{no,itens,mais:no?ps.length-q:0,valor,ok:valor>=40,quem,onde:no?'nos passeios do seu roteiro':'usando '+q+' cupons',titulo:'Economize cerca de R$ '+valor+quem,
+  texto:(no?'É o desconto dos passeios que já estão no seu roteiro.':'É o desconto somado destas '+q+' atrações, com os cupons do guia.')+' Só isso já paga o guia.'}}
 
 /* preço dividido pelos dias da viagem, ao lado do que os cupons economizam */
 const porDia=(v,n)=>Math.floor(v/n)+1;
-const cada=(v,n,eco)=>n>1?'Menos de R$ '+porDia(v,n)+' por dia pra economizar cerca de R$ '+eco+' por pessoa':'Pra economizar cerca de R$ '+eco+' por pessoa';
+const cada=(v,n,E)=>{const e=E.ok?'pra economizar cerca de R$ '+E.valor+' '+E.onde:'';return n>1?'Menos de R$ '+porDia(v,n)+' por dia '+(e||'de viagem'):e?'P'+e.slice(1):'O dia inteiro resolvido'};
 const periodo=a=>{if(!a.date)return a.month?MONTHS[a.month-1]:'';const i=new Date(a.date.y,a.date.m-1,a.date.d),f=new Date(a.date.y,a.date.m-1,a.date.d+(a.days||1)-1);
  return a.days===1?i.getDate()+' de '+mes(a.date.m):i.getMonth()===f.getMonth()?i.getDate()+' a '+f.getDate()+' de '+mes(a.date.m):i.getDate()+' de '+mes(a.date.m)+' a '+f.getDate()+' de '+mes(f.getMonth()+1)};
 const dias=n=>n+(n>1?' dias':' dia');
 /* tudo que vai no guia; a mesma lista alimenta o último story e a página do plano */
-function pacote(r,a,bonus,media){const n=r.days.length,E=economia(r,media);return [
- ['Cupons em 20 atrações','Cerca de R$ '+E.valor+' a menos por pessoa'+(E.no?', só no seu roteiro.':', visitando 2 ou 3 parques.')],
+function pacote(r,a,bonus){const n=r.days.length,E=economia(r);return [
+ ['Mais de 30 cupons de desconto',E.ok?'Cerca de R$ '+E.valor+' a menos '+E.onde+'.':'Em parques, museus e restaurantes.'],
  [n>1?'Os '+n+' dias, hora a hora':'O dia, hora a hora','Horário, endereço e ordem de cada parada.'],
  ['Onde almoçar e jantar','Restaurantes escolhidos pelo seu gasto e perto dos passeios.'],
  ['Quanto custa cada dia','Você soma tudo antes de sair de casa.'],
@@ -151,7 +154,7 @@ const fundo=(i,est='')=>`<div class="bg"${i.v?` data-v="${i.v}"`:''} style="back
 const provas=(l,a)=>(l||[]).filter(d=>d.texto||d.print).map((d,i)=>({d,i,v:(d.perfil===a.profile?2:0)+(d.economia?1:0)})).sort((x,y)=>y.v-x.v||x.i-y.i).map(x=>x.d);
 const quemFala=l=>l.some(d=>d.parceiro)?'Quem viajou com as dicas de um guia parceiro':'Quem já foi com o guia';
 const fala=d=>`<blockquote class="dep${d.print?' pr':''}">${d.print?`<img src="${mid('f/'+d.print)}.webp" width="${d.w||464}" height="${d.h||400}" alt="${esc(d.texto||'Mensagem de cliente')}">`:`<p>${esc(d.texto)}</p>`}<footer>${d.nome?`<b>${esc(d.nome)}</b>`:''}<span>${d.parceiro?'Cliente de um guia parceiro':'Cliente do guia'}</span>${d.viagem?`<span>${esc(d.viagem)}</span>`:''}</footer></blockquote>`;
-function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
+function telas({a,r,preco:valor,midia,bonus,depoimentos}){mid=midia;
  const pf=perfil(a),n=r.days.length,nome=a.name?esc(a.name):'',o=[],per=periodo(a);
  const vistas=new Set([pf.capa.v?'v/'+pf.capa.v:'f/'+pf.capa.f]);
  // 1. contagem
@@ -175,16 +178,16 @@ function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  const mostra=lq.length>3?[lq[0],lq[Math.floor(lq.length/2)],lq[lq.length-1]]:lq,k=n-1;
  if(mostra.length)o.push({d:6500,cor:pf.bg,h:`<div class="fan f${mostra.length}">${mostra.map((x,i)=>`<div style="--n:${i};background-image:url('${mid(x.f)}.jpg')"><b>${x.l}</b></div>`).join('')}</div><div class="t"><h2 style="--i:5">${n===1?'E o seu dia ainda não acabou':'Este foi só um dos seus '+n+' dias'}</h2><p style="--i:6">${n===1?'O resto já está montado':k===1?'O outro já está montado':'Os outros '+k+' já estão montados'}, com horário, onde comer e quanto custa.</p></div>`});
  // economia
- const E=economia(r,media);
- o.push({d:8000,cor:pf.bg,h:`<div class="tks">${E.itens.map((p,i)=>`<div class="tk" style="--n:${i}"><i style="background-image:url('${mid(foto(info(p,a)))}.jpg')"></i><span><b>${esc(p.n)}</b><s>${brl(p.cost)}</s> <em>${brl(p.cupom)}</em></span></div>`).join('')}</div><div class="t"><h2 style="--i:6">Economize cerca de <span class="ouro">R$ ${E.valor}</span> por pessoa</h2><p style="--i:7">${E.no?'É o desconto dos ingressos que já estão no seu roteiro.':'É o desconto de quem visita 2 ou 3 parques com os cupons do guia.'} Um parque só já pode pagar o guia.</p><small style="--i:7">Preços de adulto vistos em dezembro de 2026. Podem mudar.</small></div>`});
+ const E=economia(r);
+ if(E.ok)o.push({d:8000,cor:pf.bg,h:`<div class="tks">${E.itens.map((p,i)=>`<div class="tk" style="--n:${i}"><i style="background-image:url('${mid(foto(info(p,a)))}.jpg')"></i><span><b>${esc(p.n)}</b><s>${brl(cheio(p))}</s> <em>${brl(comCupom(p))}</em></span></div>`).join('')}</div><div class="t"><h2 style="--i:6">Economize cerca de <span class="ouro">R$ ${E.valor}</span>${E.quem}</h2><p style="--i:7">${E.texto}</p><small style="--i:7">Preços de adulto, por pessoa, vistos em dezembro de 2026. Podem mudar.</small></div>`});
  // prova social: logo depois da promessa de economia e antes do preço
  const dps=provas(depoimentos,a).slice(0,4),PD=5000;
  if(dps.length)o.push({d:PD*dps.length,h:`${fundo({f:'noite-centro'})}<div class="sh esc"></div><div class="t"><h2>${quemFala(dps)}</h2><div class="car" style="--t:${PD}ms">${dps.map((d,i)=>`<div class="${i===dps.length-1?'fica':''}" style="--n:${i}">${fala(d)}</div>`).join('')}</div></div>`});
  // o app: vídeo inteiro num cartão, sem cortar, porque as legendas ficam no alto do quadro
- o.push({d:27000,cor:pf.bg,h:`<div class="apx"><h2>${nome?nome+', é':'É'} isto que chega no seu celular</h2><div class="apv">${fundo({v:'app'})}</div></div>`});
+ o.push({d:27000,cor:pf.bg,h:`<div class="apx"><h2>${nome?nome+', é':'É'} isto que chega no seu celular</h2><div class="apv">${fundo({v:'app-2'})}</div></div>`});
  // oferta
- const pk=pacote(r,a,bonus,media);
- o.push({d:0,fim:1,h:`${fundo({v:'igreja'})}<div class="sh fimsh"></div><div class="ofx"><h2>${nome?nome+', l':'L'}eve ${n>1?'os '+n+' dias prontos':'o dia pronto'}</h2><ul>${pk.map((x,i)=>`<li style="--n:${i}">${esc(x[0])}${i?'':`<em>${esc(x[1])}</em>`}</li>`).join('')}</ul><div class="val"><b>R$ ${valor.toFixed(2).replace('.',',')}</b><span>${cada(valor,n,E.valor)}</span></div><button class="go2" data-st="buy">Quero meu roteiro completo</button><p class="gar">Pagamento único. Garantia de 7 dias</p><button class="lk" data-st="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>Role pra baixo e veja os detalhes</button></div>`});
+ const pk=pacote(r,a,bonus);
+ o.push({d:0,fim:1,h:`${fundo({v:'igreja'})}<div class="sh fimsh"></div><div class="ofx"><h2>${nome?nome+', l':'L'}eve ${n>1?'os '+n+' dias prontos':'o dia pronto'}</h2><ul>${pk.map((x,i)=>`<li style="--n:${i}">${esc(x[0])}${i?'':`<em>${esc(x[1])}</em>`}</li>`).join('')}</ul><div class="val"><b>R$ ${valor.toFixed(2).replace('.',',')}</b><span>${cada(valor,n,E)}</span></div><button class="go2" data-st="buy">Quero meu roteiro completo</button><p class="gar">Pagamento único. Garantia de 7 dias</p><button class="lk" data-st="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>Role pra baixo e veja os detalhes</button></div>`});
  return o}
 
 /* vídeos: baixa inteiro e toca da memória, pra não depender do servidor aceitar trechos (exigência do iPhone) */
@@ -193,7 +196,7 @@ const video=n=>cache[n]||(cache[n]=fetch(mid('v/'+n)+'.mp4').then(r=>{if(!r.ok)t
 function toca(box){const b=box&&box.querySelector('.bg[data-v]');if(!b)return;let v=b.querySelector('video');
  if(v){v.currentTime=0;v.play().catch(()=>{});return}
  v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
- if(['chegada','app'].includes(b.dataset.v))v.loop=false;v.onplaying=()=>v.classList.add('ok');b.append(v);
+ if(['chegada','app-2'].includes(b.dataset.v))v.loop=false;v.onplaying=()=>v.classList.add('ok');b.append(v);
  video(b.dataset.v).then(u=>{if(u&&b.isConnected){v.src=u;v.play().catch(()=>{})}})}
 const para=box=>{const v=box&&box.querySelector('.bg video');if(v)v.pause()};
 const calmo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

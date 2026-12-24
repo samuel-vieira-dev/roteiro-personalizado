@@ -32,7 +32,7 @@ Fotos livres usadas no quiz (pasta quiz/img).
 
 | Arquivo | Origem | Licença | Local real? |
 |---|---|---|---|
-| v/app (vídeo e capa), f/print-custo.webp, f/print-chuva.webp | Telas do nosso app, com uma viagem de exemplo. Mostram a foto do Dreamland: Cesar Cardoso, CC BY 2.0 (crédito visível em `CREDITOS`, no quiz) | Próprio, com foto CC BY 2.0 | sim |
+| v/app-2 (vídeo e capa), f/print2-custo.webp, f/print2-chuva.webp | Telas do nosso app, com uma viagem de exemplo. Mostram a foto do Dreamland: Cesar Cardoso, CC BY 2.0 (crédito visível em `CREDITOS`, no quiz) | Próprio, com foto CC BY 2.0 | sim |
 | v/igreja (vídeo) | https://www.pexels.com/video/33518274/ | Pexels License | sim |
 | v/chegada (vídeo) | https://www.pexels.com/video/33524721/ | Pexels License | sim |
 | v/luterana (vídeo) | https://www.pexels.com/video/33524719/ | Pexels License | sim |
