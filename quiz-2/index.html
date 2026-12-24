@@ -531,7 +531,7 @@ self.RE={casa,objTags,efetivo,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,pl
 const {casa,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=self.RE;
 /* ===== o que falta ligar antes de vender ===== */
 const CFG={
- checkout:'https://pay.cakto.com.br/vdgrksf', // produto na Cakto, R$ 39,90
+ checkout:'https://pay.cakto.com.br/vdgrksf', // na Cakto o produto custa R$ 38,91: com a taxa de R$ 0,99 do comprador, ele paga os R$ 39,90 de `preco`
  vendaNoAr:false,    // false: só a prévia leva ao checkout; no site o botão mostra um aviso. Ligar quando a entrega funcionar
  pedirWhats:true,    // pergunta o WhatsApp antes do resultado; falta ligar a API que envia
  lembrete:false,     // botão "fazer o quiz mais tarde"; ligar junto com o envio
@@ -720,7 +720,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  <div class="price">R$ ${preco}</div><p>${um?'':`Menos de R$ ${St.porDia(CFG.preco,n)} por dia de viagem. `}Pagamento único.</p>
  <p><b>Você pagaria ${um?'R$ '+preco:'menos de R$ '+St.porDia(CFG.preco,n)+' por dia'} pra economizar cerca de R$ ${E.valor} por pessoa${E.no?' só nos ingressos do seu roteiro':' num dia com 2 ou 3 parques'}?</b></p>
  <button class="go" data-buy>Quero meu roteiro completo</button>
- <p class="note" style="margin:10px 0 0;text-align:center">Garantia de 7 dias: se não gostar, devolvemos o valor.<br>No checkout, a Cakto soma R$ 0,99 de taxa de serviço.</p></div>
+ <p class="note" style="margin:10px 0 0;text-align:center">Garantia de 7 dias: se não gostar, devolvemos o valor.</p></div>
  <div class="duv">${fx.map((x,i)=>`<details${i?'':' open'}><summary>${x[1]}</summary><p>${x[2]}</p></details>`).join('')}</div>
  <p class="note" style="margin-top:20px">Preços de 2026 tirados de guias de viagem públicos; confira antes de comprar. Horários são sugestões. Restaurantes são sugestões: confirme horário e reserva. Algumas imagens são ilustrativas.</p>
  <p class="cred">${CREDITOS}</p>

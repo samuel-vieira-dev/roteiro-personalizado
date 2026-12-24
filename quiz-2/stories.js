@@ -115,9 +115,8 @@ function economia(r,media){const ps=[...new Set(r.days.flatMap(d=>['manha','tard
  return{soma,no:soma>=40,media,valor:soma>=40?soma:media,
   itens:[...ps,...r.comCupom.filter(p=>!ps.includes(p)&&!r.booked.has(p.n))].slice(0,3)}}
 
-const TAXA=.99; // taxa de serviço que a Cakto soma no checkout
-/* preço (com a taxa) dividido pelos dias da viagem, ao lado do que os cupons economizam */
-const porDia=(v,n)=>Math.floor((v+TAXA)/n)+1;
+/* preço dividido pelos dias da viagem, ao lado do que os cupons economizam */
+const porDia=(v,n)=>Math.floor(v/n)+1;
 const cada=(v,n,eco)=>n>1?'Menos de R$ '+porDia(v,n)+' por dia pra economizar cerca de R$ '+eco+' por pessoa':'Pra economizar cerca de R$ '+eco+' por pessoa';
 const periodo=a=>{if(!a.date)return a.month?MONTHS[a.month-1]:'';const i=new Date(a.date.y,a.date.m-1,a.date.d),f=new Date(a.date.y,a.date.m-1,a.date.d+(a.days||1)-1);
  return a.days===1?i.getDate()+' de '+mes(a.date.m):i.getMonth()===f.getMonth()?i.getDate()+' a '+f.getDate()+' de '+mes(a.date.m):i.getDate()+' de '+mes(a.date.m)+' a '+f.getDate()+' de '+mes(f.getMonth()+1)};
@@ -171,7 +170,7 @@ function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  if(dp)o.push({d:8000,h:`${fundo({f:'noite-centro'})}<div class="sh esc"></div><div class="t">${fala(dp)}<h2 style="--i:3">${dp.economia?`${esc(dp.nome)} economizou cerca de <span class="ouro">${brl(dp.economia)}</span>`:dp.parceiro?'Quem viajou com as dicas do nosso parceiro':'Quem já foi, recomenda'}</h2></div>`});
  // oferta
  const pk=pacote(r,a,bonus,media);
- o.push({d:0,fim:1,h:`${fundo({v:'igreja'})}<div class="sh fimsh"></div><div class="ofx"><h2>${nome?nome+', l':'L'}eve ${n>1?'os '+n+' dias prontos':'o dia pronto'}</h2><ul>${pk.map((x,i)=>`<li style="--n:${i}">${esc(x[0])}${i?'':`<em>${esc(x[1])}</em>`}</li>`).join('')}</ul><div class="val"><b>R$ ${valor.toFixed(2).replace('.',',')}</b><span>${cada(valor,n,E.valor)}</span></div><button class="go2" data-st="buy">Quero meu roteiro completo</button><p class="gar">Pagamento único + taxa de R$ 0,99. Garantia: 7 dias</p><button class="lk" data-st="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>Role pra baixo e veja os detalhes</button></div>`});
+ o.push({d:0,fim:1,h:`${fundo({v:'igreja'})}<div class="sh fimsh"></div><div class="ofx"><h2>${nome?nome+', l':'L'}eve ${n>1?'os '+n+' dias prontos':'o dia pronto'}</h2><ul>${pk.map((x,i)=>`<li style="--n:${i}">${esc(x[0])}${i?'':`<em>${esc(x[1])}</em>`}</li>`).join('')}</ul><div class="val"><b>R$ ${valor.toFixed(2).replace('.',',')}</b><span>${cada(valor,n,E.valor)}</span></div><button class="go2" data-st="buy">Quero meu roteiro completo</button><p class="gar">Pagamento único. Garantia de 7 dias</p><button class="lk" data-st="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>Role pra baixo e veja os detalhes</button></div>`});
  return o}
 
 /* vídeos: baixa inteiro e toca da memória, pra não depender do servidor aceitar trechos (exigência do iPhone) */
