@@ -677,7 +677,7 @@ function fbText(c,k,v){
  }return ''}
 function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.intro)return '';if(p.k){const t=fbText(c,p.k,S.a[p.k]);return t?`<div class="fb" role="status">✓ ${esc(t)}</div>`:''}}return ''}
 /* quem começa o quiz concorda com o envio pra Meta; "Prefiro não" desliga na hora */
-const fraseMeta=()=>RM.escolha===false?'Combinado: nada desta visita vai pra Meta. Bom quiz!':`Ao continuar, você concorda em dividir dados da visita e seu WhatsApp em código com a Meta (Facebook e Instagram), pra melhorar os anúncios.${CFG.privacidade?` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`:''} <button id="ntnao">Prefiro não</button>`;
+const fraseMeta=()=>RM.escolha===false?'Combinado: nada desta visita vai pra Meta. Bom quiz!':`Ao continuar, você concorda em dividir dados da sua visita de forma criptografada com a Meta.${CFG.privacidade?` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`:''} <button id="ntnao">Prefiro não</button>`;
 function introHTML(c,st){const lt=S.later,[t,d]=CFG.headlines[(+new URLSearchParams(location.search).get('h')||1)-1]||CFG.headlines[0];
  return `<main class="ent"><div class="ev" style="background-image:url('${MID('f/avenida')}.jpg')"></div>
  <div class="ec"><div class="lado"><h1>${esc(t)} ${d.split('|').map(x=>`<span>${esc(x)}</span>`).join(' ')}</h1>
