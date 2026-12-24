@@ -554,6 +554,7 @@ const {casa,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=sel
 /* ===== o que falta ligar antes de vender ===== */
 const CFG={
  checkout:'https://pay.cakto.com.br/vdgrksf', // na Cakto o produto custa R$ 38,91: com a taxa de R$ 0,99 do comprador, ele paga os R$ 39,90 de `preco`
+ app:'https://app.roteiropersonalizado.com', // recebe as respostas no clique de comprar (guardaRespostas)
  vendaNoAr:false,    // false: só a prévia leva ao checkout; no site o botão mostra um aviso. Ligar quando a entrega funcionar
  privacidade:'',     // endereço da política de privacidade; aparece na frase da entrada e em "Privacidade e cookies". Preencher antes de anunciar
  pedirWhats:true,    // pergunta o WhatsApp antes do resultado; falta ligar a API que envia
@@ -575,6 +576,8 @@ const CFG={
  cupomMedia:120};    // economia por pessoa com os cupons, usada quando o roteiro tem poucos ingressos com desconto
 const TESTE=/^(localhost|127\.0\.0\.1)$|^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname); // mostra "ver roteiro inteiro" só na prévia
 const SIMPLES=/[?&]resultado=simples\b/.test(location.search);                  // pula os stories, pra comparar as duas versões
+/* cupom do checkout: chega pelo endereço (?coupon=...) e só é repassado. O código nunca entra aqui: o repositório é público */
+const CUPOM=(new URLSearchParams(location.search).get('coupon')||'').match(/^[a-z0-9_-]{3,40}$/i)?.[0]||'';
 const track=n=>{try{self.clarity&&self.clarity('event',n)}catch(e){}};
 const app=document.getElementById('app');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -716,6 +719,18 @@ function dayHTML(d,locked,r){const sl=['manha','almoco','tarde','noite'].filter(
 function applyOv(r,c){for(const [key,nm] of Object.entries(S.ov||{})){const [i,k]=key.split('-');const d=r.days[+i];const p=c.places.find(x=>x.n===nm);if(d&&p&&!d.full)d.items[k]=p}
  const inPlan=new Set();r.days.forEach(d=>['manha','tarde'].forEach(k=>d.items[k]&&inPlan.add(d.items[k])));r.alts=r.alts.filter(p=>!inPlan.has(p));
  r.total=0;for(const d of r.days){d.cost=dayCost(d,r.ppl,r.booked);r.total+=d.cost}return r}
+/* o app: a primeira tela usa o dia que a página já mostra; as outras são prints do app com uma viagem de exemplo */
+const NAV=[['Início','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['Roteiro','M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'],['Cupons','M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10'],['Comer','M7 4v16M4 4v5a3 3 0 0 0 6 0V4M17 20V4c-3 1-3 6-3 8h3'],['Eu','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5']];
+function celular(r,a,d,ver,quando){const St=Stories,n=r.days.length,q=Math.min(n,4),i0=Math.max(0,Math.min(d.i-1,n-q));
+ return `<div class="cel" aria-hidden="true"><b class="vt">‹ Roteiro</b><div class="ds">${r.days.slice(i0,i0+q).map(x=>`<span${x===d?' class="on"':''}><b>Dia ${x.i+1}</b>${x.dt?x.dt.d+'/'+x.dt.m:''}</span>`).join('')}</div>
+ <strong class="ti">${esc(Object.keys(S.ov||{}).some(k=>k.split('-')[0]===String(d.i))||!d.title?ver[0].p.n:d.title)}</strong>${d.dt?`<span class="qu">${quando[0].toUpperCase()+quando.slice(1)}</span>`:''}
+ <div class="ln0">${ver.map(({k,p,why},x)=>{const i=St.info(p,a),pr=St.preco(p,r.booked.has(p.n));return `<div class="pt"><em>${St.hora(d,k,p,a)}</em><div>${x?'':`<i style="background-image:url('${MID(St.foto(i))}.jpg')"></i>`}<b>${esc(i.t)}</b><span>${esc(why)}</span>${pr?`<u>${esc(pr)}</u>`:''}</div></div>`}).join('')}</div>
+ <div class="nv">${NAV.map(([t,p],x)=>`<span${x===1?' class="on"':''}><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${t}</span>`).join('')}</div></div>`}
+const appHTML=(r,a,d,ver,quando)=>`<section class="noapp"><h2 class="dh">Seu roteiro vira um app no celular</h2>
+ <div class="tels" tabindex="0" role="group" aria-label="Telas do app"><figure>${celular(r,a,d,ver,quando)}<figcaption>Hora a hora, do café ao jantar.</figcaption></figure>
+ ${[['custo','Quanto custa a viagem, já somado.','Tela do app com a lista dos dias e o total da viagem'],['chuva','Choveu? Troque por um passeio coberto.','Tela do app com passeios cobertos pra trocar']].map(([f,t,alt])=>`<figure><img class="cel" src="${MID('f/print-'+f)}.webp" width="780" height="1520" loading="lazy" alt="${alt}"><figcaption>${t}</figcaption></figure>`).join('')}</div>
+ <p class="note">Telas do app com uma viagem de exemplo.</p>
+ <div class="receb"><h3>Como você recebe</h3><ol><li>Você paga por Pix ou cartão.</li><li>O link do app chega no e-mail da compra.</li><li>Você entra com o e-mail e o celular que usou na compra. Seu roteiro já está lá.</li></ol><p>Abre no navegador do celular. Não precisa baixar nada na loja.</p></div></section>`;
 function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=Stories,pf=St.perfil(a);
  const D=St.diagnostico(r,a),A=St.abertas(r,a),ver=St.comMotivo(A.ver,a,r.booked),preco=CFG.preco.toFixed(2).replace('.',',');
  const dia=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],d=A.d,per=St.periodo(a);
@@ -729,6 +744,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
   ['logistica','Vou perder tempo indo e voltando?','O roteiro junta as paradas por cidade sempre que dá.'],
   ['data','E se eu mudar a data?','Você refaz o roteiro com as novas datas, sem pagar de novo.']]
   .filter(x=>x[0]!=='frustrar'||a.profile!=='solo').sort((x,y)=>(y[0]===a.fear)-(x[0]===a.fear));
+ fx.unshift(['recebo','Como eu recebo?','Assim que o pagamento é aprovado, o link do app chega no e-mail da compra. Você abre no celular, entra com o e-mail e o celular da compra e vê o roteiro inteiro. Não precisa baixar nada na loja nem criar senha.']);
  return `<div class="screen"><h2>${a.name?esc(a.name)+', '+pf.res.charAt(0).toLowerCase()+pf.res.slice(1):pf.res} de ${St.dias(n)} está pronto</h2>
  <div class="chips">${[per,a.objective&&a.objective.split(':')[0],'Ritmo '+({1:'tranquilo',2:'equilibrado',3:'intenso'})[a.pace||2]].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
  <div class="risco"><h3>${esc(D.risco)}</h3><p>${esc(D.x)}</p><div class="nums"><div><b>${D.gratis}</b><span>${D.gratis===1?'parada grátis':'paradas grátis'}</span></div><div><b>${r.total?brl(r.total):'—'}</b><span>${r.total?'em ingressos, '+(r.ppl>1?'pra '+r.ppl+' pessoas':'no total'):'sem ingresso com preço definido'}</span></div><div><b>${r.planB.length}</b><span>opções cobertas se chover</span></div></div></div>
@@ -741,6 +757,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  ${n>1?`<div class="outros">${St.vitrine(r,a).map(x=>`<div style="background-image:url('${MID(x.f)}.jpg')"><b>${x.l}</b></div>`).join('')}</div>`:''}
  <div class="eco"><h3>Economize cerca de R$ ${E.valor} por pessoa</h3><p>${E.no?'É o desconto dos ingressos que já estão no seu roteiro.':'É o desconto de quem visita 2 ou 3 parques com os cupons do guia.'} Um parque só já pode pagar o guia.</p>${E.itens.map(p=>`<div class="ln"><span>${esc(p.n)}</span><span><s>${brl(p.cost)}</s> <b>${brl(p.cupom)}</b></span></div>`).join('')}<p class="note">Preços de adulto vistos em dezembro de 2026. Podem mudar conforme a data.</p></div>
  ${(l=>l.length?`<h2 class="dh">${l.some(d=>d.parceiro)?'Quem viajou com as dicas do '+esc(l.find(d=>d.parceiro).parceiro)+', nosso parceiro':'Quem já foi com o guia'}</h2><div class="deps">${l.slice(0,3).map(St.fala).join('')}</div>`:'')(St.provas(CFG.depoimentos,a))}
+ ${appHTML(r,a,d,ver,quando)}
  <div class="offer"><h2>${um?'Leve o dia inteiro pronto':'Leve os '+n+' dias prontos'}</h2><ul>
  ${St.pacote(r,a,BONUS[a.profile]||'',CFG.cupomMedia).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('')}</ul>
  <div class="price">R$ ${preco}</div><p>${um?'':`Menos de R$ ${St.porDia(CFG.preco,n)} por dia de viagem. `}Pagamento único.</p>
@@ -760,8 +777,15 @@ function next(){S.step++;render();scrollTo(0,0)}
 /* origem do anúncio, eventos da Meta e link do checkout ficam em meta.js (RM) */
 const RM=self.RM||{evento(){},lead(){},oferta(){},recomeca(){},responde(){},checkout:u=>u,escolha:false}; // se um bloqueador barrar o meta.js, o quiz segue
 let saindo=false;addEventListener('pageshow',()=>{saindo=false});
-function buy(){track('clicou_comprar');if(CFG.checkout&&(CFG.vendaNoAr||TESTE)){if(saindo)return;saindo=true;
-  const u=RM.checkout(CFG.checkout);RM.evento('ClickCheckout');setTimeout(()=>{location.href=u},RM.ativo?250:0);return} // a pausa dá tempo do pixel enviar
+const sorteia=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16)); // iPhone antigo não tem randomUUID
+/* guarda as respostas no app e vai pro checkout com um código sorteado, que a Cakto devolve no aviso de compra. Nome, WhatsApp e e-mail não vão.
+   Corpo em texto simples, sem Content-Type: assim o navegador não faz uma consulta a mais antes de enviar */
+async function guardaRespostas(codigo){const {name,phone,email,...respostas}=S.a;
+ const envio=fetch(CFG.app+'/api/respostas',{method:'POST',keepalive:true,body:JSON.stringify({codigo,respostas,trocas:S.ov||{}})}).catch(()=>{});
+ await Promise.race([envio,new Promise(r=>setTimeout(r,1500))])} // se o app demorar, a venda segue
+async function buy(){track('clicou_comprar');if(CFG.checkout&&(CFG.vendaNoAr||TESTE)){if(saindo)return;saindo=true;
+  const u=new URL(RM.checkout(CFG.checkout)),codigo=sorteia();u.searchParams.set('callback',codigo);if(CUPOM)u.searchParams.set('coupon',CUPOM);RM.evento('ClickCheckout');
+  await Promise.all([guardaRespostas(codigo),new Promise(r=>setTimeout(r,RM.ativo?250:0))]);location.href=u.href;return} // a pausa dá tempo do pixel enviar
  $m.hidden=false;document.getElementById('mclose').focus()}
 /* aviso de cookies */
 const $ck=document.getElementById('ck'),aviso=v=>{$ck.hidden=!v;document.body.style.paddingBottom=v?$ck.offsetHeight+'px':''}; // reserva o espaço, pra não cobrir o Continuar

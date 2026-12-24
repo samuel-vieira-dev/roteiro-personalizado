@@ -168,6 +168,8 @@ function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  // prova social: logo depois da promessa de economia e antes do preço
  const dp=provas(depoimentos,a)[0];
  if(dp)o.push({d:8000,h:`${fundo({f:'noite-centro'})}<div class="sh esc"></div><div class="t">${fala(dp)}<h2 style="--i:3">${dp.economia?`${esc(dp.nome)} economizou cerca de <span class="ouro">${brl(dp.economia)}</span>`:dp.parceiro?'Quem viajou com as dicas do nosso parceiro':'Quem já foi, recomenda'}</h2></div>`});
+ // o app: vídeo inteiro num cartão, sem cortar, porque as legendas ficam no alto do quadro
+ o.push({d:27000,cor:pf.bg,h:`<div class="apx"><h2>${nome?nome+', é':'É'} isto que chega no seu celular</h2><div class="apv">${fundo({v:'app'})}</div></div>`});
  // oferta
  const pk=pacote(r,a,bonus,media);
  o.push({d:0,fim:1,h:`${fundo({v:'igreja'})}<div class="sh fimsh"></div><div class="ofx"><h2>${nome?nome+', l':'L'}eve ${n>1?'os '+n+' dias prontos':'o dia pronto'}</h2><ul>${pk.map((x,i)=>`<li style="--n:${i}">${esc(x[0])}${i?'':`<em>${esc(x[1])}</em>`}</li>`).join('')}</ul><div class="val"><b>R$ ${valor.toFixed(2).replace('.',',')}</b><span>${cada(valor,n,E.valor)}</span></div><button class="go2" data-st="buy">Quero meu roteiro completo</button><p class="gar">Pagamento único. Garantia de 7 dias</p><button class="lk" data-st="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>Role pra baixo e veja os detalhes</button></div>`});
@@ -179,7 +181,7 @@ const video=n=>cache[n]||(cache[n]=fetch(mid('v/'+n)+'.mp4').then(r=>{if(!r.ok)t
 function toca(box){const b=box&&box.querySelector('.bg[data-v]');if(!b)return;let v=b.querySelector('video');
  if(v){v.currentTime=0;v.play().catch(()=>{});return}
  v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
- if(b.dataset.v==='chegada')v.loop=false;v.onplaying=()=>v.classList.add('ok');b.append(v);
+ if(['chegada','app'].includes(b.dataset.v))v.loop=false;v.onplaying=()=>v.classList.add('ok');b.append(v);
  video(b.dataset.v).then(u=>{if(u&&b.isConnected){v.src=u;v.play().catch(()=>{})}})}
 const para=box=>{const v=box&&box.querySelector('.bg video');if(v)v.pause()};
 const calmo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

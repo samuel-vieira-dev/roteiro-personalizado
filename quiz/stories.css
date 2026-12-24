@@ -213,3 +213,41 @@
 .st-room .ofx .lk{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .st-room .lk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .dep footer span{display:block}
+
+/* o app nos stories: título em cima e o vídeo inteiro embaixo */
+.st-room .apx{position:absolute;inset:72px 0 0;padding:0 7cqw 2.5cqh;display:flex;flex-direction:column;gap:12px}
+.st-room .apx h2{font-weight:800;font-size:clamp(23px,7cqw,32px);line-height:1.12;letter-spacing:-.02em;text-align:center}
+.st-room .on .apx h2{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.st-room .apv{flex:1;min-height:0;container-type:size;display:grid;place-items:start center}
+.st-room .apv .bg{position:relative;inset:auto;width:min(100cqw,56.25cqh);aspect-ratio:9/16;border-radius:20px;overflow:hidden;transform:none;animation:none;box-shadow:0 18px 40px -18px #000c}
+
+.st-room .apv .bg video{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)} /* a capa não aparece na borda */
+
+/* o app na página do plano */
+.noapp h2{text-wrap:balance}
+.tels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scroll-padding:16px;-webkit-overflow-scrolling:touch}
+.tels:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.tels figure{flex:none;width:236px;margin:0;scroll-snap-align:start}
+.tels figcaption{margin-top:10px;font-weight:600;font-size:15px;line-height:1.35;text-align:center}
+.cel{display:block;position:relative;width:100%;height:auto;aspect-ratio:780/1520;border:5px solid var(--ink);border-radius:26px;background:var(--bg);overflow:hidden;box-sizing:border-box}
+div.cel{padding:16px 10px 0;font-size:11px;line-height:1.35}
+.cel .vt{color:var(--c);font-size:12px}
+.cel .ds{display:flex;gap:5px;margin:8px 0 9px}.cel .ds span{flex:0 1 52px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 2px;text-align:center;font-size:10px;color:var(--mute)}
+.cel .ds b{display:block;font-size:11px;color:var(--ink)}.cel .ds .on,.cel .ds .on b{background:var(--r);color:#fff}
+.cel .ti{display:block;font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.01em}.cel .qu{color:var(--mute)}
+.cel .ln0{margin-top:10px}.cel .pt{display:grid;grid-template-columns:34px 1fr;gap:12px;position:relative;padding-bottom:9px}
+.cel .pt em{font-style:normal;font-weight:700;padding-top:2px}
+.cel .pt::before{content:"";position:absolute;left:39px;top:12px;bottom:-6px;width:1.5px;background:var(--line)}
+.cel .pt::after{content:"";position:absolute;left:35.500px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--r)}
+.cel .pt>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 8px;overflow:hidden}
+.cel .pt i{display:block;height:66px;margin:-7px -8px 6px;background-size:cover;background-position:center}
+.cel .pt b{display:block;font-size:12px;line-height:1.25}.cel .pt span{display:block;color:var(--c);font-weight:600;font-size:10.5px;margin-top:2px}
+.cel .pt u{display:inline-block;text-decoration:none;background:#F4EEE9;color:var(--mute);font-weight:600;font-size:10px;border-radius:5px;padding:1px 6px;margin-top:4px}
+.cel .nv{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#fff;border-top:1px solid var(--line);padding:4px 4px 6px;font-size:9px;font-weight:600;color:var(--mute);text-align:center}
+.cel .nv span{border-radius:8px;padding:3px 0}.cel .nv .on{background:var(--rsoft);color:var(--r)}
+.cel .nv svg{display:block;width:15px;height:15px;margin:0 auto 1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.noapp .note{text-align:center;margin:0 0 14px}
+.receb{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}.receb p{margin:12px 0 0;color:var(--mute);font-size:15px}
+.receb ol{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;gap:10px}
+.receb li{counter-increment:r;position:relative;padding:2px 0 2px 40px;line-height:1.4}
+.receb li::before{content:counter(r);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;background:var(--c);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}

@@ -19,6 +19,8 @@ Hospedagem: Cloudflare Pages, sem etapa de build (diretório de saída: raiz do 
 Tudo fica no objeto `CFG`, em `quiz/index.html`:
 
 - `checkout`: link da Cakto (`https://pay.cakto.com.br/...`). O botão acrescenta `src`, `sck`, UTMs e `fbclid`, sem nome nem WhatsApp (veja "Eventos da Meta"). Vazio, o botão de compra só abre um aviso.
+- `app`: endereço do app. No clique de comprar, as respostas (sem nome, WhatsApp nem e-mail) vão pra `/api/respostas` com um código sorteado, e o mesmo código segue no link da Cakto em `callback`. Se o app demorar mais de 1,5 s ou recusar, a compra segue. Mudou o nome ou o valor de uma resposta? O app precisa mudar junto.
+- Cupom do checkout: chega pelo link (`/quiz/?coupon=CODIGO`) e é só repassado. Use sempre `/quiz/`, porque a raiz do site não leva os parâmetros adiante. Nunca escreva um código de verdade neste repositório, que é público.
 - `vendaNoAr`: `false` deixa o checkout ligado só na prévia e no computador; no site, o botão abre o aviso. Mudar para `true` quando a entrega do roteiro funcionar.
 - `pedirWhats`: pergunta o WhatsApp antes do resultado. Está ligado, mas o número fica só no navegador até a API existir.
 - `privacidade`: endereço da política de privacidade, mostrado na frase da primeira tela e em "Privacidade e cookies". Vazio, os dois saem sem o link.
@@ -56,6 +58,6 @@ Testes: `node --test testes/*.test.mjs`
 
 ## Comparar versões
 
-`/quiz/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `roteiro_pronto`, `story_1` até `story_9_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
+`/quiz/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `roteiro_pronto`, `story_1` até `story_N_oferta` (N muda com o roteiro; a tela do app é sempre a penúltima), `pulou_stories`, `abriu_plano` e `clicou_comprar`.
 
-Nome e respostas ficam só no navegador da pessoa (localStorage). O botão "Ver roteiro inteiro" só aparece no computador local e nas prévias do Cloudflare. O roteiro é calculado no navegador, então alguém com conhecimento técnico ainda consegue ver os outros dias.
+Nome e respostas ficam no navegador da pessoa (localStorage). No clique de comprar, as respostas vão pro app, sem nome nem WhatsApp. O botão "Ver roteiro inteiro" só aparece no computador local e nas prévias do Cloudflare. O roteiro é calculado no navegador, então alguém com conhecimento técnico ainda consegue ver os outros dias.
