@@ -24,7 +24,7 @@ const P={
  'Dreamland Museu de Cera':{f:'dreamland',real:1,t:'Tirar foto com os famosos no Dreamland',x:'Museu de cera, coberto'},
  'Fábricas de chocolate e lojas de malha':{v:'fondue-chocolate',t:'Provar chocolate artesanal',x:'Fábricas com degustação e lojas de malha'},
  'Café colonial':{f:'cafe-colonial',real:1,t:'Sentar pra um café colonial',x:'Mesa farta no fim da tarde'},
- 'Natal Luz':{f:'natal-luz',real:1,t:'Ver as luzes do Natal Luz',x:'Decoração e espetáculos da temporada'},
+ 'Natal Luz':{f:'natal-luz',real:1,t:'Entrar no clima do Natal Luz',x:'Decoração e espetáculos da temporada'},
  'Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça':{f:'vinhedo',real:1,t:'Passar o dia no Vale dos Vinhedos',x:'Vinícolas e Maria Fumaça, em Bento Gonçalves'},
  'Alpen Park, em Canela':{v:'aventura',t:'Sentir o frio na barriga no Alpen Park',x:'Tirolesa e montanha-russa alpina, em Canela'},
  'Tarde de spa':{v:'spa',t:'Desacelerar numa tarde de spa',x:'Vários hotéis vendem day spa'},
@@ -146,7 +146,7 @@ function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  // o dia, parada por parada
  const A=abertas(r,a),pos={manha:0,almoco:1,tarde:2,noite:3};
  comMotivo(A.ver,a,r.booked).forEach(({k,p,why})=>{const i=info(p,a),pr=preco(p,r.booked.has(p.n)),lg=lugar(p,a);
-  o.push({d:6500,sol:pos[k],h:`${fundo(i,'--dx:'+(pos[k]-1.5)+'%')}<div class="sh p${pos[k]}"></div><div class="t"><div class="qd"><span class="hr">${hora(A.d,k,p,a)}</span><span class="di">Dia ${A.d.i+1}</span></div><h2 style="--i:1">${esc(i.t)}</h2>${lg?`<p class="lg" style="--i:2">${PINO}<span>${esc(lg)}</span></p>`:''}${pr?`<p class="pr" style="--i:2"><b>${esc(pr)}</b></p>`:''}<p class="why" style="--i:3">${CORACAO}<span>${esc(why)}</span></p></div>`})});
+  o.push({d:6500,sol:pos[k],h:`${fundo(i,'--dx:'+(pos[k]-1.5)+'%')}<div class="sh p${pos[k]}"></div><div class="t"><div class="qd"><span class="di">Prévia do seu ${n>1?(A.d.i+1)+'º dia':'dia'}</span><span class="hr">${hora(A.d,k,p,a)}</span></div><h2 style="--i:1">${esc(i.t)}</h2>${lg?`<p class="lg" style="--i:2">${PINO}<span>${esc(lg)}</span></p>`:''}${pr?`<p class="pr" style="--i:2"><b>${esc(pr)}</b></p>`:''}<p class="why" style="--i:3">${CORACAO}<span>${esc(why)}</span></p></div>`})});
  // o que falta
  const falta=[...A.resto.map(({k,p})=>({l:{almoco:'Almoço',tarde:'Tarde',noite:'Noite'}[k]||NOME[k],p})),...r.days.filter(d=>d!==A.d).map(d=>{const t=paradas(d);const m=t.find(x=>!livre(x.p)&&!x.p.almoco&&info(x.p,a).real)||t.find(x=>!livre(x.p)&&!x.p.almoco)||t[0];return{l:'Dia '+(d.i+1),p:m&&m.p}})];
  const usadas=new Set(A.ver.map(x=>foto(info(x.p,a)))),alt=['f/igreja-dourada','f/caracol2','f/catedral-flores','f/noite-centro','f/lago-pedalinhos','f/rua-torta','v/luterana','f/igreja-neblina'],lq=[];
