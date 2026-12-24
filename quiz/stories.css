@@ -205,7 +205,16 @@
 .dep{margin:0;background:var(--paper);color:var(--ink);border-radius:20px;padding:20px 20px 16px;text-align:left}
 .dep p{margin:0;font-weight:600;font-size:17px;line-height:1.45;white-space:pre-line}
 .dep footer{margin-top:12px;font-size:14px;line-height:1.35}.dep footer b{display:block;font-weight:700}
-.dh{margin:26px 0 12px}.deps{display:grid;gap:10px}.deps .dep{border:1px solid #eadfd6;background:#fff}
+.dh{margin:26px 0 12px}.deps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}.deps::-webkit-scrollbar{display:none}
+.deps .dep{flex:0 0 88%;box-sizing:border-box;scroll-snap-align:center;border:1px solid #eadfd6;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.dep img{display:block;width:100%;border-radius:12px}
+.dots{display:flex;justify-content:center;gap:7px;margin:12px 0 4px}.dots i{width:7px;height:7px;border-radius:9px;background:#d9cbbf;transition:width .25s,background .25s}.dots i.on{width:20px;background:var(--c)}
+.st-room .car{display:grid;align-items:center;margin-top:18px}.st-room .car>div{grid-area:1/1;opacity:0}
+.st-room .on .car>div{animation:dep var(--t) calc(var(--n)*var(--t)) both}.st-room .on .car>.fica{animation-name:depf}
+.st-room .paused .car>div{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.st-room .car>div:first-child{opacity:1}} /* sem animação, mostra o primeiro */
+@keyframes dep{0%{opacity:0;transform:translateX(38px)}10%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-38px)}}
+@keyframes depf{0%{opacity:0;transform:translateX(38px)}10%,100%{opacity:1;transform:none}}
 .st-room .dep{margin-bottom:22px}.st-room .dep p{font-size:clamp(17px,5cqw,21px)}.st-room .dep footer span{opacity:.75}
 
 /* espiadinha do plano embaixo da última tela */
