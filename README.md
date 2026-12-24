@@ -5,7 +5,10 @@ Quiz de Gramado e Canela que monta um roteiro dia a dia, revela o plano em forma
 - `quiz-2/`: versão nova, com resultado em stories. `quiz/`: versão anterior, mantida pra comparação (ainda usa fotos provisórias do Guia do Pobre).
 - `quiz-2/index.html`: perguntas, regras do roteiro (bloco `core`) e página do plano.
 - `quiz-2/stories.js` e `quiz-2/stories.css`: as telas cheias do resultado, montadas com as respostas.
-- `quiz-2/img/`: fotos livres. As da pasta `st` exigem crédito visível (veja `CREDITOS-FOTOS.md`).
+- `quiz-2/img/`: fotos das perguntas. `quiz-2/midia/v` e `quiz-2/midia/f`: vídeos e fotos dos stories. Algumas exigem crédito visível (veja `CREDITOS-FOTOS.md`).
+- Pra trocar a imagem de uma parada, mude a lista `im` no objeto `P`, em `stories.js` (`v/` é vídeo, `f/` é foto). A primeira que ainda não apareceu nos stories é usada; `casal`, `natal` e `compras` têm prioridade nesses casos. Pratos do almoço ficam em `PRATO`, e os sem carne em `VEG`. `real:1` marca imagem do próprio lugar, que tem preferência nas telas; o aviso de imagens ilustrativas fica só no fim da página do plano.
+- Almoços ficam na lista `lunch` e jantares na lista `nights`, em `index.html`. `cupom` é o preço com desconto de cada atração.
+- `CFG.cupomMedia`: economia por pessoa mostrada quando o roteiro tem poucos ingressos com desconto.
 - `index.html`: manda quem entra na raiz para `/quiz/`.
 - `_headers` e `robots.txt`: pedem para buscadores não indexarem enquanto o site está em teste.
 
@@ -15,10 +18,16 @@ Hospedagem: Cloudflare Pages, sem etapa de build (diretório de saída: raiz do 
 
 Tudo fica no objeto `CFG`, em `quiz-2/index.html`:
 
-- `checkout`: link do checkout. Vazio, o botão de compra só abre um aviso.
+- `checkout`: link da Cakto (`https://pay.cakto.com.br/...`). O botão acrescenta nome, WhatsApp, `src`, `sck`, UTMs e `fbclid`. Vazio, o botão de compra só abre um aviso.
+- `vendaNoAr`: `false` deixa o checkout ligado só na prévia e no computador; no site, o botão abre o aviso. Mudar para `true` quando a entrega do roteiro funcionar.
 - `pedirWhats`: pergunta o WhatsApp antes do resultado. Está ligado, mas o número fica só no navegador até a API existir.
 - `lembrete`: botão "fazer o quiz mais tarde". Está desligado até existir envio.
 - `preco`: preço mostrado em todas as telas.
+- `headlines`: títulos da entrada. O link normal mostra o primeiro; `?h=2` e `?h=3` mostram os outros, pra testar em anúncios diferentes. A primeira escolha gera o evento `comecou_quiz` no Clarity.
+- `tempo`: segundos do cronômetro do quiz (0 desliga). Começa na primeira escolha, some quando o roteiro começa a ser montado e, se zerar, mostra "Sem pressa" sem travar nada. O tempo real de cada pessoa vai pro Clarity: `quiz_ate_2min`, `quiz_2_a_3min`, `quiz_mais_3min` e a etiqueta `tempo_quiz_seg`.
+- Na última tela dos stories, a página sobe um pouco e volta em looping, mostrando o plano embaixo. Quem arrasta ou rola gera `arrastou_plano` no Clarity; quem toca no link gera `abriu_plano`.
+- `depoimentos`: prova social. Preencha só com mensagem real e autorizada (o formato está no comentário). Aparece no story entre a economia e o preço e na página do plano, logo acima da oferta. O story escolhe quem viajou no mesmo perfil do lead. Lista vazia não mostra nada.
+- `economiaEntrada`: valor e texto do cupom da tela inicial. As telas do resultado usam `cupomMedia` e a soma real do roteiro.
 
 Confira também os preços das atrações, a validade dos cupons (`coupon` e `couponUntil`) e o `robots.txt`.
 
@@ -31,6 +40,6 @@ Confira também os preços das atrações, a validade dos cupons (`coupon` e `co
 
 ## Comparar versões
 
-`/quiz-2/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `story_1` a `story_8_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
+`/quiz-2/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `roteiro_pronto`, `story_1` até `story_9_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
 
 Nome e respostas ficam só no navegador da pessoa (localStorage). O botão "Ver roteiro inteiro" só aparece no computador local e nas prévias do Cloudflare. O roteiro é calculado no navegador, então alguém com conhecimento técnico ainda consegue ver os outros dias.

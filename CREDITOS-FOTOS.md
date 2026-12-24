@@ -26,17 +26,72 @@ Fotos livres usadas no quiz (pasta quiz-2/img).
 | hortensias.jpg | Y K (@yoshi_lo) | https://unsplash.com/photos/a-path-in-the-middle-of-a-forest-with-blue-flowers-on-it-CaIaZP4x4Vg | Unsplash License |
 | kids-restaurante.jpg | cottonbro studio | https://www.pexels.com/photo/a-mother-and-child-having-a-formal-dinner-6969721/ | Pexels License |
 
+## Fotos e vídeos dos stories (pasta quiz-2/midia)
+
+"Local real" quer dizer filmado ou fotografado no próprio lugar. O aviso de que há imagens ilustrativas fica no fim da página do plano.
+
+| Arquivo | Origem | Licença | Local real? |
+|---|---|---|---|
+| v/igreja (vídeo) | https://www.pexels.com/video/33518274/ | Pexels License | sim |
+| v/chegada (vídeo) | https://www.pexels.com/video/33524721/ | Pexels License | sim |
+| v/luterana (vídeo) | https://www.pexels.com/video/33524719/ | Pexels License | sim |
+| v/lago-negro (vídeo) | https://www.pexels.com/video/33524733/ | Pexels License | sim |
+| v/rua-torta (vídeo) | https://www.pexels.com/video/33524720/ | Pexels License | sim |
+| v/fondue (vídeo) | https://www.pexels.com/video/40928212/ | Pexels License | ilustrativo |
+| v/fondue-chocolate (vídeo) | https://www.pexels.com/video/41243746/ | Pexels License | ilustrativo |
+| v/chocolate (vídeo) | https://www.pexels.com/video/39264797/ | Pexels License | ilustrativo |
+| v/prato (vídeo) | https://www.pexels.com/video/6221665/ | Pexels License | ilustrativo |
+| v/prato2 (vídeo) | https://www.pexels.com/video/6216450/ | Pexels License | ilustrativo |
+| v/galeto (vídeo) | https://www.pexels.com/video/34355143/ | Pexels License | ilustrativo |
+| v/vinho (vídeo) | https://www.pexels.com/video/28245283/ | Pexels License | ilustrativo |
+| v/cerveja (vídeo) | https://www.pexels.com/video/5847919/ | Pexels License | ilustrativo |
+| v/aventura (vídeo) | https://www.pexels.com/video/9003599/ | Pexels License | ilustrativo |
+| v/hortensias (vídeo) | https://www.pexels.com/video/38554916/ | Pexels License | ilustrativo |
+| v/spa (vídeo) | https://www.pexels.com/video/6708119/ | Pexels License | ilustrativo |
+| v/velas (vídeo) | https://www.pexels.com/video/41159929/ | Pexels License | ilustrativo |
+| f/almoco-massa.jpg | https://www.pexels.com/photo/10673032/ (recorte) | Pexels License | ilustrativo |
+| f/almoco-risoto.jpg | https://www.pexels.com/photo/2364734/ (recorte) | Pexels License | ilustrativo |
+| f/almoco-buffet.jpg | https://www.pexels.com/photo/36318467/ (recorte) | Pexels License | ilustrativo |
+| f/almoco-grelhado.jpg | https://www.pexels.com/photo/15082406/ (recorte) | Pexels License | ilustrativo |
+| f/bombons.jpg | https://unsplash.com/photos/a-table-topped-with-lots-of-chocolate-candies-yJV8CrhBKx0 (recorte) | Unsplash License | ilustrativo |
+| f/ofuro.jpg | https://unsplash.com/photos/bathtub-on-wooden-deck-by-stream-adsuABJjDWo (recorte) | Unsplash License | ilustrativo |
+| f/malhas.jpg | https://unsplash.com/photos/a-row-of-colorful-sweaters-hangs-on-hangers-xU6GQ_uYdMI (recorte) | Unsplash License | ilustrativo |
+| f/quem-casal.jpg | https://www.pexels.com/photo/33524734/ (recorte) | Pexels License | sim (Lago Negro) |
+| f/quem-familia.jpg | https://www.pexels.com/photo/20008921/ | Pexels License | ilustrativo |
+| f/quem-amigos.jpg | https://www.pexels.com/photo/7363845/ | Pexels License | ilustrativo |
+| f/quem-melhor.jpg | https://www.pexels.com/photo/7330154/ | Pexels License | ilustrativo |
+| f/quem-solo.jpg | https://www.pexels.com/photo/17277283/ | Pexels License | ilustrativo |
+| f/lago-casal.jpg | https://www.pexels.com/photo/33524734/ | Pexels License | sim |
+| f/lago-pedalinhos.jpg | https://www.pexels.com/photo/33524735/ | Pexels License | sim |
+| f/rua-torta.jpg | https://www.pexels.com/photo/33524718/ | Pexels License | sim |
+| f/catedral-sol.jpg | https://www.pexels.com/photo/36426106/ | Pexels License | sim |
+| f/catedral-flores.jpg | https://www.pexels.com/photo/2030436/ | Pexels License | sim |
+| f/caracol.jpg | https://www.pexels.com/photo/23296539/ | Pexels License | sim |
+| f/caracol2.jpg | https://www.pexels.com/photo/9503290/ | Pexels License | sim |
+| f/caracol-drone.jpg | https://www.pexels.com/photo/38486143/ | Pexels License | sim |
+| f/rua-coberta-natal.jpg | https://www.pexels.com/photo/8533617/ | Pexels License | sim |
+| f/igreja-neblina.jpg | https://www.pexels.com/photo/39026926/ | Pexels License | sim |
+| f/vinhedo.jpg | https://www.pexels.com/photo/32362768/ | Pexels License | sim |
+| f/deck.jpg | https://www.pexels.com/photo/33524577/ | Pexels License | ilustrativo |
+| f/igreja-dia.jpg | https://images.unsplash.com/photo-1628682711021 (número da imagem) | Unsplash License | sim |
+| f/igreja-dourada.jpg | https://images.unsplash.com/photo-1668717342337 (número da imagem) | Unsplash License | sim |
+| f/natal-largo.jpg | https://images.unsplash.com/photo-1661790322288 (número da imagem) | Unsplash License | sim |
+| f/noite-centro.jpg | https://images.unsplash.com/photo-1667401765863 (número da imagem) | Unsplash License | sim |
+| f/hortensia.jpg | https://images.unsplash.com/photo-1673616052826 (número da imagem) | Unsplash License | sim |
+| f/avenida.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_%C3%B4nibustur%C3%ADstico_Gramado_RS_%2827030946738%29.jpg | Domínio público; o autor pede o crédito "Renato Soares - MTUR" | sim |
+| f/snowland-ursos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_SnowLand_Gramado_RS_%2840193258034%29.jpg | Domínio público (Renato Soares/MTur) | sim |
+| f/bondinhos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Bondinho_Cascata_Caracol_Canela_RS_%2827014122518%29.jpg | Domínio público (Renato Soares/MTur) | sim |
+| f/cafe-colonial.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Caf%C3%A9_Colonial_Canela_RS_%2839074607090%29.jpg | Domínio público (Renato Soares/MTur) | sim |
+
 ## Fotos com crédito obrigatório
 
-Estas vêm do Wikimedia Commons. O crédito precisa continuar visível no site (hoje, no fim da página do plano). As fotos BY-SA foram redimensionadas e tiveram a cor ajustada; a versão editada segue a mesma licença.
+Vêm do Wikimedia Commons. O crédito precisa continuar visível no site (hoje, no fim da página do plano). Foram cortadas e redimensionadas; a versão editada da BY-SA segue a mesma licença.
 
 | Arquivo | Autor | Página | Licença |
 |---|---|---|---|
-| st/igreja.jpg, abertura.jpg | Yeuxpapilon | https://commons.wikimedia.org/wiki/File:Igreja_S%C3%A3o_Pedro_de_Gramado.jpg | CC BY-SA 4.0 |
-| st/lago.jpg | Emillie Pinheiro Barros | https://commons.wikimedia.org/wiki/File:Pedalinho_no_Lago_Negro_-_Gramado.JPG | CC BY-SA 3.0 |
-| st/hortensias.jpg | Stella Segatti | https://commons.wikimedia.org/wiki/File:FESTIVAL_DE_HORTENSIAS_EM_GRAMADO_-RS.jpg | CC BY-SA 4.0 |
-| st/rua-coberta.jpg | Larissa Fraga | https://commons.wikimedia.org/wiki/File:Rua_Coberta_-_Gramado_-_panoramio_%281%29.jpg | CC BY 3.0 |
-| st/centro.jpg | Larissa Fraga | https://commons.wikimedia.org/wiki/File:Gramado_-_Centro_-_panoramio.jpg | CC BY 3.0 |
-| st/catedral.jpg | Rosanetur | https://commons.wikimedia.org/wiki/File:Catedral_de_Pedra%2C_Canela_RS.jpg | CC BY 2.0 |
-| st/catedral-noite.jpg | Leandro Neumann Ciuffo | https://commons.wikimedia.org/wiki/File:Catedral_de_Pedra_%284654785790%29.jpg | CC BY 2.0 |
-| st/caracol.jpg | Tiago Fioreze | https://commons.wikimedia.org/wiki/File:Caracol_falls_%282_April_2008%29.jpg | CC BY-SA 3.0 |
+| f/mini-mundo-praca.jpg | Cesar Cardoso | https://commons.wikimedia.org/wiki/File:Mini_Mundo%2C_Gramado_%286051067057%29.jpg | CC BY 2.0 |
+| f/dreamland.jpg | Cesar Cardoso | https://commons.wikimedia.org/wiki/File:Dreamland_Museu_de_Cera%2C_Gramado_%286051588348%29.jpg | CC BY 2.0 |
+| f/florybal.jpg | Eugenio Hansen, OFS | https://commons.wikimedia.org/wiki/File:Parque_Terra_M%C3%A1gica_Florybal%2C_Canela%2C_Brasil_1.JPG | CC BY-SA 4.0 |
+| f/natal-luz.jpg | Larissa Fraga | https://commons.wikimedia.org/wiki/File:Natal_Luz_-_Gramado_-_Show_de_acendimento_-_panoramio_%288%29.jpg | CC BY 3.0 |
+
+As fotos antigas da pasta `quiz-2/img/st` não são mais usadas pelo quiz. Se voltarem, precisam do crédito que está no histórico deste arquivo.
