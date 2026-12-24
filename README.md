@@ -18,7 +18,7 @@ Hospedagem: Cloudflare Pages, sem etapa de build (diretório de saída: raiz do 
 
 Tudo fica no objeto `CFG`, em `quiz-2/index.html`:
 
-- `checkout`: link do checkout. Vazio, o botão de compra só abre um aviso.
+- `checkout`: link da Cakto (`https://pay.cakto.com.br/...`). O botão acrescenta nome, WhatsApp, `src`, `sck`, UTMs e `fbclid`. Vazio, o botão de compra só abre um aviso.
 - `pedirWhats`: pergunta o WhatsApp antes do resultado. Está ligado, mas o número fica só no navegador até a API existir.
 - `lembrete`: botão "fazer o quiz mais tarde". Está desligado até existir envio.
 - `preco`: preço mostrado em todas as telas.

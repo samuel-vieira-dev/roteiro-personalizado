@@ -729,7 +729,14 @@ function home(){app.innerHTML=`<div class="home"><header><h1>Roteiro Personaliza
 
 /* ---------- eventos ---------- */
 function next(){S.step++;render();scrollTo(0,0)}
-function buy(){track('clicou_comprar');if(CFG.checkout){location.href=CFG.checkout;return}$m.hidden=false;document.getElementById('mclose').focus()}
+/* origem do anúncio: guarda na chegada, porque a pessoa pode recarregar ou voltar sem os parâmetros */
+const ORIGEM=['src','sck','utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'];
+const origem=(()=>{const q=new URLSearchParams(location.search),o={};for(const k of ORIGEM)if(q.get(k))o[k]=q.get(k).slice(0,300);
+ try{if(Object.keys(o).length)localStorage.setItem('re-origem',JSON.stringify(o));else return JSON.parse(localStorage.getItem('re-origem')||'{}')}catch(e){}return o})();
+/* checkout da Cakto: leva nome, WhatsApp e origem, pra pessoa não digitar de novo e a venda sair com o anúncio certo */
+function linkCheckout(base){const u=new URL(base),n=(S.a.name||'').trim(),t=String(S.a.phone||'').replace(/\D/g,'');
+ for(const k in origem)u.searchParams.set(k,origem[k]);if(n)u.searchParams.set('name',n);if(t.length===10||t.length===11)u.searchParams.set('phone',t);return u.href}
+function buy(){track('clicou_comprar');if(CFG.checkout){location.href=linkCheckout(CFG.checkout);return}$m.hidden=false;document.getElementById('mclose').focus()}
 /* a foto escolhida cresce até tomar a tela, mostra a palavra do perfil e revela a próxima pergunta */
 let entrando=false;
 function entra(b){if(entrando)return;if(!S.t0||Date.now()-S.t0>6e5){S.t0=Date.now();S.mediu=0}track('comecou_quiz');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!b.animate){next();return}
