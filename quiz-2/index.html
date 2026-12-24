@@ -542,7 +542,11 @@ const CFG={
  // só depoimento verdadeiro e autorizado; com a lista vazia, nada aparece. Exemplo de formato:
  // {perfil:'familia', nome:'Primeiro nome', viagem:'4 pessoas, 3 dias', texto:'O que a pessoa escreveu', economia:1500}
  // perfil: casal, familia, amigos, melhor ou solo. viagem e economia são opcionais.
- depoimentos:[],
+ // parceiro: de quem a pessoa é cliente, quando não é do nosso guia. Aparece junto do depoimento e no título.
+ depoimentos:[
+  {nome:'L.',parceiro:'Guia do Pobre',texto:'Passando aqui pra agradecer todas as dicas de passeio e os cupons de desconto que fizeram toda a diferença na minha viagem. Deus abençoe 🙏🏻'},
+  {nome:'A.',parceiro:'Guia do Pobre',texto:'Hoje estou indo embora de Gramado, já com um gostinho de “quero mais”. E vou levar no coração o encanto da Serra Gaúcha. E quero agradecer pelas dicas e cupons.'},
+  {nome:'G.',parceiro:'Guia do Pobre',texto:'Voltei ontem de Gramado e já estamos com muitas saudades!!! [...] Conseguimos aproveitar bastante nossa viagem!!!'}],
  cupomMedia:120};    // economia por pessoa com os cupons, usada quando o roteiro tem poucos ingressos com desconto
 const TESTE=/^(localhost|127\.0\.0\.1)$|^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname); // mostra "ver roteiro inteiro" só na prévia
 const SIMPLES=/[?&]resultado=simples\b/.test(location.search);                  // pula os stories, pra comparar as duas versões
@@ -708,7 +712,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  ${S.full&&TESTE?r.days.map(x=>dayHTML(x,false,r)).join(''):''}
  ${n>1?`<div class="outros">${St.vitrine(r,a).map(x=>`<div style="background-image:url('${MID(x.f)}.jpg')"><b>${x.l}</b></div>`).join('')}</div>`:''}
  <div class="eco"><h3>Economize cerca de R$ ${E.valor} por pessoa</h3><p>${E.no?'É o desconto dos ingressos que já estão no seu roteiro.':'É o desconto de quem visita 2 ou 3 parques com os cupons do guia.'} Um parque só já pode pagar o guia.</p>${E.itens.map(p=>`<div class="ln"><span>${esc(p.n)}</span><span><s>${brl(p.cost)}</s> <b>${brl(p.cupom)}</b></span></div>`).join('')}<p class="note">Preços de adulto vistos em dezembro de 2026. Podem mudar conforme a data.</p></div>
- ${(l=>l.length?`<h2 class="dh">Quem já foi com o guia</h2><div class="deps">${l.slice(0,3).map(St.fala).join('')}</div>`:'')(St.provas(CFG.depoimentos,a))}
+ ${(l=>l.length?`<h2 class="dh">${l.some(d=>d.parceiro)?'Quem viajou com as dicas do '+esc(l.find(d=>d.parceiro).parceiro)+', nosso parceiro':'Quem já foi com o guia'}</h2><div class="deps">${l.slice(0,3).map(St.fala).join('')}</div>`:'')(St.provas(CFG.depoimentos,a))}
  <div class="offer"><h2>${um?'Leve o dia inteiro pronto':'Leve os '+n+' dias prontos'}</h2><ul>
  ${St.pacote(r,a,BONUS[a.profile]||'',CFG.cupomMedia).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('')}</ul>
  <div class="price">R$ ${preco}</div><p>${St.cada(CFG.preco,r.ppl)}.</p>
