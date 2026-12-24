@@ -499,6 +499,10 @@ const CFG={
  headlines:[['Gramado sem pagar','preço de|turista'],['Sua Gramado, pronta','em 2|minutos'],['Qual Gramado combina','com|você?']],
  tempo:120,                                   // cronômetro do quiz, em segundos; 0 desliga
  economiaEntrada:[400,'por dia'],              // cupom da tela inicial: "Economize até R$ 400 por dia"
+ // só depoimento verdadeiro e autorizado; com a lista vazia, nada aparece. Exemplo de formato:
+ // {perfil:'familia', nome:'Primeiro nome', viagem:'4 pessoas, 3 dias', texto:'O que a pessoa escreveu', economia:1500}
+ // perfil: casal, familia, amigos, melhor ou solo. viagem e economia são opcionais.
+ depoimentos:[],
  cupomMedia:120};    // economia por pessoa com os cupons, usada quando o roteiro tem poucos ingressos com desconto
 const TESTE=/^(localhost|127\.0\.0\.1)$|^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname); // mostra "ver roteiro inteiro" só na prévia
 const SIMPLES=/[?&]resultado=simples\b/.test(location.search);                  // pula os stories, pra comparar as duas versões
@@ -586,7 +590,7 @@ setInterval(()=>{const e=document.getElementById('tempo');if(e&&S.t0){e.querySel
 /* tempo real de quem termina, pra conferir a promessa de 2 minutos no Clarity */
 function mede(){if(!S.t0||S.mediu)return;const t=Math.round((Date.now()-S.t0)/1000);S.mediu=1;track(t<=120?'quiz_ate_2min':t<=180?'quiz_2_a_3min':'quiz_mais_3min');try{self.clarity&&self.clarity('set','tempo_quiz_seg',String(t))}catch(e){}}
 let fechaTela=null;
-const opStories=c=>({a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,media:CFG.cupomMedia,bonus:BONUS[S.a.profile]||'',midia:MID,track,plano:next,comprar:buy});
+const opStories=c=>({a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,media:CFG.cupomMedia,bonus:BONUS[S.a.profile]||'',depoimentos:CFG.depoimentos,midia:MID,track,plano:next,comprar:buy});
 function opts(st){const v=S.a[st.k];const on=id=>st.multi?(v||[]).includes(id):v===id;
  if(st.photo)return `<div class="pc ${st.photo==='ic'?'ic':''}">${st.o.map(([id,l])=>`<button class="opt" data-v="${esc(JSON.stringify(id))}" aria-pressed="${on(id)}"><img src="${IMG(st.im(id))}" alt="" loading="lazy"><span>${esc(l)}</span></button>`).join('')}</div>`;
  const bars=n=>`<span class="lv" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?` style="background:${LV_COL[n]}"`:''}></i>`).join('')}</span>`;
@@ -661,6 +665,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
  ${S.full&&TESTE?r.days.map(x=>dayHTML(x,false,r)).join(''):''}
  ${n>1?`<div class="outros">${St.vitrine(r,a).map(x=>`<div style="background-image:url('${MID(x.f)}.jpg')"><b>${x.l}</b></div>`).join('')}</div>`:''}
  <div class="eco"><h3>Economize cerca de R$ ${E.valor} por pessoa</h3><p>${E.no?'É o desconto dos ingressos que já estão no seu roteiro.':'É o desconto de quem visita 2 ou 3 parques com os cupons do guia.'} Um parque só já pode pagar o guia.</p>${E.itens.map(p=>`<div class="ln"><span>${esc(p.n)}</span><span><s>${brl(p.cost)}</s> <b>${brl(p.cupom)}</b></span></div>`).join('')}<p class="note">Preços de adulto vistos em dezembro de 2026. Podem mudar conforme a data.</p></div>
+ ${(l=>l.length?`<h2 class="dh">Quem já foi com o guia</h2><div class="deps">${l.slice(0,3).map(St.fala).join('')}</div>`:'')(St.provas(CFG.depoimentos,a))}
  <div class="offer"><h2>${um?'Leve o dia inteiro pronto':'Leve os '+n+' dias prontos'}</h2><ul>
  ${St.pacote(r,a,BONUS[a.profile]||'',CFG.cupomMedia).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('')}</ul>
  <div class="price">R$ ${preco}</div><p>${St.cada(CFG.preco,r.ppl)}.</p>

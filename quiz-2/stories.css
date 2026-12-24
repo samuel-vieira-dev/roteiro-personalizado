@@ -165,8 +165,8 @@
 .st-room .arc[data-p="3"] .sun{left:86%;top:70%;background:#eef2ff;box-shadow:0 0 0 2.6cqw #eef2ff1f,0 0 0 6cqw #eef2ff12}
 
 /* economia */
-.st-room .tks{position:absolute;left:7cqw;right:7cqw;top:15cqh;display:grid;gap:12px}
-.st-room .tk{display:grid;grid-template-columns:28cqw 1fr;background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;height:12.5cqh;min-height:78px;-webkit-mask:radial-gradient(circle 9px at 28cqw 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 28cqw 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 28cqw 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 28cqw 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.st-room .tks{position:absolute;left:7cqw;right:7cqw;top:13cqh;display:grid;gap:12px}
+.st-room .tk{display:grid;grid-template-columns:28cqw 1fr;background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;height:10.5cqh;min-height:62px;-webkit-mask:radial-gradient(circle 9px at 28cqw 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 28cqw 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 28cqw 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 28cqw 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
 .st-room .on .tk{animation:deal2 .7s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.2s + var(--n)*.25s)}
 @keyframes deal2{from{opacity:0;transform:translateX(60cqw)}}
 .st-room .tk i{background-size:cover;background-position:center}
@@ -200,3 +200,10 @@
 .st-room .val span,.st-room .ofx li em{text-wrap:balance}
 .st-room .fan.f3 b{font-size:13px;padding:3px 8px}
 .st-room .fan.f3 div:first-child b{left:6px}.st-room .fan.f3 div:nth-child(2) b{right:6px}
+
+/* depoimentos */
+.dep{margin:0;background:var(--paper);color:var(--ink);border-radius:20px;padding:20px 20px 16px;text-align:left}
+.dep p{margin:0;font-weight:600;font-size:17px;line-height:1.45;white-space:pre-line}
+.dep footer{margin-top:12px;font-size:14px;line-height:1.35}.dep footer b{display:block;font-weight:700}
+.dh{margin:26px 0 12px}.deps{display:grid;gap:10px}.deps .dep{border:1px solid #eadfd6;background:#fff}
+.st-room .dep{margin-bottom:22px}.st-room .dep p{font-size:clamp(17px,5cqw,21px)}.st-room .dep footer span{opacity:.75}
