@@ -10,7 +10,7 @@ Quiz de Gramado e Canela que monta um roteiro dia a dia, revela o plano em forma
 - Almoços ficam na lista `lunch` e jantares na lista `nights`, em `index.html`. `cupom` é o preço com desconto de cada atração.
 - `CFG.cupomMedia`: economia por pessoa mostrada quando o roteiro tem poucos ingressos com desconto.
 - `index.html`: manda quem entra na raiz para `/quiz/`.
-- `_headers` e `robots.txt`: pedem para buscadores não indexarem enquanto o site está em teste.
+- `robots.txt` libera só `/quiz`, pra Meta revisar o anúncio e montar a prévia do link. `_headers` mantém tudo fora dos buscadores (`noindex`).
 
 Hospedagem: Cloudflare Pages, sem etapa de build (diretório de saída: raiz do repositório).
 
@@ -18,9 +18,10 @@ Hospedagem: Cloudflare Pages, sem etapa de build (diretório de saída: raiz do 
 
 Tudo fica no objeto `CFG`, em `quiz/index.html`:
 
-- `checkout`: link da Cakto (`https://pay.cakto.com.br/...`). O botão acrescenta nome, WhatsApp, `src`, `sck`, UTMs e `fbclid`. Vazio, o botão de compra só abre um aviso.
+- `checkout`: link da Cakto (`https://pay.cakto.com.br/...`). O botão acrescenta `src`, `sck`, UTMs e `fbclid`, sem nome nem WhatsApp (veja "Eventos da Meta"). Vazio, o botão de compra só abre um aviso.
 - `vendaNoAr`: `false` deixa o checkout ligado só na prévia e no computador; no site, o botão abre o aviso. Mudar para `true` quando a entrega do roteiro funcionar.
 - `pedirWhats`: pergunta o WhatsApp antes do resultado. Está ligado, mas o número fica só no navegador até a API existir.
+- `privacidade`: endereço da política de privacidade, mostrado no aviso de cookies. Vazio, o aviso sai sem o link.
 - `lembrete`: botão "fazer o quiz mais tarde". Está desligado até existir envio.
 - `preco`: preço mostrado em todas as telas.
 - `headlines`: títulos da entrada. O link normal mostra o primeiro; `?h=2` e `?h=3` mostram os outros, pra testar em anúncios diferentes. A primeira escolha gera o evento `comecou_quiz` no Clarity.
@@ -30,6 +31,20 @@ Tudo fica no objeto `CFG`, em `quiz/index.html`:
 - `economiaEntrada`: valor e texto do cupom da tela inicial. As telas do resultado usam `cupomMedia` e a soma real do roteiro.
 
 Confira também os preços das atrações, a validade dos cupons (`coupon` e `couponUntil`) e o `robots.txt`.
+
+## Eventos da Meta
+
+- `quiz/meta.js`: aviso de cookies, Pixel, origem do anúncio e link do checkout. `functions/api/meta-event.js`: repassa cada evento pra API de Conversões. Os dois canais usam o mesmo `event_id`, e a Meta conta um só.
+- Eventos: `PageView` (uma vez por carregamento), `QuizStart`, `Lead` (ao confirmar o WhatsApp válido), `ViewContent` (quando a oferta aparece) e `ClickCheckout` (só quando a pessoa vai mesmo pra Cakto). `InitiateCheckout` e `Purchase` são da Cakto e o servidor recusa os dois.
+- Sem consentimento nada é enviado, e o link da Cakto leva só `src`, `sck` do anúncio e UTMs. Com consentimento, leva também `fbclid` e `sck` com o código anônimo do visitante.
+- Vale a primeira origem que chegou com parâmetros; as visitas seguintes não trocam.
+- O WhatsApp é convertido em hash no aparelho. O número nunca vai pro servidor, pra URL ou pro log.
+- O envio automático do Pixel (`autoConfig`) fica desligado, porque manda o texto dos botões, que aqui são as respostas da pessoa.
+- Mudou o preço ou a oferta? Troque em `CFG`, em `quiz/meta.js` e em `functions/api/meta-event.js`. O teste acusa se ficarem diferentes.
+
+No Cloudflare Pages, em variáveis: `META_CAPI_TOKEN` (secret) em produção e na prévia, e `META_TEST_EVENT_CODE` só na prévia. Em produção o código de teste é ignorado. Fora do domínio oficial, os eventos só saem com `?meta=teste` no link.
+
+Testes: `node --test testes/*.test.mjs`
 
 ## Como o resultado é montado
 

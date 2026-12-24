@@ -6,6 +6,19 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Roteiro Personalizado: quiz de Gramado e Canela</title>
 <meta name="claude:search" content="Protótipo de funil de venda com quiz para um guia de viagem personalizado de Gramado e Canela. A pessoa escolhe com quem viaja em cartões com foto, responde perguntas sobre datas, orçamento, ritmo e interesses, vê o primeiro dia do roteiro gerado na hora e chega a uma oferta com checkout de exemplo. Visual claro de Natal, em vermelho, verde e dourado, com cara de app de celular.">
+<meta name="description" content="Responda o quiz de 2 minutos e veja seu roteiro de Gramado e Canela, com passeios, restaurantes e horários.">
+<link rel="canonical" href="https://roteiropersonalizado.com/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roteiro Personalizado">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://roteiropersonalizado.com/quiz/">
+<meta property="og:title" content="Seu roteiro de Gramado e Canela, pronto em 2 minutos">
+<meta property="og:description" content="Responda o quiz e veja seu roteiro, com passeios, restaurantes e horários.">
+<meta property="og:image" content="https://roteiropersonalizado.com/quiz/midia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Decoração de Natal iluminada no centro de Gramado">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="image" href="midia/f/avenida.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -155,6 +168,11 @@ input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;pad
 .modal>div{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:520px;width:100%}
 .testbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:6px 10px;margin:10px 0}
 .testbar button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;font-size:13px}
+/* aviso de cookies: some durante os stories e volta na página do plano */
+.ck{position:fixed;inset:auto 0 0;z-index:8;margin:0 auto;max-width:520px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(35,26,26,.18);padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.45}
+.ck p{margin:0 0 9px}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck button{background:var(--card);color:var(--c);border:1.5px solid var(--c);border-radius:12px;min-height:44px;font-weight:700;font-size:15px}
+.st-on .ck{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="stories.css">
@@ -525,7 +543,9 @@ self.RE={casa,objTags,efetivo,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,pl
 }
 </script>
 
+<aside class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Se você aceitar, a Meta (Facebook e Instagram) recebe dados desta visita e um código gerado a partir do seu WhatsApp, pra medirmos nossos anúncios. O quiz funciona igual se você recusar.<span id="ckp"></span></p><div><button id="cknao">Recusar</button><button id="cksim">Aceitar</button></div></aside>
 <script src="stories.js"></script>
+<script src="meta.js"></script>
 <script>
 {
 const {casa,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=self.RE;
@@ -533,6 +553,7 @@ const {casa,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost}=sel
 const CFG={
  checkout:'https://pay.cakto.com.br/vdgrksf', // na Cakto o produto custa R$ 38,91: com a taxa de R$ 0,99 do comprador, ele paga os R$ 39,90 de `preco`
  vendaNoAr:false,    // false: só a prévia leva ao checkout; no site o botão mostra um aviso. Ligar quando a entrega funcionar
+ privacidade:'',     // endereço da política de privacidade; aparece no aviso de cookies. Preencher antes de anunciar
  pedirWhats:true,    // pergunta o WhatsApp antes do resultado; falta ligar a API que envia
  lembrete:false,     // botão "fazer o quiz mais tarde"; ligar junto com o envio
  preco:39.9,
@@ -624,7 +645,7 @@ function render(){
  else if(st.stories){app.innerHTML='';fechaTela&&fechaTela();fechaTela=Stories.abre(opStories(c));save();return}
  else if(st.result)h=result(c);
  else h=`<div class="screen">${fbHTML(c,L)}${st.img?`<figure class="ph"><img src="${IMG(st.img)}" alt=""></figure>`:''}<h2>${esc(st.q)}</h2>${st.sub?`<p class="sub">${esc(st.sub)}</p>`:''}${opts(st)}${st.multi?`<button class="go" id="next" ${(S.a[st.k]||[]).length||st.none?'':'disabled'}>${st.none&&!(S.a[st.k]||[]).length?(st.noneL||'Nada a evitar'):'Continuar'}</button>`:''}</div>`;
- app.innerHTML=st.intro?h:`<div class="wrap">${top}${h}</div>`;
+ app.innerHTML=st.intro?h:`<div class="wrap">${top}${h}<button class="link" id="ckabre">Privacidade e cookies</button></div>`;
  bind(st,L);
  save()}
 
@@ -636,7 +657,7 @@ setInterval(()=>{const e=document.getElementById('tempo');if(e&&S.t0){e.querySel
 /* tempo real de quem termina, pra conferir a promessa de 2 minutos no Clarity */
 function mede(){if(!S.t0||S.mediu)return;const t=Math.round((Date.now()-S.t0)/1000);S.mediu=1;track(t<=120?'quiz_ate_2min':t<=180?'quiz_2_a_3min':'quiz_mais_3min');try{self.clarity&&self.clarity('set','tempo_quiz_seg',String(t))}catch(e){}}
 let fechaTela=null;
-const opStories=c=>({a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,media:CFG.cupomMedia,bonus:BONUS[S.a.profile]||'',depoimentos:CFG.depoimentos,midia:MID,track,plano:next,comprar:buy,
+const opStories=c=>({a:S.a,r:applyOv(plan(S.city,S.a),c),preco:CFG.preco,media:CFG.cupomMedia,bonus:BONUS[S.a.profile]||'',depoimentos:CFG.depoimentos,midia:MID,track:n=>{track(n);if(n.endsWith('_oferta'))RM.oferta()},plano:next,comprar:buy,
  debaixo:()=>`<div class="wrap"><div class="top"><button class="back">‹ Voltar</button><div class="bar"><i style="width:100%"></i></div></div>${result(c)}</div>`});
 /* nomes curtos pra caber três por linha */
 const CURTO={'Parque do Caracol':'Caracol','Bondinhos Aéreos – Parques da Serra':'Bondinhos','Skyglass Canela':'Skyglass','Terra Mágica Florybal':'Florybal','Dreamland Museu de Cera':'Museu de cera','Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça':'Maria Fumaça','Alpen Park, em Canela':'Alpen Park','Tarde de spa':'Spa'};
@@ -731,17 +752,20 @@ function home(){app.innerHTML=`<div class="home"><header><h1>Roteiro Personaliza
 
 /* ---------- eventos ---------- */
 function next(){S.step++;render();scrollTo(0,0)}
-/* origem do anúncio: guarda na chegada, porque a pessoa pode recarregar ou voltar sem os parâmetros */
-const ORIGEM=['src','sck','utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'];
-const origem=(()=>{const q=new URLSearchParams(location.search),o={};for(const k of ORIGEM)if(q.get(k))o[k]=q.get(k).slice(0,300);
- try{if(Object.keys(o).length)localStorage.setItem('re-origem',JSON.stringify(o));else return JSON.parse(localStorage.getItem('re-origem')||'{}')}catch(e){}return o})();
-/* checkout da Cakto: leva nome, WhatsApp e origem, pra pessoa não digitar de novo e a venda sair com o anúncio certo */
-function linkCheckout(base){const u=new URL(base),n=(S.a.name||'').trim(),t=String(S.a.phone||'').replace(/\D/g,'');
- for(const k in origem)u.searchParams.set(k,origem[k]);if(n)u.searchParams.set('name',n);if(t.length===10||t.length===11)u.searchParams.set('phone',t);return u.href}
-function buy(){track('clicou_comprar');if(CFG.checkout&&(CFG.vendaNoAr||TESTE)){location.href=linkCheckout(CFG.checkout);return}$m.hidden=false;document.getElementById('mclose').focus()}
+/* origem do anúncio, eventos da Meta e link do checkout ficam em meta.js (RM) */
+const RM=self.RM||{evento(){},lead(){},oferta(){},recomeca(){},responde(){},checkout:u=>u,escolha:false}; // se um bloqueador barrar o meta.js, o quiz segue
+let saindo=false;addEventListener('pageshow',()=>{saindo=false});
+function buy(){track('clicou_comprar');if(CFG.checkout&&(CFG.vendaNoAr||TESTE)){if(saindo)return;saindo=true;
+  const u=RM.checkout(CFG.checkout);RM.evento('ClickCheckout');setTimeout(()=>{location.href=u},RM.ativo?250:0);return} // a pausa dá tempo do pixel enviar
+ $m.hidden=false;document.getElementById('mclose').focus()}
+/* aviso de cookies */
+const $ck=document.getElementById('ck'),aviso=v=>{$ck.hidden=!v;document.body.style.paddingBottom=v?$ck.offsetHeight+'px':''}; // reserva o espaço, pra não cobrir o Continuar
+if(CFG.privacidade)document.getElementById('ckp').innerHTML=` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`;
+for(const [id,sim] of [['cksim',true],['cknao',false]])document.getElementById(id).onclick=()=>{RM.responde(sim);aviso(false)};
+aviso(RM.escolha===undefined);
 /* a foto escolhida cresce até tomar a tela, mostra a palavra do perfil e revela a próxima pergunta */
 let entrando=false;
-function entra(b){if(entrando)return;if(!S.t0||Date.now()-S.t0>6e5){S.t0=Date.now();S.mediu=0}track('comecou_quiz');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!b.animate){next();return}
+function entra(b){if(entrando)return;if(!S.t0||Date.now()-S.t0>6e5){S.t0=Date.now();S.mediu=0;RM.evento('QuizStart')}track('comecou_quiz');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!b.animate){next();return}
  entrando=true;const q=b.getBoundingClientRect(),z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${b.querySelector('img').src}" style="object-position:${b.querySelector('img').style.objectPosition}" alt=""><b>${esc(Stories.perfil(S.a).palavra)}</b>`;document.body.append(z);
  z.animate([{top:q.top+'px',left:q.left+'px',width:q.width+'px',height:q.height+'px',borderRadius:'18px'},{top:0,left:0,width:innerWidth+'px',height:innerHeight+'px',borderRadius:0}],{duration:560,easing:'cubic-bezier(.6,.02,.15,1)',fill:'forwards'});
  setTimeout(()=>{next();entrando=false;z.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-out',fill:'forwards'});setTimeout(()=>z.remove(),400)},1150)}
@@ -757,8 +781,8 @@ function bind(st,L){
  $('name')&&($('name').oninput=e=>{{const w=e.target.value.trim().split(/\s+/);S.a.name=(/^(dona|seu|sr\.?|sra\.?|dr\.?|dra\.?)$/i.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]).slice(0,24)};$('next').disabled=!S.a.name;save()});
  $('phone')&&($('phone').oninput=e=>{const m=maskTel(e.target.value);e.target.value=m;S.a.phone=m;const ok=telOk(m);$('next').disabled=!ok;if(ok)$('perr').hidden=true;save()});
  $('phone')&&($('phone').onblur=e=>{const d=e.target.value.replace(/\D/g,'');$('perr').hidden=!d||telOk(d)});
- $('phone')&&$('phone').addEventListener('keydown',e=>{if(e.key==='Enter'&&telOk(S.a.phone))next()});
- $('next')&&!st.load&&($('next').onclick=next);
+ $('phone')&&$('phone').addEventListener('keydown',e=>{if(e.key==='Enter'&&telOk(S.a.phone)){RM.lead(S.a.phone);next()}});
+ $('next')&&!st.load&&($('next').onclick=()=>{if(st.tel)RM.lead(S.a.phone);next()});
  $('skip')&&($('skip').onclick=()=>{if(st.cal)S.a.date=null;next()});
  $('name')&&$('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&S.a.name)next()});
  if($('lmodal')){const m=$('lmodal');let ch='wa',q='hoje à noite';
@@ -773,11 +797,13 @@ function bind(st,L){
    $('lerr').hidden=ok;if(!ok)return;S.later={canal:ch,quando:q,em:new Date().toISOString()};save();
    $('ldtxt').textContent='Vamos te lembrar '+q+' por '+(ch==='wa'?'WhatsApp':'e-mail')+', com o link pra voltar de onde parou.';$('lform').hidden=true;$('ldone').hidden=false};
  }
+ $('ckabre')&&($('ckabre').onclick=()=>{aviso(true);$('cknao').focus()});
+ if(st.result){const o=app.querySelector('.offer');new IntersectionObserver((x,ob)=>{if(x.some(y=>y.isIntersecting)){ob.disconnect();RM.oferta()}},{threshold:.3}).observe(o)}
  $('toggle')&&($('toggle').onclick=()=>{S.full=!S.full;render()});
  app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=buy);
  app.querySelectorAll('.swap').forEach(b=>b.onclick=()=>{const c=CITIES[S.city],[i,k]=b.dataset.sw.split('-'),r=applyOv(plan(S.city,S.a),c),d=r.days[+i];
   const nx=r.alts.find(p=>!(k==='manha'&&p.pm)&&!(p.low&&!d.tide&&S.a.date)&&p!==d.items[k]);if(!nx)return;S.ov=S.ov||{};S.ov[b.dataset.sw]=nx.n;render()});
- $('restart')&&($('restart').onclick=()=>{S.ov={};S.step=0;S.a={};S.t0=0;S.full=false;render();scrollTo(0,0)});
+ $('restart')&&($('restart').onclick=()=>{S.ov={};S.step=0;S.a={};S.t0=0;S.full=false;RM.recomeca();render();scrollTo(0,0)});
 }
 const $m=document.getElementById('modal');document.getElementById('mclose').onclick=()=>{$m.hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape'){$m.hidden=true;const l=document.getElementById('lmodal');if(l)l.hidden=true}});
