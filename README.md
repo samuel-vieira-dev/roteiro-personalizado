@@ -2,10 +2,10 @@
 
 Quiz de Gramado e Canela que monta um roteiro dia a dia, revela o plano em formato de stories e oferece o guia completo.
 
-- `quiz-2/`: versão nova, com resultado em stories. `quiz/`: versão anterior, mantida pra comparação (ainda usa fotos provisórias do Guia do Pobre).
-- `quiz-2/index.html`: perguntas, regras do roteiro (bloco `core`) e página do plano.
-- `quiz-2/stories.js` e `quiz-2/stories.css`: as telas cheias do resultado, montadas com as respostas.
-- `quiz-2/img/`: fotos das perguntas. `quiz-2/midia/v` e `quiz-2/midia/f`: vídeos e fotos dos stories. Algumas exigem crédito visível (veja `CREDITOS-FOTOS.md`).
+- `quiz/`: o quiz de venda, com resultado em stories. A versão anterior está no histórico do git (commit bd0f552, pasta `quiz/`). `/quiz-2` redireciona para `/quiz/` (`_redirects`).
+- `quiz/index.html`: perguntas, regras do roteiro (bloco `core`) e página do plano.
+- `quiz/stories.js` e `quiz/stories.css`: as telas cheias do resultado, montadas com as respostas.
+- `quiz/img/`: fotos das perguntas. `quiz/midia/v` e `quiz/midia/f`: vídeos e fotos dos stories. Algumas exigem crédito visível (veja `CREDITOS-FOTOS.md`).
 - Pra trocar a imagem de uma parada, mude a lista `im` no objeto `P`, em `stories.js` (`v/` é vídeo, `f/` é foto). A primeira que ainda não apareceu nos stories é usada; `casal`, `natal` e `compras` têm prioridade nesses casos. Pratos do almoço ficam em `PRATO`, e os sem carne em `VEG`. `real:1` marca imagem do próprio lugar, que tem preferência nas telas; o aviso de imagens ilustrativas fica só no fim da página do plano.
 - Almoços ficam na lista `lunch` e jantares na lista `nights`, em `index.html`. `cupom` é o preço com desconto de cada atração.
 - `CFG.cupomMedia`: economia por pessoa mostrada quando o roteiro tem poucos ingressos com desconto.
@@ -16,7 +16,7 @@ Hospedagem: Cloudflare Pages, sem etapa de build (diretório de saída: raiz do 
 
 ## Antes de vender
 
-Tudo fica no objeto `CFG`, em `quiz-2/index.html`:
+Tudo fica no objeto `CFG`, em `quiz/index.html`:
 
 - `checkout`: link da Cakto (`https://pay.cakto.com.br/...`). O botão acrescenta nome, WhatsApp, `src`, `sck`, UTMs e `fbclid`. Vazio, o botão de compra só abre um aviso.
 - `vendaNoAr`: `false` deixa o checkout ligado só na prévia e no computador; no site, o botão abre o aviso. Mudar para `true` quando a entrega do roteiro funcionar.
@@ -40,6 +40,6 @@ Confira também os preços das atrações, a validade dos cupons (`coupon` e `co
 
 ## Comparar versões
 
-`/quiz-2/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `roteiro_pronto`, `story_1` até `story_9_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
+`/quiz/?resultado=simples` pula os stories e vai direto para a página do plano. No Clarity, os eventos são `roteiro_pronto`, `story_1` até `story_9_oferta`, `pulou_stories`, `abriu_plano` e `clicou_comprar`.
 
 Nome e respostas ficam só no navegador da pessoa (localStorage). O botão "Ver roteiro inteiro" só aparece no computador local e nas prévias do Cloudflare. O roteiro é calculado no navegador, então alguém com conhecimento técnico ainda consegue ver os outros dias.

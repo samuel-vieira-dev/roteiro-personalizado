@@ -1,6 +1,6 @@
 # Créditos das fotos
 
-Fotos livres usadas no quiz (pasta quiz-2/img).
+Fotos livres usadas no quiz (pasta quiz/img).
 
 | Arquivo | Fotógrafo | Página | Licença |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Fotos livres usadas no quiz (pasta quiz-2/img).
 | hortensias.jpg | Y K (@yoshi_lo) | https://unsplash.com/photos/a-path-in-the-middle-of-a-forest-with-blue-flowers-on-it-CaIaZP4x4Vg | Unsplash License |
 | kids-restaurante.jpg | cottonbro studio | https://www.pexels.com/photo/a-mother-and-child-having-a-formal-dinner-6969721/ | Pexels License |
 
-## Fotos e vídeos dos stories (pasta quiz-2/midia)
+## Fotos e vídeos dos stories (pasta quiz/midia)
 
 "Local real" quer dizer filmado ou fotografado no próprio lugar. O aviso de que há imagens ilustrativas fica no fim da página do plano.
 
@@ -94,4 +94,4 @@ Vêm do Wikimedia Commons. O crédito precisa continuar visível no site (hoje, 
 | f/florybal.jpg | Eugenio Hansen, OFS | https://commons.wikimedia.org/wiki/File:Parque_Terra_M%C3%A1gica_Florybal%2C_Canela%2C_Brasil_1.JPG | CC BY-SA 4.0 |
 | f/natal-luz.jpg | Larissa Fraga | https://commons.wikimedia.org/wiki/File:Natal_Luz_-_Gramado_-_Show_de_acendimento_-_panoramio_%288%29.jpg | CC BY 3.0 |
 
-As fotos antigas da pasta `quiz-2/img/st` não são mais usadas pelo quiz. Se voltarem, precisam do crédito que está no histórico deste arquivo.
+As fotos antigas da pasta `quiz/img/st` não são mais usadas pelo quiz. Se voltarem, precisam do crédito que está no histórico deste arquivo.
