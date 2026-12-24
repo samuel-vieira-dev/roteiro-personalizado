@@ -24,6 +24,7 @@ Tudo fica no objeto `CFG`, em `quiz-2/index.html`:
 - `preco`: preço mostrado em todas as telas.
 - `headlines`: títulos da entrada. O link normal mostra o primeiro; `?h=2` e `?h=3` mostram os outros, pra testar em anúncios diferentes. A primeira escolha gera o evento `comecou_quiz` no Clarity.
 - `tempo`: segundos do cronômetro do quiz (0 desliga). Começa na primeira escolha, some quando o roteiro começa a ser montado e, se zerar, mostra "Sem pressa" sem travar nada. O tempo real de cada pessoa vai pro Clarity: `quiz_ate_2min`, `quiz_2_a_3min`, `quiz_mais_3min` e a etiqueta `tempo_quiz_seg`.
+- Na última tela dos stories, a página sobe um pouco e volta em looping, mostrando o plano embaixo. Quem arrasta ou rola gera `arrastou_plano` no Clarity; quem toca no link gera `abriu_plano`.
 - `depoimentos`: prova social. Preencha só com mensagem real e autorizada (o formato está no comentário). Aparece no story entre a economia e o preço e na página do plano, logo acima da oferta. O story escolhe quem viajou no mesmo perfil do lead. Lista vazia não mostra nada.
 - `economiaEntrada`: valor e texto do cupom da tela inicial. As telas do resultado usam `cupomMedia` e a soma real do roteiro.
 

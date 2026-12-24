@@ -161,7 +161,7 @@ function telas({a,r,preco:valor,media,midia,bonus,depoimentos}){mid=midia;
  if(dp)o.push({d:8000,h:`${fundo({f:'noite-centro'})}<div class="sh esc"></div><div class="t">${fala(dp)}<h2 style="--i:3">${dp.economia?`${esc(dp.nome)} economizou <span class="ouro">${brl(dp.economia)}</span>`:'Quem já foi, recomenda'}</h2></div>`});
  // oferta
  const pk=pacote(r,a,bonus,media);
- o.push({d:0,fim:1,h:`${fundo({v:'igreja'})}<div class="sh fimsh"></div><div class="ofx"><h2>${nome?nome+', l':'L'}eve ${n>1?'os '+n+' dias prontos':'o dia pronto'}</h2><ul>${pk.map((x,i)=>`<li style="--n:${i}">${esc(x[0])}${i?'':`<em>${esc(x[1])}</em>`}</li>`).join('')}</ul><div class="val"><b>R$ ${valor.toFixed(2).replace('.',',')}</b><span>${cada(valor,r.ppl)}</span></div><button class="go2" data-st="buy">Quero meu roteiro completo</button><p class="gar">Garantia de 7 dias. Não gostou, devolvemos.</p><button class="lk" data-st="plan">Ver os detalhes do plano</button></div>`});
+ o.push({d:0,fim:1,h:`${fundo({v:'igreja'})}<div class="sh fimsh"></div><div class="ofx"><h2>${nome?nome+', l':'L'}eve ${n>1?'os '+n+' dias prontos':'o dia pronto'}</h2><ul>${pk.map((x,i)=>`<li style="--n:${i}">${esc(x[0])}${i?'':`<em>${esc(x[1])}</em>`}</li>`).join('')}</ul><div class="val"><b>R$ ${valor.toFixed(2).replace('.',',')}</b><span>${cada(valor,r.ppl)}</span></div><button class="go2" data-st="buy">Quero meu roteiro completo</button><p class="gar">Garantia de 7 dias. Não gostou, devolvemos.</p><button class="lk" data-st="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>Role pra baixo e veja os detalhes</button></div>`});
  return o}
 
 /* vídeos: baixa inteiro e toca da memória, pra não depender do servidor aceitar trechos (exigência do iPhone) */
@@ -212,23 +212,46 @@ function abre(op){mid=op.midia;
  const run=ms=>{clearTimeout(timer);left=ms;since=Date.now();if(ms)timer=setTimeout(()=>show(i+1),ms)};
  const hold=on=>{if(!dur())return;stage.classList.toggle('paused',on);const v=vid();if(on){clearTimeout(timer);left-=Date.now()-since;v&&v.pause()}else{run(Math.max(left,300));v&&v.src&&v.play().catch(()=>{})}};
  const icone=v=>{pause.setAttribute('aria-label',v?'Continuar':'Pausar');pause.querySelector('path').setAttribute('d',v?'M8 5l11 7-11 7z':'M9 6v12M15 6v12')};
- function show(k){if(!vivo)return;const antes=S[i];i=Math.max(0,Math.min(N-1,k));paused=false;icone(false);stage.classList.remove('paused');
+ function show(k){if(!vivo||(k>N-1&&i===N-1))return;const antes=S[i];i=Math.max(0,Math.min(N-1,k));paused=false;icone(false);stage.classList.remove('paused');
   if(antes!==S[i])setTimeout(()=>{if(!antes.classList.contains('on'))para(antes)},600);
   S.forEach((s,x)=>{s.classList.toggle('on',x===i);s.inert=x!==i});if(!calm)toca(S[i]);adianta([T[i+1],T[i+2]]);
   B.forEach((b,x)=>{b.className='';void b.offsetWidth;b.className=x<i?'done':x===i?'now'+(dur()?'':' still'):'';b.style.setProperty('--d',T[i].d+'ms')});
   const arc=q('.arc'),sol=T[i].sol!==undefined;arc.classList.toggle('on',sol);if(sol)arc.dataset.p=T[i].sol;
   pause.hidden=!dur();q('.skip').hidden=i===N-1;stage.classList.toggle('fim',i===N-1);
   q('.side[data-st=prev]').disabled=i===0;q('.side[data-st=next]').disabled=i===N-1;
-  op.track&&op.track('story_'+(i+1)+(i===N-1?'_oferta':''));run(dur())}
- function fecha(){vivo=false;clearTimeout(timer);removeEventListener('keydown',tecla);document.removeEventListener('visibilitychange',vis);solta(el)}
- const tecla=e=>{if(e.target.closest&&e.target.closest('.modal'))return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)},vis=()=>{if(!paused)hold(document.hidden)};
+  op.track&&op.track('story_'+(i+1)+(i===N-1?'_oferta':''));run(dur());i===N-1?espia.liga():espia.desliga()}
+ /* última tela: a página inteira sobe um pouco, mostra o plano que está embaixo e volta, em looping.
+    Arrastar pra cima (ou rolar) leva até o plano, acompanhando o dedo. */
+ const espia=(()=>{let sob=null,dy=0,raf=0,t=0,indo=false,h0=0;const H=()=>innerHeight,suave=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,sai=x=>1-Math.pow(1-x,3);
+  const pos=v=>{dy=v;el.style.transform=v?`translate3d(0,${-v}px,0)`:'';if(sob)sob.style.transform=`translate3d(0,${H()-v-h0*(1-v/H())}px,0)`};
+  const anda=(ate,ms,ease,fim)=>{cancelAnimationFrame(raf);const de=dy,t0=performance.now(),q=n=>{const x=Math.min(1,(n-t0)/ms);pos(de+(ate-de)*ease(x));x<1?raf=requestAnimationFrame(q):fim&&fim()};raf=requestAnimationFrame(q)};
+  const para=()=>{clearTimeout(t);cancelAnimationFrame(raf)};
+  const agenda=ms=>{clearTimeout(t);if(!calm)t=setTimeout(pulo,ms)};
+  function pulo(){if(document.hidden||document.querySelector('.modal:not([hidden])'))return agenda(1500);
+   anda(Math.min(120,H()*.15),650,suave,()=>{t=setTimeout(()=>anda(0,600,suave,()=>agenda(2000)),420)})}
+  return{liga(){if(sob||!op.debaixo)return;sob=document.createElement('div');sob.className='sob';sob.inert=true;sob.setAttribute('aria-hidden','true');sob.innerHTML=op.debaixo();sob.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));document.body.append(sob);
+    const tp=sob.querySelector('.top');h0=tp?tp.offsetTop+tp.offsetHeight:0;pos(0);agenda(1600)},
+   desliga(){para();indo=false;if(sob){pos(0);sob.remove();sob=null}},
+   segura:para,solta(){if(!indo&&sob)anda(0,380,sai,()=>agenda(2600))},pos,get dy(){return dy},get ativa(){return !!sob&&!indo},
+   vai(como){if(indo)return;para();indo=true;op.track&&op.track(como);const fim=()=>{fecha();op.plano()};if(!sob||calm)return fim();anda(H(),Math.max(260,520*(1-dy/H())),sai,fim)}}})();
+ const noFim=()=>{const o=S[N-1].querySelector('.ofx');return o.scrollHeight-o.clientHeight-o.scrollTop<=2};
+ let g=null;
+ el.addEventListener('touchstart',e=>{if(!espia.ativa||e.touches.length>1){g=null;return}const p=e.touches[0];espia.segura();g={x:p.clientX,y:p.clientY,d0:espia.dy,t:Date.now(),puxa:false}},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!g)return;const p=e.touches[0],d=g.y-p.clientY;
+  if(!g.puxa){if(Math.abs(d)<7||Math.abs(p.clientX-g.x)>Math.abs(d)||!(g.d0>0||(d>0&&noFim())))return;g.puxa=true;g.y=p.clientY;return e.cancelable&&e.preventDefault()}
+  if(e.cancelable)e.preventDefault();espia.pos(Math.max(0,Math.min(innerHeight,g.d0+d)))},{passive:false});
+ const larga=()=>{if(!g)return;const v=(espia.dy-g.d0)/Math.max(1,Date.now()-g.t),vai=g.puxa&&(espia.dy-g.d0>innerHeight*.16||(v>.35&&espia.dy-g.d0>24));g=null;vai?espia.vai('arrastou_plano'):espia.solta()};
+ el.addEventListener('touchend',larga);el.addEventListener('touchcancel',larga);
+ el.addEventListener('wheel',e=>{if(espia.ativa&&e.deltaY>8&&noFim())espia.vai('arrastou_plano')},{passive:true});
+ function fecha(){espia.desliga();vivo=false;clearTimeout(timer);removeEventListener('keydown',tecla);document.removeEventListener('visibilitychange',vis);solta(el)}
+ const tecla=e=>{if(e.target.closest&&e.target.closest('.modal'))return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);if((e.key==='ArrowDown'||e.key==='PageDown')&&espia.ativa)espia.vai('arrastou_plano')},vis=()=>{if(!paused)hold(document.hidden)};
  // segurar pausa; toque curto navega
  for(const [c,d] of [['.tp',-1],['.tn',1]]){const b=q(c),up=()=>{if(held){held=false;hold(false)}};
   b.onpointerdown=()=>{downAt=Date.now();if(!paused){held=true;hold(true)}};b.onpointerup=b.onpointercancel=b.onpointerleave=up;
   b.onclick=e=>{if(e.detail&&Date.now()-downAt>350)return;show(i+d)};b.oncontextmenu=e=>e.preventDefault()}
  el.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const x=b.dataset.st;
   if(x==='prev')show(i-1);if(x==='next')show(i+1);if(x==='pause'){const v=!paused;hold(v);paused=v;icone(v)}
-  if(x==='buy')op.comprar();if(x==='plan'){op.track&&op.track(i===N-1?'abriu_plano':'pulou_stories');fecha();op.plano()}});
+  if(x==='buy')op.comprar();if(x==='plan'){if(i===N-1)return espia.vai('abriu_plano');op.track&&op.track('pulou_stories');fecha();op.plano()}});
  addEventListener('keydown',tecla);document.addEventListener('visibilitychange',vis);
  // abre devagar, crescendo a partir do botão
  const de=op.de;

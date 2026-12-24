@@ -207,3 +207,8 @@
 .dep footer{margin-top:12px;font-size:14px;line-height:1.35}.dep footer b{display:block;font-weight:700}
 .dh{margin:26px 0 12px}.deps{display:grid;gap:10px}.deps .dep{border:1px solid #eadfd6;background:#fff}
 .st-room .dep{margin-bottom:22px}.st-room .dep p{font-size:clamp(17px,5cqw,21px)}.st-room .dep footer span{opacity:.75}
+
+/* espiadinha do plano embaixo da última tela */
+.sob{position:fixed;inset:0;z-index:7;overflow:hidden;background:var(--bg);will-change:transform}
+.st-room .ofx .lk{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.st-room .lk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
