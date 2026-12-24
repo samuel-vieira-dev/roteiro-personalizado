@@ -3,6 +3,8 @@
 self.Stories=(()=>{
 const {casa,objTags,nivel,efetivo,cheio,comCupom,poupado,PROFILES,MONTHS}=self.RE;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* o nome da pessoa na tela: escondido nas gravações do Clarity, como a política de privacidade promete */
+const chama=n=>`<bdi data-clarity-mask="true">${esc(n)}</bdi>`;
 const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
 const mes=m=>MONTHS[m-1].toLowerCase();
 const baixa=t=>t.charAt(0).toLowerCase()+t.slice(1);
@@ -155,7 +157,7 @@ const provas=(l,a)=>(l||[]).filter(d=>d.texto||d.print).map((d,i)=>({d,i,v:(d.pe
 const quemFala=l=>l.some(d=>d.parceiro)?'Quem viajou com as dicas de um guia parceiro':'Quem já foi com o guia';
 const fala=d=>`<blockquote class="dep${d.print?' pr':''}">${d.print?`<img src="${mid('f/'+d.print)}.webp" width="${d.w||464}" height="${d.h||400}" alt="${esc(d.texto||'Mensagem de cliente')}">`:`<p>${esc(d.texto)}</p>`}<footer>${d.nome?`<b>${esc(d.nome)}</b>`:''}<span>${d.parceiro?'Cliente de um guia parceiro':'Cliente do guia'}</span>${d.viagem?`<span>${esc(d.viagem)}</span>`:''}</footer></blockquote>`;
 function telas({a,r,preco:valor,midia,bonus,depoimentos}){mid=midia;
- const pf=perfil(a),n=r.days.length,nome=a.name?esc(a.name):'',o=[],per=periodo(a);
+ const pf=perfil(a),n=r.days.length,nome=a.name?chama(a.name):'',o=[],per=periodo(a);
  const vistas=new Set([pf.capa.v?'v/'+pf.capa.v:'f/'+pf.capa.f]);
  // 1. contagem
  let big=n,resto=(n>1?'dias em Gramado':'dia em Gramado')+(nome?', '+nome:'');
@@ -210,7 +212,7 @@ const solta=el=>{el.remove();if(!document.querySelector('.st-room'))document.doc
 function palavras(a){const w=[perfil(a).palavra];if(a.month)w.push(MONTHS[a.month-1]);w.push(dias(a.days||3));
  for(const i of (a.interests||[]).slice(0,3))if(PALAVRA[i])w.push(PALAVRA[i]);
  w.push({furada:'Sem furada',clima:'Com ou sem chuva',frustrar:'Todos felizes',logistica:'Sem vai e volta'}[a.fear]||'Do seu jeito');return w}
-function carrega(op){mid=op.midia;const {a}=op,W=palavras(a),passo=calmo()?500:1450,el=sala('st-load',perfil(a).bg),nome=a.name?esc(a.name)+', s':'S';
+function carrega(op){mid=op.midia;const {a}=op,W=palavras(a),passo=calmo()?500:1450,el=sala('st-load',perfil(a).bg),nome=a.name?chama(a.name)+', s':'S';
  el.innerHTML=`<main class="stage" aria-label="Montando seu roteiro"><section class="s on">${fundo({v:'chegada'})}<div class="sh lsh"></div></section><button class="volta" data-st="volta" aria-label="Voltar">‹ Voltar</button><div class="pal" role="status"></div><div class="fio"><i style="animation-duration:${W.length*passo+600}ms"></i></div><div class="prt" hidden><h1>${nome}eu roteiro está pronto</h1><button class="go2" data-st="abre">Ver meu roteiro</button></div></main>`;
  const q=x=>el.querySelector(x),T=telas(op);let i=0,t,vivo=true;toca(el);adianta(T.slice(0,3));
  const vai=()=>{if(!vivo)return;if(i<W.length){q('.pal').innerHTML=`<span style="animation-duration:${passo}ms">${esc(W[i++])}</span>`;t=setTimeout(vai,passo)}
@@ -227,7 +229,7 @@ function abre(op){mid=op.midia;
  const T=telas(op),N=T.length,calm=calmo(),seta=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
  const el=sala('st-hist',perfil(op.a).bg);
  el.innerHTML=`<button class="side" data-st="prev" aria-label="Tela anterior">${seta('M15 5l-7 7 7 7')}</button>
- <main class="stage" aria-label="Stories do seu roteiro"><div class="st-top"><div class="bars" aria-hidden="true">${T.map(()=>'<i></i>').join('')}</div><div class="st-row"><b>${op.a.name?'Viagem de '+esc(op.a.name):'Sua viagem'}</b><button class="ic2" data-st="pause" aria-label="Pausar">${seta('M9 6v12M15 6v12')}</button><button class="skip" data-st="plan">Ver meu plano</button></div></div>
+ <main class="stage" aria-label="Stories do seu roteiro"><div class="st-top"><div class="bars" aria-hidden="true">${T.map(()=>'<i></i>').join('')}</div><div class="st-row"><b>${op.a.name?'Viagem de '+chama(op.a.name):'Sua viagem'}</b><button class="ic2" data-st="pause" aria-label="Pausar">${seta('M9 6v12M15 6v12')}</button><button class="skip" data-st="plan">Ver meu plano</button></div></div>
  <button class="tap tp" aria-label="Voltar uma tela"></button><button class="tap tn" aria-label="Avançar uma tela"></button>
  ${T.map(t=>`<section class="s"${t.cor?` style="background:${t.cor}"`:''}>${t.h}</section>`).join('')}
  <div class="arc" data-p="0" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-4 105 Q50 -62 104 105" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 6" vector-effect="non-scaling-stroke"/></svg><div class="sun"></div></div></main>
@@ -290,4 +292,4 @@ function abre(op){mid=op.midia;
  else{op.pronto&&op.pronto();show(0)}
  return fecha}
 
-return{abre,carrega,telas,diagnostico,economia,pacote,abertas,comMotivo,motivos,hora,info,foto,preco,lugar,perfil,periodo,cada,porDia,dias,melhorDia,palavras,vitrine,provas,fala,quemFala}})();
+return{chama,abre,carrega,telas,diagnostico,economia,pacote,abertas,comMotivo,motivos,hora,info,foto,preco,lugar,perfil,periodo,cada,porDia,dias,melhorDia,palavras,vitrine,provas,fala,quemFala}})();

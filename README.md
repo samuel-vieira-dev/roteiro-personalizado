@@ -38,7 +38,7 @@ Confira também os preços das atrações, a validade dos cupons (`coupon` e `co
 
 - `quiz/meta.js`: consentimento, Pixel, origem do anúncio e link do checkout. `functions/api/meta-event.js`: repassa cada evento pra API de Conversões. Os dois canais usam o mesmo `event_id`, e a Meta conta um só.
 - Eventos: `PageView` (uma vez por carregamento, a partir do consentimento), `QuizStart`, `Lead` (ao confirmar o WhatsApp válido), `ViewContent` (quando a oferta aparece) e `ClickCheckout` (só quando a pessoa vai mesmo pra Cakto). `InitiateCheckout` e `Purchase` são da Cakto e o servidor recusa os dois.
-- Consentimento: a frase pequena no fim da primeira tela avisa que continuar é concordar, e a primeira escolha do quiz vale como o sim. Antes dela nada é enviado, então quem abre e sai não entra no `PageView`. "Prefiro não" (na frase) ou "Privacidade e cookies" (nas outras telas) desligam.
+- Consentimento: a frase pequena no fim da primeira tela avisa que continuar é concordar, e a primeira escolha do quiz vale como o sim. Antes dela nada é enviado, então quem abre e sai não entra no `PageView`. "Prefiro não" (na frase) ou "Privacidade e cookies" (nas outras telas) desligam. A recusa também para o Clarity, que liga na chegada, e ele não carrega nas próximas visitas. A política fica em `privacidade/index.html`: mudou o que é coletado, mude o texto junto.
 - Sem consentimento nada é enviado, e o link da Cakto leva só `src`, `sck` do anúncio e UTMs. Com consentimento, leva também `fbclid` e `sck` com o código anônimo do visitante.
 - Vale a primeira origem que chegou com parâmetros; as visitas seguintes não trocam.
 - O WhatsApp é convertido em hash no aparelho. O número nunca vai pro servidor, pra URL ou pro log.

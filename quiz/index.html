@@ -179,12 +179,17 @@ input[type=text],input[type=tel],input[type=email]{width:100%;font-size:18px;pad
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="stories.css?v=5e868f08">
-<script type="text/javascript">
-(function(c,l,a,r,i,t,y){
+<script>
+/* Microsoft Clarity: liga na chegada. Quem tocou em "Prefiro não" não carrega mais, e a visita atual para na hora */
+(function(){let nao=false;try{nao=(JSON.parse(localStorage.getItem('re-consentimento'))||{}).mkt===false}catch(e){}
+ if(nao)return;
+ (function(c,l,a,r,i,t,y){
   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
   t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
   y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "zx9wzt7hc1");
+ })(window, document, "clarity", "script", "zx9wzt7hc1")})();
+function semClarity(){try{self.clarity&&self.clarity('stop')}catch(e){}
+ for(const n of['_clck','_clsk'])for(const d of['',';domain='+location.hostname.replace(/^www\./,'')])document.cookie=n+'=;path=/;max-age=0'+d}
 </script>
 </head>
 <body>
@@ -575,8 +580,8 @@ self.RE={casa,objTags,efetivo,PRECO,cheio,comCupom,paga,poupado,nivel,CITIES,PRO
 }
 </script>
 
-<aside class="ck" id="ck" aria-label="Privacidade e cookies" hidden><p>Podemos dividir com a Meta (Facebook e Instagram) dados desta visita e um código gerado a partir do seu WhatsApp, pra melhorar nossos anúncios? O quiz funciona igual se você recusar.<span id="ckp"></span></p><div><button id="cknao">Recusar</button><button id="cksim">Aceitar</button></div></aside>
-<script src="stories.js?v=cfe3539c"></script>
+<aside class="ck" id="ck" aria-label="Privacidade e cookies" hidden><p>Podemos dividir com a Meta (Facebook e Instagram) dados desta visita e um código gerado a partir do seu WhatsApp, pra melhorar nossos anúncios, e registrar o uso da página com o Microsoft Clarity? O quiz funciona igual se você recusar.<span id="ckp"></span></p><div><button id="cknao">Recusar</button><button id="cksim">Aceitar</button></div></aside>
+<script src="stories.js?v=52e49145"></script>
 <script src="meta.js?v=95e320d7"></script>
 <script>
 {
@@ -586,8 +591,8 @@ const CFG={
  checkout:'https://pay.cakto.com.br/vdgrksf', // na Cakto o produto custa R$ 38,91: com a taxa de R$ 0,99 do comprador, ele paga os R$ 39,90 de `preco`
  app:'https://app.roteiropersonalizado.com', // recebe as respostas no clique de comprar (guardaRespostas)
  vendaNoAr:false,    // false: só a prévia leva ao checkout; no site o botão mostra um aviso. Ligar quando a entrega funcionar
- privacidade:'',     // endereço da política de privacidade; aparece na frase da entrada e em "Privacidade e cookies". Preencher antes de anunciar
- pedirWhats:true,    // pergunta o WhatsApp antes do resultado; falta ligar a API que envia
+ privacidade:'/privacidade/',   // endereço da política de privacidade; aparece na frase da entrada e em "Privacidade e cookies".
+ pedirWhats:true,    // pergunta o WhatsApp antes do resultado. O número não é enviado: só o código dele vai pra Meta, com consentimento
  lembrete:false,     // botão "fazer o quiz mais tarde"; ligar junto com o envio
  preco:39.9,
  // headline da entrada: [texto, trecho em destaque]. O | quebra a linha do destaque. ?h=2 e ?h=3 no link mostram as outras, bom pra testar anúncios
@@ -667,7 +672,7 @@ function steps(c){const a=S.a,fam=a.profile==='familia',grp=fam||a.profile==='am
  {k:'food',multi:1,none:1,q:'Alguém tem restrição na comida?',sub:'A gente leva em conta na escolha dos jantares.',o:[['veg','Vegetariano ou vegano'],['lactose','Sem lactose'],['gluten','Sem glúten'],['queijo','Não gosta de queijo']],noneL:'Ninguém tem restrição',g:'g2'},
  {k:'avoid',multi:1,none:1,q:'Tem algo que a gente deve evitar?',sub:'Ninguém quer um passeio que não aproveita.',o:c.avoid,g:'g2'},
  {k:'name',text:1,q:'Como você se chama?',sub:'Seu roteiro vai com seu nome.'},
- CFG.pedirWhats&&{k:'phone',tel:1,q:'Pra onde mandamos o link do seu roteiro?',sub:'Seu WhatsApp com DDD.'},
+ CFG.pedirWhats&&{k:'phone',tel:1,q:'Qual é o seu WhatsApp?',sub:'Na compra, use este mesmo número: o link do app chega por ele.'},
  {load:1},
  !SIMPLES&&{stories:1},
  {result:1}];
@@ -685,7 +690,7 @@ function render(){
  else if(st.hero)h=`<div class="hero"><button class="back" id="home" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">‹ Destinos</button><div style="margin-top:14px"><span class="tag">${esc(c.tag)} · Roteiro Personalizado</span></div><h1>${esc(c.hook)}</h1><p style="opacity:.9">Responda umas perguntas rápidas e veja o primeiro dia do seu roteiro na hora, de graça.</p>${ART[S.city]}</div><div class="screen"><h2>${esc(st.q)}</h2>${opts(st)}<p class="note">Leva uns 2 minutos.</p></div>`;
  else if(st.cal)h=cal(c,st);
  else if(st.text)h=`<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><input type="text" id="name" autocomplete="given-name" placeholder="Seu primeiro nome" value="${esc(S.a.name||'')}"><button class="go" id="next" ${S.a.name?'':'disabled'}>Continuar</button></div>`;
- else if(st.tel)h=`<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><label class="lbl" for="phone" style="text-align:center">Seu WhatsApp</label><input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="30" placeholder="(00) 00000-0000" value="${esc(maskTel(S.a.phone||''))}"><p class="err" id="perr" hidden>Confira o número: DDD + 9 dígitos do celular.</p><button class="go" id="next" ${telOk(S.a.phone)?'':'disabled'}>Continuar</button></div>`;
+ else if(st.tel)h=`<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><label class="lbl" for="phone" style="text-align:center">Seu WhatsApp</label><input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="30" placeholder="(00) 00000-0000" value="${esc(maskTel(S.a.phone||''))}"><p class="err" id="perr" hidden>Confira o número: DDD + 9 dígitos do celular.</p><button class="go" id="next" ${telOk(S.a.phone)?'':'disabled'}>Continuar</button><p class="nt" style="color:var(--mute)">O número fica no seu aparelho.${RM.escolha===true?' A Meta recebe só um código gerado a partir dele.':''}</p></div>`;
  else if(st.load){mede();app.innerHTML='';fechaTela&&fechaTela();fechaTela=Stories.carrega({...opStories(c),simples:SIMPLES,volta(){S.step--;render()},segue(){S.step++;save();if(SIMPLES)render()}});save();return}
  else if(st.stories){app.innerHTML='';fechaTela&&fechaTela();fechaTela=Stories.abre(opStories(c));save();return}
  else if(st.result)h=result(c);
@@ -727,7 +732,7 @@ function fbText(c,k,v){
  }return ''}
 function fbHTML(c,L){for(let i=S.step-1;i>0;i--){const p=L[i];if(!p)break;if(p.intro)return '';if(p.k){const t=fbText(c,p.k,S.a[p.k]);return t?`<div class="fb" role="status">✓ ${esc(t)}</div>`:''}}return ''}
 /* quem começa o quiz concorda com o envio pra Meta; "Prefiro não" desliga na hora */
-const fraseMeta=()=>RM.escolha===false?'Combinado: nada desta visita vai pra Meta. Bom quiz!':`Ao continuar, você concorda em dividir dados da sua visita de forma criptografada com a Meta.${CFG.privacidade?` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`:''} <button id="ntnao">Prefiro não</button>`;
+const fraseMeta=()=>RM.escolha===false?'Combinado: Meta e Microsoft desligadas nesta visita. Bom quiz!':`Ao continuar, você concorda em dividir dados da sua visita de forma criptografada com a Meta e a Microsoft.${CFG.privacidade?` <a href="${esc(CFG.privacidade)}" target="_blank" rel="noopener">Política de privacidade</a>.`:''} <button id="ntnao">Prefiro não</button>`;
 const ICO={pessoa:'M12 11.500a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.8-4 3.700-5.500 7.500-5.500s6.700 1.500 7.500 5.500',mala:'M5 8h14a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 8zM9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M8 8v12M16 8v12',sol:'M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5'};
 function introHTML(c,st){const lt=S.later,[t,d]=CFG.headlines[(+new URLSearchParams(location.search).get('h')||1)-1]||CFG.headlines[0],tq=CFG.etiquetas[(+new URLSearchParams(location.search).get('t')||1)-1]||CFG.etiquetas[0];
  return `<main class="ent"><div class="ev" style="background-image:url('${MID('f/avenida')}.jpg')"></div>
@@ -793,7 +798,7 @@ function result(c){const a=S.a,r=applyOv(plan(S.city,a),c),n=r.days.length,St=St
   ['data','E se eu mudar a data?','Você refaz o roteiro com as novas datas, sem pagar de novo.']]
   .filter(x=>x[0]!=='frustrar'||a.profile!=='solo').sort((x,y)=>(y[0]===a.fear)-(x[0]===a.fear));
  fx.unshift(['recebo','Como eu recebo?','Assim que o pagamento é aprovado, o link do app chega no e-mail da compra. Você abre no celular, entra com o e-mail e o celular da compra e vê o roteiro inteiro. Não precisa baixar nada na loja nem criar senha.']);
- return `<div class="screen"><h2>${a.name?esc(a.name)+', '+pf.res.charAt(0).toLowerCase()+pf.res.slice(1):pf.res} de ${St.dias(n)} está pronto</h2>
+ return `<div class="screen"><h2>${a.name?St.chama(a.name)+', '+pf.res.charAt(0).toLowerCase()+pf.res.slice(1):pf.res} de ${St.dias(n)} está pronto</h2>
  <div class="chips">${[per,a.objective&&a.objective.split(':')[0],'Ritmo '+({1:'tranquilo',2:'equilibrado',3:'intenso'})[a.pace||2]].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
  <div class="risco"><h3>${esc(D.risco)}</h3><p>${esc(D.x)}</p><div class="nums"><div><b>${D.gratis}</b><span>${D.gratis===1?'parada grátis':'paradas grátis'}</span></div><div><b>${r.total?brl(r.total):'—'}</b><span>${r.total?'em ingressos, '+(r.ppl>1?'pra '+r.ppl+' pessoas':'no total'):'sem ingresso com preço definido'}</span></div><div><b>${r.planB.length}</b><span>opções cobertas se chover</span></div></div></div>
  ${r.unknownPrices?`<p class="note">Falta confirmar o preço de ${r.unknownPrices} ${r.unknownPrices>1?'atrações':'atração'}. ${a.profile==='familia'?'O total usa o preço de adulto; confira os valores por idade.':''}</p>`:a.profile==='familia'&&r.total?'<p class="note">O total usa o preço de adulto; confira os valores por idade.</p>':''}
@@ -823,7 +828,7 @@ function home(){app.innerHTML=`<div class="home"><header><h1>Roteiro Personaliza
 /* ---------- eventos ---------- */
 function next(){S.step++;render();scrollTo(0,0)}
 /* origem do anúncio, eventos da Meta e link do checkout ficam em meta.js (RM) */
-const RM=self.RM||{evento(){},lead(){},oferta(){},recomeca(){},responde(){},checkout:u=>u,escolha:false}; // se um bloqueador barrar o meta.js, o quiz segue
+const RM=self.RM||{evento(){},lead(){},oferta(){},recomeca(){},responde(s){try{localStorage.setItem('re-consentimento',JSON.stringify({v:1,mkt:!!s}))}catch(e){}},checkout:u=>u,escolha:false}; // se um bloqueador barrar o meta.js, o quiz segue
 let saindo=false;addEventListener('pageshow',()=>{saindo=false});
 const sorteia=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16)); // iPhone antigo não tem randomUUID
 /* guarda as respostas no app e vai pro checkout com um código sorteado, que a Cakto devolve no aviso de compra. Nome, WhatsApp e e-mail não vão.
@@ -837,8 +842,8 @@ async function buy(){track('clicou_comprar');if(CFG.checkout&&(CFG.vendaNoAr||TE
  $m.hidden=false;document.getElementById('mclose').focus()}
 /* aviso de cookies */
 const $ck=document.getElementById('ck'),aviso=v=>{$ck.hidden=!v;document.body.style.paddingBottom=v?$ck.offsetHeight+'px':''}; // reserva o espaço, pra não cobrir o Continuar
-if(CFG.privacidade)document.getElementById('ckp').innerHTML=` <a href="${esc(CFG.privacidade)}">Política de privacidade</a>.`;
-for(const [id,sim] of [['cksim',true],['cknao',false]])document.getElementById(id).onclick=()=>{RM.responde(sim);aviso(false)};
+if(CFG.privacidade)document.getElementById('ckp').innerHTML=` <a href="${esc(CFG.privacidade)}" target="_blank" rel="noopener">Política de privacidade</a>.`;
+for(const [id,sim] of [['cksim',true],['cknao',false]])document.getElementById(id).onclick=()=>{RM.responde(sim);if(!sim)semClarity();aviso(false)};
 /* a foto escolhida cresce até tomar a tela, mostra a palavra do perfil e revela a próxima pergunta */
 let entrando=false;
 function entra(b){if(entrando)return;if(RM.escolha===undefined)RM.responde(true);if(!S.t0||Date.now()-S.t0>6e5){S.t0=Date.now();S.mediu=0;RM.evento('QuizStart')}track('comecou_quiz');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!b.animate){next();return}
@@ -874,7 +879,7 @@ function bind(st,L){
    $('lerr').hidden=ok;if(!ok)return;S.later={canal:ch,quando:q,em:new Date().toISOString()};save();
    $('ldtxt').textContent='Vamos te lembrar '+q+' por '+(ch==='wa'?'WhatsApp':'e-mail')+', com o link pra voltar de onde parou.';$('lform').hidden=true;$('ldone').hidden=false};
  }
- $('ntnao')&&($('ntnao').onclick=()=>{RM.responde(false);$('nt').textContent=fraseMeta()});
+ $('ntnao')&&($('ntnao').onclick=()=>{RM.responde(false);semClarity();$('nt').textContent=fraseMeta()});
  $('ckabre')&&($('ckabre').onclick=()=>{aviso(true);$('cknao').focus()});
  if(st.result){const o=app.querySelector('.offer');new IntersectionObserver((x,ob)=>{if(x.some(y=>y.isIntersecting)){ob.disconnect();RM.oferta()}},{threshold:.3}).observe(o)}
  $('toggle')&&($('toggle').onclick=()=>{S.full=!S.full;render()});
