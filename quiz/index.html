@@ -252,28 +252,29 @@ gramado:{
   {n:'Catedral de Pedra, em Canela',d:'Entrada gratuita, ótima pra fotos ao fim da tarde',cost:0,tags:['instagram','classico','romantico','gratis','igrejas'],kids:1,area:'c'},
   {n:'Parque do Caracol',d:'Cascata de 131 m. O mirante é fácil; a escadaria até a base tem mais de 900 degraus',cost:135,tags:['mirantes','classico','natureza'],kids:1,area:'c'},
   {n:'Bondinhos Aéreos – Parques da Serra',d:'Passeio sobre o vale até a cascata',cost:120,tags:['mirantes','aventura','bondinho'],height:1,kids:1,area:'c'},
-  {n:'Skyglass Canela',d:'Plataforma de vidro sobre o vale',cost:165,cupom:145,tags:['aventura','mirantes','instagram','vidro'],height:1,area:'c'},
-  {n:'Snowland',d:'Parque de neve coberto',cost:260,cupom:180,tags:['aventura','criancas','natal','neve'],indoor:1,kids:1,area:'g'},
+  {n:'Skyglass Canela',d:'Plataforma de vidro sobre o vale',cost:165,cupom:145,tags:['aventura','mirantes','instagram','vidro'],abre:'9h30',height:1,area:'c'},
+  {n:'Snowland',d:'Parque de neve coberto',cost:260,cupom:180,tags:['aventura','criancas','natal','neve'],abre:'10h',depois:'13h15',fecha:[{w:[3],menos:[[101,115],[701,731],[1101,1231]]}],indoor:1,kids:1,area:'g'},
   {n:'Mini Mundo',d:'Cidade em miniatura, as crianças adoram',cost:156,cupom:98,tags:['criancas','classico','tematico'],kids:1,area:'g'},
   {n:'Terra Mágica Florybal',d:'Parque temático do chocolate',cost:180,cupom:162,tags:['criancas','tematico'],kids:1,area:'c'},
   {n:'Dreamland Museu de Cera',d:'Bom pra dia de chuva',cost:120,tags:['criancas','instagram','tematico','museus'],indoor:1,kids:1,area:'g'},
   {n:'Fábricas de chocolate e lojas de malha',d:'Degustação e compras sem pressa',cost:0,tags:['compras','chocolate'],indoor:1,kids:1,area:'g'},
   {n:'Café colonial',d:'Refeição farta típica da Serra; vale por um almoço',cost:139,pm:1,refeicao:1,tags:['cafe','gastronomia'],kids:1,area:'g'},
-  {n:'Natal Luz',d:'Decoração e espetáculos da temporada; veja a programação do dia',cost:null,pm:1,tags:['natal','classico','criancas','romantico'],kids:1,months:[10,11,12,1],area:'g'},
-  {n:'Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça',d:'Bate-volta de dia inteiro. A Maria Fumaça não sai todo dia: confira as datas antes',cost:null,full:1,tags:['vinho','gastronomia','classico','trem'],early:1,area:'b'},
-  {n:'Alpen Park, em Canela',d:'Montanha-russa alpina, tirolesa e outras atrações',cost:149,tags:['aventura','criancas','radical'],kids:1,area:'c'},
+  {n:'Natal Luz',d:'Decoração e espetáculos da temporada; veja a programação do dia',cost:null,pm:1,tags:['natal','classico','criancas','romantico'],kids:1,fecha:[{so:[[118,131]]}],months:[10,11,12,1],area:'g'},
+  {n:'Bento Gonçalves: Vale dos Vinhedos e Maria Fumaça',d:'Bate-volta de dia inteiro. A Maria Fumaça não sai todo dia: confira as datas antes',cost:null,full:1,tags:['vinho','gastronomia','classico','trem'],early:1,fecha:[1,{w:[2,4],menos:[[101,131],[701,731],[1101,1231]]}],area:'b'},
+  {n:'Alpen Park, em Canela',d:'Montanha-russa alpina, tirolesa e outras atrações',cost:149,tags:['aventura','criancas','radical'],fecha:[{w:[3],so:[[201,229]]}],kids:1,area:'c'},
   {n:'Tarde de spa',d:'Hidro e massagem; vários hotéis vendem day spa pra quem não está hospedado',cost:null,pm:1,tags:['spa','relax','romantico'],indoor:1,area:'g'},
   {n:'Hortênsias de Gramado e Canela',d:'Estradas e jardins floridos, no auge de novembro a janeiro',cost:0,tags:['hortensias','instagram','romantico','gratis','natureza'],months:[11,12,1],kids:1,area:'c'},
-  /* so:1 = só entra no roteiro de quem marcou o assunto. fecha = dias da semana sem abrir (0 é domingo) */
+  /* so:1 = só entra no roteiro de quem marcou o assunto. abre = hora de abrir, quando é depois das 9h. tarde = hora do passeio da tarde. depois = almoço mais tarde, em passeio longo que abre tarde.
+     fecha = quando não abre: número é dia da semana (0 é domingo); {w,so,menos} é dia da semana só, ou menos, entre as datas mêsdia; {em} são datas soltas */
   {n:'Vinícola Jolimont, em Canela',d:'Visita guiada com degustação, cerca de 1 hora. Confira o preço antes de ir',onde:'Estrada Morro Calçado, 1420, Canela',cost:null,tags:['vinho','gastronomia'],so:1,area:'c'},
-  {n:'Acquamotion',d:'Parque aquático coberto, com piscinas de água quente. O preço muda com a temporada',onde:'Rua Linha Carazal, 501, Gramado',cost:null,tags:['aquatico','criancas'],so:1,fecha:[1],indoor:1,kids:1,area:'g'},
-  {n:'GramadoZoo',d:'Zoológico na entrada da cidade. Confira preço e dias de abertura antes de ir',onde:'RS-115, km 35, Gramado',cost:null,tags:['animais','criancas'],so:1,fecha:[1,2],kids:1,area:'g'},
-  {n:'Le Jardin Parque de Lavanda',d:'Jardins e lavandas. Confira preço e floração antes de ir',onde:'RS-115, 37700, Gramado',cost:null,tags:['lavanda','natureza','instagram','romantico'],so:1,kids:1,area:'g'},
-  {n:'Olivas de Gramado',d:'Oliveiras, azeite e vista pro pôr do sol',onde:'Gramado',cost:139,pm:1,tags:['oliva','natureza','instagram','romantico'],so:1,kids:1,area:'g'},
+  {n:'Acquamotion',d:'Parque aquático coberto, com piscinas de água quente. O preço muda com a temporada',onde:'Rua Linha Carazal, 501, Gramado',cost:null,tags:['aquatico','criancas'],so:1,abre:'10h',depois:'13h15',fecha:[{w:[1],menos:[[101,115],[701,731],[1101,1231]]}],indoor:1,kids:1,area:'g'},
+  {n:'GramadoZoo',d:'Zoológico na entrada da cidade. Confira preço e dias de abertura antes de ir',onde:'RS-115, km 35, Gramado',cost:null,tags:['animais','criancas'],so:1,abre:'10h',fecha:[{em:[20261225,20270118,20270125,20270216,20270222,20270302,20270309,20270316]}],kids:1,area:'g'},
+  {n:'Le Jardin Parque de Lavanda',d:'Jardins e lavandas. Confira preço e floração antes de ir',onde:'RS-115, 37700, Gramado',cost:null,tags:['lavanda','natureza','instagram','romantico'],so:1,abre:'9h30',fecha:[1],kids:1,area:'g'},
+  {n:'Olivas de Gramado',d:'Oliveiras, azeite e vista pro pôr do sol',onde:'Gramado',cost:139,pm:1,tarde:'15h',tags:['oliva','natureza','instagram','romantico'],so:1,fecha:[{w:[3],menos:[[701,731],[1101,1231]]}],kids:1,area:'g'},
   {n:'Super Carros',d:'Exposição de carros esportivos; andar neles é pago à parte',onde:'Av. das Hortênsias, 4635, Gramado',cost:99,tags:['carros','museus'],so:1,indoor:1,kids:1,area:'g'},
   {n:'Hollywood Dream Cars',d:'Museu de carros antigos. Confira o preço antes de ir',onde:'Av. das Hortênsias, 4151, Gramado',cost:null,tags:['carros','museus'],so:1,indoor:1,kids:1,area:'g'},
   {n:'Mundo a Vapor, em Canela',d:'Máquinas a vapor, salas imersivas e roda-gigante',onde:'Canela',cost:129,tags:['museus','tematico','criancas'],so:1,fecha:[3],kids:1,area:'c'},
-  {n:'Museu do Festival de Cinema',d:'A história do festival, ao lado do Palácio dos Festivais. Confira preço e horário antes',onde:'Av. Borges de Medeiros, Gramado',cost:null,tags:['cinema','museus'],so:1,indoor:1,kids:1,area:'g'},
+  {n:'Museu do Festival de Cinema',d:'A história do festival, ao lado do Palácio dos Festivais. Confira preço e horário antes',onde:'Av. Borges de Medeiros, Gramado',cost:null,tags:['cinema','museus'],so:1,abre:'11h',fecha:[1],indoor:1,kids:1,area:'g'},
   {n:'Tour pelas colônias de Gramado',d:'Passeio guiado pelo interior, com propriedades de famílias de imigrantes. Reserve com uma agência',onde:'Saída de Gramado',cost:null,full:1,tags:['rural','gastronomia'],so:1,kids:1,area:'g'}],
  lunch:[
   {n:'Casa Lugano',t:'Almoçar na Casa Lugano',d:'Massas e risotos',onde:'Av. Borges de Medeiros, 2716, Gramado',preco:'R$ 129 a R$ 159 a sequência',lvl:3,area:'g',prato:'massa',tags:['romantico','italiano']},
@@ -295,7 +296,7 @@ gramado:{
   {n:'Cervejaria artesanal',d:'Chope da Serra e petiscos. Se for beber, volte de aplicativo',lvl:2,onde:'Cervejaria Farol, em Canela. Volte de aplicativo',area:'c',tags:['cerveja','noite']},
   {n:'Noite de vinhos no centro',d:'Wine bar com tábua de queijos',lvl:3,onde:'Abstrato Wine Bar, no centro de Gramado',area:'g',tags:['vinho','romantico']},
   {n:'Jantar com música ao vivo',d:'Restaurante com música à noite; confira a programação',lvl:2,onde:'Toro, Av. das Hortênsias, 804, Gramado',area:'g',tags:['noite'],so:1},
-  {n:'Espetáculo noturno do Natal Luz',d:'Ingressos esgotam: compre antes',lvl:2,area:'g',tags:['natal'],months:[10,11,12,1]}]
+  {n:'Espetáculo noturno do Natal Luz',d:'Ingressos esgotam: compre antes',lvl:2,area:'g',tags:['natal'],fecha:[{so:[[111,131]]},{em:[20270105]}],months:[10,11,12,1]}]
 },
 maceio:{
  name:'Maceió',short:'Maceió',cls:'maceio',tide:true,filler:['Praia perto do hotel','Mar, água de coco e descanso'],
@@ -411,7 +412,8 @@ const caro=(p,s)=>efetivo(p)>150&&(poupa(s)||s.budget<=1||(s.avoid||[]).includes
 /* o assunto principal de cada interesse; kidsfood não tem parada própria */
 const FOCO={fondue:'fondue',jantar:'jantar',cafe:'cafe',chocolate:'chocolate',natal:'natal',neve:'neve',tematico:'tematico',mirantes:'mirantes',aventura:'aventura',vinho:'vinho',cerveja:'cerveja',compras:'compras',centro:'centro',spa:'spa',hortensias:'hortensias'};
 for(const i of ['chocoquente','italiano','churrasco','noite','pedalinho','bondinho','natureza','instagram','lavanda','oliva','animais','aquatico','vidro','radical','carros','igrejas','museus','cinema','trem','rural','gratis'])FOCO[i]=i;
-const quis=(p,s)=>(s.interests||[]).some(i=>casa(p,i)),fechado=(p,d)=>!!(p.fecha&&d.dt&&p.fecha.includes(d.dt.w));
+const quis=(p,s)=>(s.interests||[]).some(i=>casa(p,i)),fechado=(p,d)=>folga(p,d.dt);
+const folga=(p,dt)=>{if(!p.fecha||!dt)return false;const md=dt.m*100+dt.d,em=l=>l.some(([a,b])=>md>=a&&md<=b);return p.fecha.some(r=>typeof r==='number'?r===dt.w:r.em?r.em.includes(dt.y*1e4+md):(!r.w||r.w.includes(dt.w))&&(!r.so||em(r.so))&&!(r.menos&&em(r.menos)))};
 const casa=(p,i)=>!!FOCO[i]&&p.tags.includes(FOCO[i])&&!(i==='natal'&&!p.months);
 /* junta as paradas do mesmo dia na mesma cidade e aproxima a chegada da hospedagem.
    Só troca a ordem: as atrações escolhidas continuam as mesmas. */
@@ -487,10 +489,10 @@ function plan(cityId,s){
  const booked=new Set(s.booked||[]);const pediu=fulls.filter(x=>booked.has(x.p.n)).length,maxF=Math.max(c.tide||N>=5||pediu?maxFull:0,pediu,!c.tide&&N>=4&&fulls.some(x=>quer(x.p))?1:0);
  let nf=0,nl=0;const pool=fulls.slice();
  while(nf<maxF&&pool.length){pool.sort((x,y)=>(y.v-(y.p.low?2.5*nl:0))-(x.v-(x.p.low?2.5*nl:0)));const f=pool.shift();if(f.v-(f.p.low?2.5*nl:0)<0.5)break;
-  let cand=freeDays.filter(d=>!d.full);
+  let cand=freeDays.filter(d=>!d.full&&!fechado(f.p,d));
   if(c.tide&&f.p.low&&start){const g=cand.filter(d=>d.tide);if(g.length)cand=g}
   if(start){const wk=cand.filter(d=>d.dt.w>0&&d.dt.w<6);if(wk.length)cand=wk}
-  const d=cand[0];if(!d)break;d.full=f.p;used.add(f.p);nf++;if(f.p.low)nl++}
+  const d=cand[0];if(!d)continue;d.full=f.p;used.add(f.p);nf++;if(f.p.low)nl++}
  // meios períodos
  const perDay=pace===1?1:2;
  const lows=halfs.filter(x=>x.p.low),rest=halfs.filter(x=>!x.p.low);
@@ -524,8 +526,7 @@ function plan(cityId,s){
   for(const d of days){const dois=d.slots.includes('manha')&&d.slots.includes('tarde')&&!(N===1&&s.arr==='noite');
    if(d.full||(d.items.tarde&&d.items.tarde.refeicao)||!(dois||(d.i===N-1&&N>1&&s.dep==='tarde')||(d.i===0&&s.arr==='manha')))continue;
    const ar=(d.items.manha&&d.items.manha.area)||(d.items.tarde&&d.items.tarde.area)||(s.base==='canela'?'c':'g');
-   const dow=s.date?new Date(s.date.y,s.date.m-1,s.date.d+d.i).getDay():-1;
-   const l=c.lunch.filter(x=>x.area===ar&&!(veg&&x.carne)&&!(x.fecha&&x.fecha.includes(dow))).map(x=>({x,v:(x.lvl<=lv?3-(lv-x.lvl)*.6:-3)+(s.profile==='familia'&&x.kids?2:0)+(s.profile==='casal'&&x.tags.includes('romantico')?1.5:0)+(s.profile==='amigos'&&x.carne?1:0)+(quis(x,s)?6:0)+(x.eco?(s.budget===1?3:-1.5):0)-(ja.has(x)?6:0)})).sort((a,b)=>b.v-a.v)[0];
+   const l=c.lunch.filter(x=>x.area===ar&&!(veg&&x.carne)&&!fechado(x,d)).map(x=>({x,v:(x.lvl<=lv?3-(lv-x.lvl)*.6:-3)+(s.profile==='familia'&&x.kids?2:0)+(s.profile==='casal'&&x.tags.includes('romantico')?1.5:0)+(s.profile==='amigos'&&x.carne?1:0)+(quis(x,s)?6:0)+(x.eco?(s.budget===1?3:-1.5):0)-(ja.has(x)?6:0)})).sort((a,b)=>b.v-a.v)[0];
    if(l){ja.add(l.x);d.items.almoco={...l.x,almoco:1,cost:0}}}}
  // noites
  const lvl=nivel(s),fd=s.food||[],ot=objTags(s.objective);
@@ -545,7 +546,7 @@ function plan(cityId,s){
  const comNoite=days.filter(d=>d.slots.includes('noite')),especial=s.occasion&&s.occasion!=='nao'?(s.occday||2)-1:-1;
  for(const d of comNoite.slice().sort((a,b)=>(b===alvo)-(a===alvo)||a.i-b.i)){if(d.i===especial)continue;
   const ar=['tarde','manha'].map(k=>d.items[k]&&d.items[k].area).find(Boolean);
-  const o=nights.filter(n=>!(n.nt.fecha&&d.dt&&n.nt.fecha.includes(d.dt.w))).sort((a,b)=>(b.v+(b.nt.area&&b.nt.area===ar?1:0)-b.x*12)-(a.v+(a.nt.area&&a.nt.area===ar?1:0)-a.x*12))[0];
+  const o=nights.filter(n=>!fechado(n.nt,d)).sort((a,b)=>(b.v+(b.nt.area&&b.nt.area===ar?1:0)-b.x*12)-(a.v+(a.nt.area&&a.nt.area===ar?1:0)-a.x*12))[0];
   if(o){o.x++;d.items.noite=o.nt}}
  for(const d of comNoite)if(!d.items.noite)d.items.noite=nights[0].nt;
  if(s.occasion&&s.occasion!=='nao'){const wd=Math.min(Math.max((s.occday||0)-1,-1),N-1);const order=wd>=0?[wd,...days.map(d=>d.i).filter(i=>i!==wd).sort((a,b)=>Math.abs(a-wd)-Math.abs(b-wd))]:[Math.min(1,N-1),...days.map(d=>d.i)];
@@ -562,6 +563,7 @@ function plan(cityId,s){
   if(av.includes('height')&&p.height)why='Tem altura, e você pediu pra evitar';
   else if(av.includes('boat')&&p.boat)why='É de barco, e você pediu pra evitar';
   else if(p.months&&s.month&&!p.months.includes(s.month))why='Não acontece em '+MONTHS[s.month-1].toLowerCase();
+  else if(p.fecha&&s.date&&days.every(d=>fechado(p,d)))why='Não abre nos dias da sua viagem';
   else if(s.profile==='familia'&&!p.kids&&!quis(p,s))why='Não é bom pra criança pequena';
   else{const x=ranked.find(r=>r.p===p),quer=quis(p,s);
    if(x&&caro(p,s)&&(quer||x.v>2))why='Custa cerca de R$ '+paga(p)+' por pessoa, e você quer segurar os gastos';
@@ -576,12 +578,12 @@ function plan(cityId,s){
  return{days,total,ppl,planB,comCupom:sugestoes,alvo,left:left.slice(0,5),alts,booked,unknownPrices:[...used].filter(p=>cheio(p)==null).length}
 }
 if(typeof module!=='undefined')module.exports={CITIES,plan,goodTide,moonAge,dayCost};
-self.RE={casa,objTags,efetivo,PRECO,cheio,comCupom,paga,poupado,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
+self.RE={casa,fechado,objTags,efetivo,PRECO,cheio,comCupom,paga,poupado,nivel,CITIES,PROFILES,FEARS,BUDGET,MONTHS,BONUS,plan,goodTide,dayCost};
 }
 </script>
 
 <aside class="ck" id="ck" aria-label="Privacidade e cookies" hidden><p>Podemos dividir com a Meta (Facebook e Instagram) dados desta visita e um código gerado a partir do seu WhatsApp, pra melhorar nossos anúncios, e registrar o uso da página com o Microsoft Clarity? O quiz funciona igual se você recusar.<span id="ckp"></span></p><div><button id="cknao">Recusar</button><button id="cksim">Aceitar</button></div></aside>
-<script src="stories.js?v=52e49145"></script>
+<script src="stories.js?v=30b8863a"></script>
 <script src="meta.js?v=95e320d7"></script>
 <script>
 {
@@ -760,8 +762,8 @@ function cal(c,st){const y=calYear(S.a.month),m=S.a.month,first=new Date(y,m-1,1
  return `<div class="screen"><h2>${esc(st.q)}</h2><p class="sub">${esc(st.sub)}</p><p style="font-weight:700;margin-bottom:6px;text-align:center">${MONTHS[m-1]} de ${y}</p><div class="cal">${['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>${hasPast?'<p class="legend">Os dias riscados já passaram.</p>':''}${c.tide?'<p class="legend">● maré mais baixa (estimativa pela lua; o guia final usa a tábua da Marinha)</p>':''}<button class="go" id="next" ${sel?'':'disabled'}>Continuar</button><button class="link" id="skip">Ainda não sei o dia</button></div>`}
 function calYear(m){const now=new Date(),y=now.getFullYear();return m<now.getMonth()+1?y+1:y}
 
-function when(d,k,p){if(k==='almoco')return'12h30';if(p.refeicao)return d.i===0?'15h':'13h';if(p.n==='Natal Luz')return'18h';if(p.area==='b')return'7h30';if(d.full&&k==='manha')return p.early?'6h30':'7h30';if(d.full&&k==='tarde')return 'Até 17h';
- if(p.low)return 'Maré baixa';if(k==='manha')return '9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(S.a.arr==='almoco'||S.a.arr==='tarde')?'15h':'14h');return '19h30'}
+function when(d,k,p){if(k==='almoco')return d.items.manha&&d.items.manha.depois||'12h30';if(p.refeicao)return d.i===0?'15h':'13h';if(p.n==='Natal Luz')return'18h';if(p.area==='b')return'7h30';if(d.full&&k==='manha')return p.early?'6h30':'7h30';if(d.full&&k==='tarde')return 'Até 17h';
+ if(p.low)return 'Maré baixa';if(k==='manha')return p.abre||'9h';if(k==='tarde')return p.pm?p.tarde||'16h30':(d.i===0&&(S.a.arr==='almoco'||S.a.arr==='tarde')||d.items.manha&&d.items.manha.depois?'15h':'14h');return '19h30'}
 function dayHTML(d,locked,r){const sl=['manha','almoco','tarde','noite'].filter(k=>d.items[k]);
  const date=d.dt?`${d.dt.d}/${d.dt.m} · ${['dom','seg','ter','qua','qui','sex','sáb'][d.dt.w]}`:'';
  const body=sl.length?sl.map(k=>{const p=d.items[k];const b=[];const bk=r&&r.booked.has(p.n);if(bk)b.push('<span class="badge t">já comprado</span>');if(p.low)b.push('<span class="badge t">depende da maré</span>');if(bk){}else if(p.cost===0&&p.tags.length&&!p.almoco)b.push('<span class="badge">grátis</span>');else if(RE.cheio(p))b.push(`<span class="badge">≈ ${brl(RE.paga(p))} por pessoa</span>`);if(p.indoor)b.push('<span class="badge">coberto</span>');if(p.special)b.push('<span class="badge t">data especial</span>');
@@ -885,7 +887,7 @@ function bind(st,L){
  $('toggle')&&($('toggle').onclick=()=>{S.full=!S.full;render()});
  app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=buy);
  app.querySelectorAll('.swap').forEach(b=>b.onclick=()=>{const c=CITIES[S.city],[i,k]=b.dataset.sw.split('-'),r=applyOv(plan(S.city,S.a),c),d=r.days[+i];
-  const nx=r.alts.find(p=>!(k==='manha'&&p.pm)&&!(p.low&&!d.tide&&S.a.date)&&p!==d.items[k]);if(!nx)return;S.ov=S.ov||{};S.ov[b.dataset.sw]=nx.n;render()});
+  const nx=r.alts.find(p=>!(k==='manha'&&p.pm)&&!RE.fechado(p,d)&&!(p.low&&!d.tide&&S.a.date)&&p!==d.items[k]);if(!nx)return;S.ov=S.ov||{};S.ov[b.dataset.sw]=nx.n;render()});
  $('restart')&&($('restart').onclick=()=>{S.ov={};S.step=0;S.a={};S.t0=0;S.full=false;RM.recomeca();render();scrollTo(0,0)});
 }
 const $m=document.getElementById('modal');document.getElementById('mclose').onclick=()=>{$m.hidden=true};

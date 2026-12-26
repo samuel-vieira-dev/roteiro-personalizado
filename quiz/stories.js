@@ -104,7 +104,7 @@ function melhorDia(r,a){const n=r.days.length;let c=r.days;if(n>2){c=c.slice(1,-
 /* quanto do dia fica aberto: viagem curta mostra menos, pra não entregar o roteiro todo */
 const abertas=(r,a)=>{const n=r.days.length,d=melhorDia(r,a),tt=paradas(d),cc=tt.filter(x=>!livre(x.p)),t=cc.length>1?cc:tt,q=n===1?Math.max(1,Math.min(2,t.length-1)):n===2?2:4;return{d,ver:t.slice(0,q),resto:t.slice(q)}};
 function comMotivo(lista,a,booked){const ja=new Set();let ant;return lista.map(x=>{const m=motivos(x.p,a,booked);let e=m.find(t=>!ja.has(t));if(!e)e=x.p.area&&x.p.area===ant?'Porque fica na mesma cidade da parada anterior':m[0];ja.add(e);if(x.p.area)ant=x.p.area;return{...x,why:e}})}
-function hora(d,k,p,a){if(k==='almoco')return'12h30';if(p.refeicao)return d.i===0?'15h':'13h';if(p.n==='Natal Luz')return'18h';if(d.full&&k==='manha')return'7h30';if(k==='manha')return'9h';if(k==='tarde')return p.pm?'16h30':(d.i===0&&(a.arr==='almoco'||a.arr==='tarde')?'15h':'14h30');return'19h30'}
+function hora(d,k,p,a){if(k==='almoco')return d.items.manha&&d.items.manha.depois||'12h30';if(p.refeicao)return d.i===0?'15h':'13h';if(p.n==='Natal Luz')return'18h';if(d.full&&k==='manha')return'7h30';if(k==='manha')return p.abre||'9h';if(k==='tarde')return p.pm?p.tarde||'16h30':(d.i===0&&(a.arr==='almoco'||a.arr==='tarde')||d.items.manha&&d.items.manha.depois?'15h':'14h30');return'19h30'}
 /* etiqueta de preço e linha de lugar */
 const preco=(p,bk)=>bk?'já comprado':p.almoco?p.preco:p.cost===0&&P[p.n]?'grátis':cheio(p)?(comCupom(p)?brl(comCupom(p))+' com desconto':brl(cheio(p))+' por pessoa'):'';
 const lugar=(p,a)=>p.onde?(typeof p.onde==='function'?p.onde(a):p.onde):info(p,a).x||'';
