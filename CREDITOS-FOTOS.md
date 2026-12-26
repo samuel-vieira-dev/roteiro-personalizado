@@ -81,10 +81,11 @@ Fotos livres usadas no quiz (pasta quiz/img).
 | f/hortensia.jpg | https://images.unsplash.com/photo-1673616052826 (número da imagem) | Unsplash License | sim |
 | f/avenida.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_%C3%B4nibustur%C3%ADstico_Gramado_RS_%2827030946738%29.jpg | Domínio público; o autor pede o crédito "Renato Soares - MTUR" | sim |
 | f/snowland-ursos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_SnowLand_Gramado_RS_%2840193258034%29.jpg | Domínio público (Renato Soares/MTur) | sim |
-| f/bondinhos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Bondinho_Cascata_Caracol_Canela_RS_%2827014122518%29.jpg | Domínio público (Renato Soares/MTur) | sim |
+| f/dinossauros.jpg | https://commons.wikimedia.org/wiki/File:Renato_Soares_Vale_dos_Dinossauros_Canela_RS_%2839990886935%29.jpg | Domínio público (Renato Soares/MTur) | sim (Vale dos Dinossauros, Canela) |
 | f/cafe-colonial.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Caf%C3%A9_Colonial_Canela_RS_%2839074607090%29.jpg | Domínio público (Renato Soares/MTur) | sim |
+| f/cafe-mesa.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Caf%C3%A9_Colonial_Canela_RS_%2839990703695%29.jpg | Domínio público (Renato Soares/MTur) | sim |
 | f/onca.jpg | https://commons.wikimedia.org/wiki/File:Renato_Soares_Zoo_de_Gramado_Gramado_RS_%2840007868865%29.jpg | Domínio público (Renato Soares/MTur) | sim (GramadoZoo) |
-| f/interior.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_AgroturismoErvateriaMarcon_Gramado_RS_%2815%29_%2841588463151%29.jpg | Domínio público (Renato Soares/MTur) | sim (Ervateria Marcon) |
+| f/chimarrao.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Agroturismo_Ervateria_Marcon_Gramado_RS_%2840007863585%29.jpg | Domínio público (Renato Soares/MTur) | sim (Ervateria Marcon) |
 | f/palacio-festivais.jpg | https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_dos_Festivais_de_Gramado.jpg | CC0 (Yeuxpapilon) | sim |
 
 ## Fotos com crédito obrigatório
@@ -98,7 +99,10 @@ Vêm do Wikimedia Commons e de vídeos do YouTube com licença Creative Commons,
 | f/florybal.jpg | Eugenio Hansen, OFS | https://commons.wikimedia.org/wiki/File:Parque_Terra_M%C3%A1gica_Florybal%2C_Canela%2C_Brasil_1.JPG | CC BY-SA 4.0 |
 | f/natal-luz.jpg | Larissa Fraga | https://commons.wikimedia.org/wiki/File:Natal_Luz_-_Gramado_-_Show_de_acendimento_-_panoramio_%288%29.jpg | CC BY 3.0 |
 | f/maria-fumaca.jpg | gustavo.kunst | https://commons.wikimedia.org/wiki/File:Trem_do_Vinho.jpg | CC BY-SA 3.0 |
-| f/aquatico.jpg | Andrecurioso | https://youtu.be/fK9aR1AqZLE (quadro do vídeo, no Acquamotion) | CC BY (YouTube) |
+| f/acquamotion.jpg | Andrecurioso | https://youtu.be/fK9aR1AqZLE (quadro do vídeo, no Acquamotion) | CC BY (YouTube) |
+| f/vidro.jpg | @NATUREZAECULINÁRIA | https://youtu.be/koB9VYSEvfI (quadro do vídeo, no Skyglass) | CC BY (YouTube) |
+| f/bondinho.jpg | Maria Aparecida Senra Rezende | https://commons.wikimedia.org/wiki/File:Bondinho_da_Cachoeira_do_Caracol_-_Canela_-_Rio_Grande_do_Sul_-_Brasil.jpg | CC BY-SA 4.0 |
+| f/rua-coberta.jpg | Larissa Fraga | https://commons.wikimedia.org/wiki/File:Rua_Coberta_-_Gramado_-_panoramio.jpg | CC BY 3.0 |
 | f/carros.jpg | ANDRESPOTTERPE | https://youtu.be/lwMB_5XzrR4 (quadro do vídeo, museu de carros em Gramado) | CC BY (YouTube) |
 | f/lavanda.jpg | Olivia Campiche | https://youtu.be/beKwECZ3OXU (quadro do vídeo, no Le Jardin) | CC BY (YouTube) |
 | f/olivas.jpg | Memórias da Ray | https://youtu.be/nyqYHgvu2Fg (quadro do vídeo, no Olivas de Gramado) | CC BY (YouTube) |
