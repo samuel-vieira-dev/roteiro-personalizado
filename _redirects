@@ -1,2 +1,3 @@
+/ /quiz/ 200
 /quiz-2 /quiz/ 302
 /quiz-2/* /quiz/:splat 302
