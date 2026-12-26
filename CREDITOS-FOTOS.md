@@ -83,10 +83,13 @@ Fotos livres usadas no quiz (pasta quiz/img).
 | f/snowland-ursos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_SnowLand_Gramado_RS_%2840193258034%29.jpg | Domínio público (Renato Soares/MTur) | sim |
 | f/bondinhos.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Bondinho_Cascata_Caracol_Canela_RS_%2827014122518%29.jpg | Domínio público (Renato Soares/MTur) | sim |
 | f/cafe-colonial.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_Caf%C3%A9_Colonial_Canela_RS_%2839074607090%29.jpg | Domínio público (Renato Soares/MTur) | sim |
+| f/onca.jpg | https://commons.wikimedia.org/wiki/File:Renato_Soares_Zoo_de_Gramado_Gramado_RS_%2840007868865%29.jpg | Domínio público (Renato Soares/MTur) | sim (GramadoZoo) |
+| f/interior.jpg | https://commons.wikimedia.org/wiki/File:RenatoSoares_AgroturismoErvateriaMarcon_Gramado_RS_%2815%29_%2841588463151%29.jpg | Domínio público (Renato Soares/MTur) | sim (Ervateria Marcon) |
+| f/palacio-festivais.jpg | https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_dos_Festivais_de_Gramado.jpg | CC0 (Yeuxpapilon) | sim |
 
 ## Fotos com crédito obrigatório
 
-Vêm do Wikimedia Commons. O crédito precisa continuar visível no site (hoje, no fim da página do plano). Foram cortadas e redimensionadas; a versão editada da BY-SA segue a mesma licença.
+Vêm do Wikimedia Commons e de vídeos do YouTube com licença Creative Commons, conferida em 26/12/2026. O crédito precisa continuar visível no site (hoje, no fim da página do plano). Foram cortadas e redimensionadas; a versão editada da BY-SA segue a mesma licença.
 
 | Arquivo | Autor | Página | Licença |
 |---|---|---|---|
@@ -94,5 +97,10 @@ Vêm do Wikimedia Commons. O crédito precisa continuar visível no site (hoje, 
 | f/dreamland.jpg | Cesar Cardoso | https://commons.wikimedia.org/wiki/File:Dreamland_Museu_de_Cera%2C_Gramado_%286051588348%29.jpg | CC BY 2.0 |
 | f/florybal.jpg | Eugenio Hansen, OFS | https://commons.wikimedia.org/wiki/File:Parque_Terra_M%C3%A1gica_Florybal%2C_Canela%2C_Brasil_1.JPG | CC BY-SA 4.0 |
 | f/natal-luz.jpg | Larissa Fraga | https://commons.wikimedia.org/wiki/File:Natal_Luz_-_Gramado_-_Show_de_acendimento_-_panoramio_%288%29.jpg | CC BY 3.0 |
+| f/maria-fumaca.jpg | gustavo.kunst | https://commons.wikimedia.org/wiki/File:Trem_do_Vinho.jpg | CC BY-SA 3.0 |
+| f/aquatico.jpg | Andrecurioso | https://youtu.be/fK9aR1AqZLE (quadro do vídeo, no Acquamotion) | CC BY (YouTube) |
+| f/carros.jpg | ANDRESPOTTERPE | https://youtu.be/lwMB_5XzrR4 (quadro do vídeo, museu de carros em Gramado) | CC BY (YouTube) |
+| f/lavanda.jpg | Olivia Campiche | https://youtu.be/beKwECZ3OXU (quadro do vídeo, no Le Jardin) | CC BY (YouTube) |
+| f/olivas.jpg | Memórias da Ray | https://youtu.be/nyqYHgvu2Fg (quadro do vídeo, no Olivas de Gramado) | CC BY (YouTube) |
 
 As fotos antigas da pasta `quiz/img/st` não são mais usadas pelo quiz. Se voltarem, precisam do crédito que está no histórico deste arquivo.
